@@ -16,6 +16,7 @@ import type { HomepageMapHandle } from 'helpers/homepageMapHandle';
 import { surveysRequest } from 'store/Survey/surveyListSlice';
 import { findSiteById } from 'helpers/siteUtils';
 import HomepageNavBar from 'common/NavBar';
+import { useDrawerScrollGuard } from 'hooks/useDrawerScrollGuard';
 import SiteTable from './SiteTable';
 import HomepageMap from './Map';
 
@@ -89,6 +90,7 @@ function Homepage({ classes }: HomepageProps) {
   }, [dispatch, initialSiteId, siteOnMap]);
 
   const [isDrawerOpen, setDrawerOpen] = useState(false);
+  const drawerContentRef = useDrawerScrollGuard();
 
   const toggleDrawer = () => {
     setDrawerOpen(!isDrawerOpen);
@@ -148,7 +150,11 @@ function Homepage({ classes }: HomepageProps) {
               open={isDrawerOpen}
             >
               {/** biome-ignore lint/a11y/noStaticElementInteractions: pre-existing, kept when switching from ESLint */}
-              <div role="presentation" onClick={toggleDrawer}>
+              <div
+                ref={drawerContentRef}
+                role="presentation"
+                onClick={toggleDrawer}
+              >
                 <SiteTable map={mapInstance} isDrawerOpen={isDrawerOpen} />
               </div>
             </SwipeableBottomSheet>
