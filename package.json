@@ -82,7 +82,7 @@
     "typescript": "^5.7.3"
   },
   "engines": {
-    "node": "24",
+    "node": "22 || 24",
     "yarn": "^1.22"
   },
   "version": "0.0.0",
