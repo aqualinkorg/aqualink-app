@@ -207,16 +207,14 @@ export const addSpotterData = async (
                 site.spotterApiToken || process.env.SOFAR_API_TOKEN;
               // Fetch spotter and wave data from sofar.
               // `bm_do_*` is smart-mooring data, so request that payload for
-              // every site. Fold `bm_*` temperature and pressure into the
-              // mooring series only for SeapHOx sites; standard
-              // sofar_temperature rows stay for everyone.
+              // every site. Bristlemouth mooring temps (e.g. `bm_soft_temperature`)
+              // are the only temps on some non-SeapHOx Spotters, so keep them.
               const spotterData = await getSpotterData(
                 site.sensorId,
                 sofarToken,
                 endDate,
                 startDate,
                 true,
-                Boolean(site.hasSeaphox),
               ).then((data) => excludeSpotterData(data, sensorExclusionDates));
 
               if (
