@@ -91,6 +91,14 @@ const IGNORED_ADVISORY_IDS = [
   // ormconfig constants, not user input. minimatch >=11 requires glob 14,
   // which is the same blocked upgrade as GHSA-3g3m-2fjr-6pw4.
   'GHSA-g3hv-75wg-m249',
+
+  // GHSA-c859-jr93-m5j4 / CVE-2026-140006: minimatch.escape() can emit a
+  // pattern that matches more or less than the literal input. First patched
+  // release is minimatch 11.0.8. Path: api > typeorm > glob > minimatch ^9.
+  // TypeORM only calls glob.sync() on ormconfig entity/migration globs; it
+  // does not call minimatch.escape(), and those patterns are server-controlled
+  // constants. Same blocked glob 14 upgrade as GHSA-g3hv-75wg-m249.
+  'GHSA-c859-jr93-m5j4',
 ];
 
 function getAuditOptions() {
