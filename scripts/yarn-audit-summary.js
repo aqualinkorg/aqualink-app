@@ -99,6 +99,15 @@ const IGNORED_ADVISORY_IDS = [
   // does not call minimatch.escape(), and those patterns are server-controlled
   // constants. Same blocked glob 14 upgrade as GHSA-g3hv-75wg-m249.
   'GHSA-c859-jr93-m5j4',
+
+  // GHSA-c6wh-w8c3-cv3g / CVE-2026-144291: glob ignore patterns are bypassed
+  // when root/cwd contains braces, because escape() omits magicalBraces.
+  // Affects glob <=14.0.5. First patch is 14.0.6.
+  // Path: api > typeorm > glob 10.5.0. DirectoryExportedClassesLoader calls
+  // glob.sync(pattern) with no options, so the ignore list is empty and this
+  // bypass cannot drop an exclusion. Patterns are ormconfig constants.
+  // Same blocked glob 14 upgrade as GHSA-3g3m-2fjr-6pw4.
+  'GHSA-c6wh-w8c3-cv3g',
 ];
 
 function getAuditOptions() {
