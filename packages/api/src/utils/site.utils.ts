@@ -10,7 +10,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { ObjectLiteral, Repository } from 'typeorm';
-import { Dictionary, groupBy, keyBy, mapValues, merge, some } from 'lodash';
+import { Dictionary, keyBy, mapValues, merge, some } from 'lodash';
 import geoTz from 'geo-tz';
 import { ReefCheckSurvey } from '../reef-check-surveys/reef-check-surveys.entity';
 import { Region } from '../regions/regions.entity';
@@ -24,7 +24,6 @@ import { LatestData } from '../time-series/latest-data.entity';
 import { SiteSurveyPoint } from '../site-survey-points/site-survey-points.entity';
 import { getHistoricalMonthlyMeans, getMMM } from './temperature';
 import { HistoricalMonthlyMean } from '../sites/historical-monthly-mean.entity';
-import { Metric } from '../time-series/metrics.enum';
 
 const googleMapsClient = new Client({});
 const logger = new Logger('Site Utils');
@@ -278,71 +277,16 @@ export const hasHoboDataSubQuery = async (
   return hasHoboDataSet;
 };
 
-export const getWaterQualityDataSubQuery = async (
-  latestDataRepository: Repository<LatestData>,
-): Promise<Map<number, string[]>> => {
-  const latestData: LatestData[] = await latestDataRepository
-    .createQueryBuilder('water_quality_data')
-    .select('site_id', 'siteId')
-    .addSelect('metric')
-    .addSelect('source')
-    .where(`source in ('${SourceType.HUI}', '${SourceType.SONDE}')`)
-    .getRawMany();
-
-  const sondeMetrics = [
-    Metric.ODO_CONCENTRATION,
-    Metric.CHOLOROPHYLL_CONCENTRATION,
-    Metric.PH,
-    Metric.SALINITY,
-    Metric.TURBIDITY,
-  ];
-
-  const waterQualityDataSet = new Map<number, string[]>();
-
-  Object.entries(groupBy(latestData, (o) => o.siteId)).forEach(
-    ([siteId, data]) => {
-      let sondeMetricsCount = 0;
-      const id = Number(siteId);
-      waterQualityDataSet.set(id, []);
-      data.forEach((siteData) => {
-        if (siteData.source === 'hui') {
-          // eslint-disable-next-line fp/no-mutating-methods
-          waterQualityDataSet.get(id)!.push('hui');
-        }
-        if (sondeMetrics.includes(siteData.metric)) {
-          // eslint-disable-next-line fp/no-mutation
-          sondeMetricsCount += 1;
-          if (sondeMetricsCount >= 3) {
-            // eslint-disable-next-line fp/no-mutating-methods
-            waterQualityDataSet.get(id)!.push('sonde');
-          }
-        }
-      });
-    },
-  );
-
-  return waterQualityDataSet;
-};
-
 /**
- * Get all reef check related data like organisms and substrates spotted each site
- * This information is intented to be used to filter sites
+ * Substrate codes and impact levels for list filters.
+ * Organism names are not loaded: they dominated the list payload, and map
+ * markers do not read them. Species filtering on the list no longer matches.
  */
 export const getReefCheckDataSubQuery = async (
   reefCheckSurveyRepository: Repository<ReefCheckSurvey>,
 ): Promise<
-  Dictionary<{ siteId: number; organism: string[]; substrate: string[] }>
+  Dictionary<{ siteId: number; substrate?: string[]; impact?: string[] }>
 > => {
-  const organisms: { siteId: number; organism: string[] }[] =
-    await reefCheckSurveyRepository
-      .createQueryBuilder('survey')
-      .select('survey.site_id', 'siteId')
-      .addSelect('json_agg(distinct rco.organism)', 'organism')
-      .leftJoin('reef_check_organism', 'rco', 'rco.survey_id = survey.id')
-      .where('(rco.s1 + rco.s2 + rco.s3 + rco.s4) > 0')
-      .addGroupBy('survey.site_id')
-      .getRawMany();
-
   const substrates: { siteId: number; substrate: string[] }[] =
     await reefCheckSurveyRepository
       .createQueryBuilder('survey')
@@ -361,11 +305,7 @@ export const getReefCheckDataSubQuery = async (
       .addGroupBy('survey.site_id')
       .getRawMany();
 
-  return merge(
-    keyBy(organisms, 'siteId'),
-    keyBy(substrates, 'siteId'),
-    keyBy(impact, 'siteId'),
-  );
+  return merge(keyBy(substrates, 'siteId'), keyBy(impact, 'siteId'));
 };
 
 export const getLatestData = async (
