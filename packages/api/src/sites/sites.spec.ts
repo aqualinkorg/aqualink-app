@@ -95,6 +95,18 @@ export const siteTests = () => {
       depth: siteDto.site.depth,
       polygon: createPoint(siteDto.site.longitude, siteDto.site.latitude),
     });
+    expect(testSite.admins).toBeUndefined();
+    expect(testSite.reefCheckSites).toBeUndefined();
+    expect(typeof testSite.hasReefCheckSite).toBe('boolean');
+    expect(testSite.reefCheckData?.organism).toBeUndefined();
+    expect(
+      testSite.collectionData === undefined ||
+        typeof testSite.collectionData === 'object',
+    ).toBe(true);
+    if (testSite.region) {
+      expect(Object.keys(testSite.region)).toEqual(['id', 'name']);
+    }
+    expect(JSON.stringify(testSite)).not.toContain('@');
     expect(testSite.id).toBeDefined();
     siteId = sortedSites[sortedSites.length - 1].id;
   });
@@ -111,6 +123,9 @@ export const siteTests = () => {
     expect(rsp.body.historicalMonthlyMean).toBeDefined();
     expect(rsp.body.historicalMonthlyMean.length).toBe(12);
     expect(rsp.body.maskedSpotterApiToken).toBeUndefined();
+    expect(Array.isArray(rsp.body.admins)).toBe(true);
+    expect(Array.isArray(rsp.body.reefCheckSites)).toBe(true);
+    expect(rsp.body.hasReefCheckSite).toBeUndefined();
   });
 
   it('GET /:id/daily_data', async () => {

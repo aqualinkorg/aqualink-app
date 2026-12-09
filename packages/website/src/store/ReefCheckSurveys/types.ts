@@ -130,9 +130,10 @@ export interface ReefCheckSurveyListState {
 }
 
 export interface ReefCheckData {
-  organism: string[];
-  substrate: SubstrateCode[];
-  impact: string[];
+  /** Omitted from GET /api/sites. Species filters on the list do not match. */
+  organism?: string[];
+  substrate?: SubstrateCode[];
+  impact?: string[];
 }
 
 export type SubstrateCode =

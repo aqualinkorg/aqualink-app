@@ -58,7 +58,7 @@ function SiteInfo({
   const [alertSeverity, setAlertSeverity] = useState<'success' | 'error'>();
   const [formSubmitLoading, setFormSubmitLoading] = useState(false);
   const { name: siteName, region: siteRegion } = getSiteNameAndRegion(site);
-  const organizationName = site.admins[0]?.organization;
+  const organizationName = site.admins?.[0]?.organization;
   const matches = useMediaQuery(theme.breakpoints.down('md'));
   const [exclusionDatesDialogOpen, setExclusionDatesDeployDialogOpen] =
     useState(false);
