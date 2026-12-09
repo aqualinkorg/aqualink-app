@@ -425,11 +425,17 @@ export const insertSiteDataToTimeSeries = (
 export const getRandomID = (length = 7) =>
   (Math.random() + 1).toString(36).substring(length);
 
+// Requires UQ_latest_data_identity (migration ConcurrentLatestDataRefresh).
+// CONCURRENTLY takes a lock that does not block SELECT. It cannot run
+// inside a transaction.
+export const REFRESH_LATEST_DATA_SQL =
+  'REFRESH MATERIALIZED VIEW CONCURRENTLY latest_data';
+
 export const refreshMaterializedView = async (repository: Repository<any>) => {
   const id = getRandomID();
   // eslint-disable-next-line no-console
   console.time(`Refresh Materialized View ${id}`);
-  await repository.query('REFRESH MATERIALIZED VIEW latest_data');
+  await repository.query(REFRESH_LATEST_DATA_SQL);
   // eslint-disable-next-line no-console
   console.timeEnd(`Refresh Materialized View ${id}`);
 };

@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { In, Repository } from 'typeorm';
 import { SiteDataRangeDto } from '../time-series/dto/site-data-range.dto';
+import { refreshMaterializedView } from '../utils/time-series.utils';
 import { DataUploadsSites } from './data-uploads-sites.entity';
 import { DataUploads } from './data-uploads.entity';
 import { DataUploadsDeleteDto } from './dto/data-uploads-delete.dto';
@@ -57,6 +58,6 @@ export class DataUploadsService {
 
   async deleteDataUploads({ ids }: DataUploadsDeleteDto) {
     await this.dataUploadsRepository.delete({ id: In(ids) });
-    this.dataUploadsRepository.query('REFRESH MATERIALIZED VIEW latest_data');
+    refreshMaterializedView(this.dataUploadsRepository);
   }
 }

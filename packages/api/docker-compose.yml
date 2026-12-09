@@ -1,15 +1,19 @@
 version: '3.4'
 services:
   aqua-postgres:
-    image: kartoza/postgis:12.1
+    image: kartoza/postgis:18-3.6
     restart: always
     ports:
       - 54321:5432
     environment:
       POSTGRES_USER: postgres
       POSTGRES_DB: postgres
+      POSTGRES_DBNAME: postgres
+      # kartoza reads POSTGRES_PASS. POSTGRES_PASSWORD is kept for the older name.
+      POSTGRES_PASS: '!ChangeMe!'
       POSTGRES_PASSWORD: '!ChangeMe!'
     volumes:
+      # A cluster from before Postgres 18 will not start. Remove db_data and recreate.
       - ./db_data:/var/lib/postgresql
 
   app:
