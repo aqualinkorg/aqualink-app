@@ -130,7 +130,7 @@ export interface ReefCheckSurveyListState {
 }
 
 export interface ReefCheckData {
-  /** Omitted from GET /api/sites. Species filters on the list do not match. */
+  /** Species names for the map search filter on GET /api/sites. */
   organism?: string[];
   substrate?: SubstrateCode[];
   impact?: string[];

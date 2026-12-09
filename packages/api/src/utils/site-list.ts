@@ -1,4 +1,3 @@
-import { omit } from 'lodash';
 import { CollectionDataDto } from '../collections/dto/collection-data.dto';
 import { Site } from '../sites/sites.entity';
 
@@ -9,6 +8,7 @@ export type SiteListRegion = {
 
 export type SiteListReefCheckData = {
   siteId?: number;
+  organism?: string[];
   substrate?: string[];
   impact?: string[];
 };
@@ -39,10 +39,6 @@ export type SiteListItem = {
   hasReefCheckSite: boolean;
 };
 
-type ReefCheckRow = SiteListReefCheckData & {
-  organism?: string[];
-};
-
 /**
  * Public list item. Detail (`GET /api/sites/:id`) is a different shape and
  * still includes admins, full reef-check site rows, and the full region.
@@ -59,15 +55,12 @@ export const toSiteListItem = ({
   collectionData?: CollectionDataDto;
   hasHobo: boolean;
   waterQualitySources?: string[];
-  reefCheckData?: ReefCheckRow;
+  reefCheckData?: SiteListReefCheckData;
   hasReefCheckSite: boolean;
 }): SiteListItem => {
-  const reefCheckListData = reefCheckData
-    ? omit(reefCheckData, 'organism')
-    : undefined;
   const reefCheck =
-    reefCheckListData && Object.keys(reefCheckListData).length
-      ? reefCheckListData
+    reefCheckData && Object.keys(reefCheckData).length
+      ? reefCheckData
       : undefined;
 
   return {
