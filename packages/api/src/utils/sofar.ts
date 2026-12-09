@@ -102,6 +102,8 @@ export async function sofarHindcast(
 ) {
   return axios
     .get(`${SOFAR_MARINE_URL}${modelId}/hindcast/point`, {
+      // A hung call used to hold a p-limit slot until the 540s function kill.
+      timeout: 15000,
       params: {
         variableIDs: [variableID],
         latitude,
