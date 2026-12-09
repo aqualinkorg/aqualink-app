@@ -19,6 +19,7 @@ import { Survey } from '../src/surveys/surveys.entity';
 import { HistoricalMonthlyMean } from '../src/sites/historical-monthly-mean.entity';
 import { SurveyMedia } from '../src/surveys/survey-media.entity';
 import { getHistoricalMonthlyMeans } from '../src/utils/temperature';
+import { REFRESH_LATEST_DATA_SQL } from '../src/utils/time-series.utils';
 import { users } from './mock/user.mock';
 import { sites } from './mock/site.mock';
 import { surveyPoints } from './mock/survey-point.mock';
@@ -88,7 +89,7 @@ export class TestService {
     await connection.getRepository(SiteApplication).save(siteApplications);
     await connection.getRepository(Sources).save(sources);
     await connection.getRepository(TimeSeries).save(timeSeries);
-    await connection.query('REFRESH MATERIALIZED VIEW latest_data');
+    await connection.query(REFRESH_LATEST_DATA_SQL);
     await connection.getRepository(Collection).save(collections);
     await connection.getRepository(DailyData).save(dailyData);
     await connection.getRepository(Survey).save(surveys);
