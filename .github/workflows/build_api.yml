@@ -4,10 +4,10 @@ on:
   # Run on all pull requests and on pushes to main.
   pull_request:
     paths:
-      - "packages/api/**"
-      - "yarn.lock"
-      - "scripts/yarn-audit-summary.js"
-      - "package.json"
+      - 'packages/api/**'
+      - 'yarn.lock'
+      - 'scripts/yarn-audit-summary.js'
+      - 'package.json'
   push:
     branches:
       - master
@@ -28,13 +28,20 @@ jobs:
       STORAGE_FOLDER: ${{ secrets.STORAGE_FOLDER }}
     services:
       postgres:
-        image: kartoza/postgis:12.1
+        image: kartoza/postgis:16-3.4
         env:
           POSTGRES_USER: postgres
           POSTGRES_DB: postgres
+          POSTGRES_DBNAME: postgres
+          POSTGRES_PASS: postgres
           POSTGRES_PASSWORD: postgres
         ports:
           - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -h localhost -U postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 30
 
     steps:
       - name: Checkout

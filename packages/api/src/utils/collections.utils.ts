@@ -4,10 +4,7 @@ import { DynamicCollection } from '../collections/collections.entity';
 import { CollectionDataDto } from '../collections/dto/collection-data.dto';
 import { Site } from '../sites/sites.entity';
 import { SourceType } from '../sites/schemas/source-type.enum';
-import {
-  LATEST_DATA_NO_SURVEY_POINT_ID,
-  LatestData,
-} from '../time-series/latest-data.entity';
+import { LatestData } from '../time-series/latest-data.entity';
 
 export const getCollectionData = async (
   sites: Site[],
@@ -26,10 +23,7 @@ export const getCollectionData = async (
     .addSelect('timestamp')
     .addSelect('value')
     .addSelect('site_id', 'siteId')
-    .addSelect(
-      `NULLIF(survey_point_id, ${LATEST_DATA_NO_SURVEY_POINT_ID})`,
-      'surveyPointId',
-    )
+    .addSelect('survey_point_id', 'surveyPointId')
     .addSelect('metric')
     .addSelect('source')
     .where('site_id IN (:...siteIds)', { siteIds })
