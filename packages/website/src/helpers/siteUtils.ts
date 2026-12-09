@@ -131,6 +131,12 @@ export const getSourceRanges = (
   return result.flat();
 };
 
+/** List payload sends a boolean. Detail still sends reefCheckSites rows. */
+export const siteHasReefCheck = (site: Site): boolean =>
+  typeof site.hasReefCheckSite === 'boolean'
+    ? site.hasReefCheckSite
+    : !!site.reefCheckSites?.length;
+
 export const sitesFilterFn = (
   filter: (typeof siteOptions)[number],
   s?: Site | null,
@@ -152,7 +158,7 @@ export const sitesFilterFn = (
     case 'Water quality':
       return s.waterQualitySources?.length;
     case 'Reef Check':
-      return !!(s.reefCheckSites && s.reefCheckSites.length > 0);
+      return siteHasReefCheck(s);
     default:
       console.error(`Unhandled Option: ${filter}`);
       // This will cause a TS error if there is an unhandled option
@@ -203,7 +209,7 @@ export const filterSiteBySensorData = (
       case 'waterQuality':
         return site.waterQualitySources?.length;
       case 'reefCheckSites':
-        return !!(site.reefCheckSites && site.reefCheckSites.length > 0);
+        return siteHasReefCheck(site);
       default:
         console.error(`Unhandled Option: ${option}`);
         // This will cause a TS error if there is an unhandled option

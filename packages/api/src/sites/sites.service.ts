@@ -26,7 +26,6 @@ import {
   filterMetricDataByDate,
   getConflictingExclusionDates,
   hasHoboDataSubQuery,
-  getWaterQualityDataSubQuery,
   getLatestData,
   getSite,
   createSite,
@@ -40,7 +39,11 @@ import { backfillSiteData } from '../workers/backfill-site-data';
 import { SiteApplication } from '../site-applications/site-applications.entity';
 import { createPoint } from '../utils/coordinates';
 import { Sources } from './sources.entity';
-import { getCollectionData } from '../utils/collections.utils';
+import {
+  getCollectionData,
+  getSiteListLatestData,
+} from '../utils/collections.utils';
+import { SiteListItem, toSiteListItem } from '../utils/site-list';
 import { LatestData } from '../time-series/latest-data.entity';
 import { getYouTubeVideoId } from '../utils/urls';
 import {
@@ -155,7 +158,7 @@ export class SitesService {
     });
   }
 
-  async find(filter: FilterSiteDto): Promise<Site[]> {
+  async find(filter: FilterSiteDto): Promise<SiteListItem[]> {
     const query = this.sitesRepository.createQueryBuilder('site');
 
     if (filter.name) {
@@ -191,36 +194,47 @@ export class SitesService {
     }
 
     const res = await query
-      .leftJoinAndSelect('site.region', 'region')
+      .leftJoin('site.region', 'region')
+      .addSelect(['region.id', 'region.name'])
       .leftJoinAndSelect('site.sketchFab', 'sketchFab')
-      .leftJoinAndSelect('site.admins', 'admins')
-      .leftJoinAndSelect('site.reefCheckSites', 'reefCheckSites')
       .andWhere('display = true')
       .getMany();
 
-    const mappedSiteData = await getCollectionData(
+    const siteIds = res.map((site) => site.id);
+    const reefCheckIdRows = siteIds.length
+      ? await this.sitesRepository
+          .createQueryBuilder('site')
+          .select('site.id', 'siteId')
+          .innerJoin('site.reefCheckSites', 'reefCheckSites')
+          .where('site.id IN (:...siteIds)', { siteIds })
+          .distinct(true)
+          .getRawMany<{ siteId: number | string }>()
+      : [];
+    const reefCheckSiteIds = new Set(
+      reefCheckIdRows.map((row) => Number(row.siteId)),
+    );
+
+    const { collectionData, waterQualitySources } = await getSiteListLatestData(
       res,
       this.latestDataRepository,
     );
 
     const hasHoboDataSet = await hasHoboDataSubQuery(this.sourceRepository);
 
-    const waterQualityDataSet = await getWaterQualityDataSubQuery(
-      this.latestDataRepository,
-    );
-
     const reefCheckDataSet = await getReefCheckDataSubQuery(
       this.reefCheckSurveyRepository,
     );
 
-    return res.map((site) => ({
-      ...site,
-      applied: site.applied,
-      collectionData: mappedSiteData[site.id],
-      hasHobo: hasHoboDataSet.has(site.id),
-      waterQualitySources: waterQualityDataSet.get(site.id),
-      reefCheckData: reefCheckDataSet[site.id],
-    }));
+    return res.map((site) =>
+      toSiteListItem({
+        site,
+        collectionData: collectionData[site.id],
+        hasHobo: hasHoboDataSet.has(site.id),
+        waterQualitySources: waterQualitySources.get(site.id),
+        reefCheckData: reefCheckDataSet[site.id],
+        hasReefCheckSite: reefCheckSiteIds.has(site.id),
+      }),
+    );
   }
 
   async findOne(id: number): Promise<Site> {

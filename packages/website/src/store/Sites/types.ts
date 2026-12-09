@@ -201,6 +201,7 @@ export interface ValueWithTimestamp {
 }
 
 interface Region {
+  id?: number;
   name: string | null;
 }
 
@@ -284,7 +285,7 @@ export interface Site {
   status: Status;
   videoStream: string | null;
   region: Region | null;
-  admins: User[];
+  admins?: User[];
   stream: string | null;
   dailyData: DailyData[];
   featuredImage?: string;
@@ -303,7 +304,9 @@ export interface Site {
   iframe?: string | null;
   waterQualitySources?: string[];
   reefCheckSurveys: ReefCheckSurvey[];
-  reefCheckSites: ReefCheckSite[];
+  reefCheckSites?: ReefCheckSite[];
+  /** Present on GET /api/sites. Detail keeps reefCheckSites instead. */
+  hasReefCheckSite?: boolean;
   reefCheckData: ReefCheckData | null;
 }
 
