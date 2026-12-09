@@ -278,15 +278,28 @@ export const hasHoboDataSubQuery = async (
 };
 
 /**
- * Substrate codes and impact levels for list filters.
- * Organism names are not loaded: they dominated the list payload, and map
- * markers do not read them. Species filtering on the list no longer matches.
+ * Organism names, substrate codes, and impact levels for map search filters.
  */
 export const getReefCheckDataSubQuery = async (
   reefCheckSurveyRepository: Repository<ReefCheckSurvey>,
 ): Promise<
-  Dictionary<{ siteId: number; substrate?: string[]; impact?: string[] }>
+  Dictionary<{
+    siteId: number;
+    organism?: string[];
+    substrate?: string[];
+    impact?: string[];
+  }>
 > => {
+  const organisms: { siteId: number; organism: string[] }[] =
+    await reefCheckSurveyRepository
+      .createQueryBuilder('survey')
+      .select('survey.site_id', 'siteId')
+      .addSelect('json_agg(distinct rco.organism)', 'organism')
+      .leftJoin('reef_check_organism', 'rco', 'rco.survey_id = survey.id')
+      .where('(rco.s1 + rco.s2 + rco.s3 + rco.s4) > 0')
+      .addGroupBy('survey.site_id')
+      .getRawMany();
+
   const substrates: { siteId: number; substrate: string[] }[] =
     await reefCheckSurveyRepository
       .createQueryBuilder('survey')
@@ -305,7 +318,11 @@ export const getReefCheckDataSubQuery = async (
       .addGroupBy('survey.site_id')
       .getRawMany();
 
-  return merge(keyBy(substrates, 'siteId'), keyBy(impact, 'siteId'));
+  return merge(
+    keyBy(organisms, 'siteId'),
+    keyBy(substrates, 'siteId'),
+    keyBy(impact, 'siteId'),
+  );
 };
 
 export const getLatestData = async (

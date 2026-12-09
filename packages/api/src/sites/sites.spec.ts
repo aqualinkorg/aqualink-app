@@ -98,7 +98,6 @@ export const siteTests = () => {
     expect(testSite.admins).toBeUndefined();
     expect(testSite.reefCheckSites).toBeUndefined();
     expect(typeof testSite.hasReefCheckSite).toBe('boolean');
-    expect(testSite.reefCheckData?.organism).toBeUndefined();
     expect(
       testSite.collectionData === undefined ||
         typeof testSite.collectionData === 'object',

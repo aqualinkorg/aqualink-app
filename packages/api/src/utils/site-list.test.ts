@@ -72,7 +72,7 @@ describe('GET /api/sites list shape', () => {
     expect(collection[11]).toMatchObject({ nitrogenTotal: 0.4 });
   });
 
-  it('drops admin rows, reef-check rows, region geometry, and organism names', () => {
+  it('drops admin rows, reef-check site rows, and region geometry', () => {
     const item = toSiteListItem({
       site: {
         id: 10,
@@ -119,7 +119,10 @@ describe('GET /api/sites list shape', () => {
     expect(item).not.toHaveProperty('admins');
     expect(item).not.toHaveProperty('reefCheckSites');
     expect(JSON.stringify(item)).not.toContain('person@example.com');
-    expect(JSON.stringify(item)).not.toContain('Butterflyfish');
+    expect(item.reefCheckData?.organism).toEqual([
+      'Butterflyfish',
+      'Parrotfish',
+    ]);
     expect(item.region).toEqual({ id: 4, name: 'Hawaii' });
     expect(item.hasReefCheckSite).toBe(true);
     expect(item.polygon).toEqual({ type: 'Point', coordinates: [1, 2] });
@@ -130,6 +133,7 @@ describe('GET /api/sites list shape', () => {
     expect(item.waterQualitySources).toEqual(['sonde']);
     expect(item.reefCheckData).toEqual({
       siteId: 10,
+      organism: ['Butterflyfish', 'Parrotfish'],
       substrate: ['HC'],
       impact: ['low'],
     });
