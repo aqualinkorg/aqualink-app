@@ -210,8 +210,10 @@ exports.scheduledWindTimeSeriesUpdate = functions
 
 exports.scheduledSSTTimeSeriesUpdate = functions
   .runWith({ timeoutSeconds: 540, memory: '512MB' })
-  // Run sst data update every hour
-  .pubsub.schedule('0 * * * *')
+  // Coral Reef Watch is a daily product. The job still looks back 4 days
+  // (SST_BACKFILL_DAYS) because the hindcast lags. 05:00 Los Angeles sits
+  // after the 04:00 daily update and clear of the 04:20/04:30 wave and wind runs.
+  .pubsub.schedule('0 5 * * *')
   .timeZone('America/Los_Angeles')
   .retryConfig({ retryCount: 2 })
   .onRun(async () => {
