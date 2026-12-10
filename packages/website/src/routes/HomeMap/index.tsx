@@ -1,4 +1,3 @@
-import { LatLng } from 'leaflet';
 import React, { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useAppDispatch } from 'store/hooks';
@@ -25,12 +24,12 @@ enum QueryParamKeys {
 }
 
 interface MapQueryParams {
-  initialCenter: LatLng;
+  initialCenter: { lat: number; lng: number };
   initialZoom: number;
   initialSiteId: string | undefined;
 }
 
-const INITIAL_CENTER = new LatLng(0, 121.3);
+const INITIAL_CENTER = { lat: 0, lng: 121.3 };
 const INITIAL_ZOOM = 3;
 
 function useQuery() {

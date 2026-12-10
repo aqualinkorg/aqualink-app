@@ -1,4 +1,3 @@
-import { LatLng } from 'leaflet';
 import { isEmpty, keyBy, maxBy, meanBy, snakeCase } from 'lodash';
 
 import {
@@ -29,12 +28,12 @@ export const findSiteById = (sites: Site[], siteId: string): Site | null =>
  * alert level.
  * @param sites
  * @param initialSiteId
- * @returns LatLng of the initial Site
+ * @returns lat/lng of the initial Site
  */
 export const findInitialSitePosition = (
   sites: Site[],
   initialSiteId?: string,
-): LatLng | null => {
+): { lat: number; lng: number } | null => {
   const initialSite =
     (initialSiteId && findSiteById(sites, initialSiteId)) ||
     maxBy(
@@ -47,10 +46,10 @@ export const findInitialSitePosition = (
 
   // If the polygon type is a Point, return its coordinates
   if (initialSite?.polygon.type === 'Point') {
-    return new LatLng(
-      initialSite.polygon.coordinates[1],
-      initialSite.polygon.coordinates[0],
-    );
+    return {
+      lat: initialSite.polygon.coordinates[1],
+      lng: initialSite.polygon.coordinates[0],
+    };
   }
 
   // If the polygon type is a Polygon, return the coordinates of its centroid
@@ -64,7 +63,7 @@ export const findInitialSitePosition = (
       (coords) => coords[0],
     );
 
-    return new LatLng(centroidLat, centroidLng);
+    return { lat: centroidLat, lng: centroidLng };
   }
 
   return null;
