@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import {
   Theme,
   useTheme,
@@ -19,13 +19,14 @@ import classNames from 'classnames';
 import { Site } from 'store/Sites/types';
 import { getSiteNameAndRegion } from 'store/Sites/helpers';
 import { formatNumber } from 'helpers/numberUtils';
-import Chart from 'common/Chart';
 import { standardDailyDataDataset } from 'common/Chart/MultipleSensorsCharts/helpers';
 import Chip from 'common/Chip';
 import LoadingSkeleton from 'common/LoadingSkeleton';
 import { GaAction, GaCategory, trackButtonClick } from 'utils/google-analytics';
 import featuredImageLoading from '../../../../assets/img/loading-image.svg';
 import chartLoading from '../../../../assets/img/chart_skeleton.png';
+
+const SiteChart = lazy(() => import('common/Chart'));
 
 const useStyles = makeStyles((theme: Theme) => ({
   cardWrapper: ({ imageUrl, loading }: SelectedSiteCardContentStyleProps) => ({
@@ -161,16 +162,20 @@ function SelectedSiteCardContent({
 
   const ChartComponent =
     site && chartDataset ? (
-      <Chart
-        siteId={site.id}
-        datasets={[chartDataset]}
-        surveys={[]}
-        temperatureThreshold={
-          site.maxMonthlyMean ? site.maxMonthlyMean + 1 : null
-        }
-        maxMonthlyMean={site.maxMonthlyMean || null}
-        background
-      />
+      <Suspense
+        fallback={<img src={chartLoading} alt="" width="98%" height={180} />}
+      >
+        <SiteChart
+          siteId={site.id}
+          datasets={[chartDataset]}
+          surveys={[]}
+          temperatureThreshold={
+            site.maxMonthlyMean ? site.maxMonthlyMean + 1 : null
+          }
+          maxMonthlyMean={site.maxMonthlyMean || null}
+          background
+        />
+      </Suspense>
     ) : null;
 
   const onExploreButtonClick = () => {
