@@ -48,7 +48,7 @@ exports[`Homepage > should render with given state from Redux store 1`] = `
           >
             <div
               class="react-swipeable-view-container"
-              style="flex-direction: column; transition: all 0s ease 0s; direction: ltr; display: flex; will-change: transform; box-sizing: border-box; box-shadow: rgba(0, 0, 0, 0.156863) 0px -6px 5px;"
+              style="flex-direction: column; transition: all; direction: ltr; display: flex; will-change: transform; box-sizing: border-box; box-shadow: rgba(0, 0, 0, 0.157) 0px -6px 5px;"
             >
               <div
                 aria-hidden="false"
@@ -57,7 +57,7 @@ exports[`Homepage > should render with given state from Redux store 1`] = `
               >
                 <div
                   class="ReactSwipeableBottomSheet--closed"
-                  style="overflow: hidden; background-color: white; height: initial; max-height: 80vh; border-top-left-radius: 25px; border-top-right-radius: 25px;"
+                  style="overflow: hidden; background-color: white; height: initial; max-height: 80vh; border-top-radius: 25px;"
                 >
                   <div
                     role="presentation"
@@ -71,7 +71,7 @@ exports[`Homepage > should render with given state from Redux store 1`] = `
             </div>
           </div>
           <div
-            style="position: fixed; height: 60px; width: 200%; bottom: -60px; left: -50%; box-shadow: rgba(0, 0, 0, 0.7) 0px 0px 30px; transition: transform 450ms; transform: translateY(0);"
+            style="position: fixed; height: 60px; width: 200%; bottom: -60px; left: -50%; box-shadow: rgba(0, 0, 0, 0.7) 0px 0px 30px; transition: transform 450ms; transform: translateY(0px);"
           />
         </div>
       </mock-hidden>

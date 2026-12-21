@@ -8,12 +8,12 @@ import {
   Tooltip,
   Typography,
 } from '@mui/material';
-import { WithStyles } from '@mui/styles';
+import type { WithStyles } from '@mui/styles';
 import withStyles from '@mui/styles/withStyles';
 import createStyles from '@mui/styles/createStyles';
 import CheckIcon from '@mui/icons-material/Check';
 import CloseIcon from '@mui/icons-material/Close';
-import { LatestDataASSofarValue } from 'store/Sites/types';
+import type { LatestDataASSofarValue } from 'store/Sites/types';
 import { formatNumber } from 'helpers/numberUtils';
 import { toRelativeTime } from 'helpers/dates';
 import bubbles from '../../../assets/bubbles.svg';

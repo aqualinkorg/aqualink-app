@@ -3,13 +3,13 @@
 exports[`renders as expected 1`] = `
 <div>
   <div
-    class="LocationMap-map-1 leaflet-container leaflet-touch leaflet-grab leaflet-touch-drag leaflet-touch-zoom"
+    class="LocationMap-map-1 leaflet-container leaflet-touch leaflet-fade-anim leaflet-grab leaflet-touch-drag leaflet-touch-zoom"
     style="position: relative;"
     tabindex="0"
   >
     <div
       class="leaflet-pane leaflet-map-pane"
-      style="left: 0px; top: 0px;"
+      style="transform: translate3d(0px, 0px, 0px);"
     >
       <div
         class="leaflet-pane leaflet-tile-pane"
@@ -20,13 +20,13 @@ exports[`renders as expected 1`] = `
         >
           <div
             class="leaflet-tile-container leaflet-zoom-animated"
-            style="z-index: 18; left: 0px; top: 0px;"
+            style="z-index: 18; transform: translate3d(0px, 0px, 0px) scale(1);"
           >
             <img
               alt=""
               class="leaflet-tile"
               src="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/5/15/16"
-              style="width: 256px; height: 256px; left: -23px; top: -233px;"
+              style="width: 256px; height: 256px; transform: translate3d(-23px, -233px, 0px);"
             />
           </div>
         </div>
@@ -42,10 +42,10 @@ exports[`renders as expected 1`] = `
       >
         <img
           alt="Marker"
-          class="leaflet-marker-icon leaflet-zoom-hide leaflet-interactive"
+          class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive"
           role="button"
           src="/src/assets/marker.png"
-          style="margin-left: -10px; margin-top: -30px; width: 20px; height: 30px; left: 0px; top: 0px; z-index: 0;"
+          style="margin-left: -10px; margin-top: -30px; width: 20px; height: 30px; transform: translate3d(0px, 0px, 0px); z-index: 0;"
           tabindex="0"
         />
       </div>
@@ -54,6 +54,10 @@ exports[`renders as expected 1`] = `
       />
       <div
         class="leaflet-pane leaflet-popup-pane"
+      />
+      <div
+        class="leaflet-proxy leaflet-zoom-animated"
+        style="transform: translate3d(4118.76px, 4073.24px, 0px) scale(16);"
       />
     </div>
     <div

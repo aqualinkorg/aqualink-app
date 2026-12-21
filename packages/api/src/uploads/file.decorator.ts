@@ -1,5 +1,5 @@
 import { Request } from 'express';
-import * as path from 'path';
+import * as path from 'node:path';
 import { random, times } from 'lodash';
 import { validateMimetype } from './mimetypes';
 

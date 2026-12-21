@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { Navigate } from 'react-router-dom';
+// biome-ignore lint/suspicious/noShadowRestrictedNames: pre-existing, kept when switching from ESLint
 import { Map, fromJS } from 'immutable';
 import { pick, isEmpty } from 'lodash';
-import L from 'leaflet';
+import type L from 'leaflet';
 import {
   Typography,
   Grid,
@@ -12,10 +13,10 @@ import {
   TextField,
   Button,
   Snackbar,
-  Theme,
+  type Theme,
   Tooltip,
 } from '@mui/material';
-import { WithStyles } from '@mui/styles';
+import type { WithStyles } from '@mui/styles';
 import withStyles from '@mui/styles/withStyles';
 import createStyles from '@mui/styles/createStyles';
 import Alert from '@mui/material/Alert';
@@ -235,73 +236,67 @@ function Apply({ classes }: ApplyProps) {
                     )}
 
                     <Grid container spacing={2}>
-                      <>
-                        {contactFormElements.map(({ id, label }) => (
-                          <Grid item xs={12} key={label}>
-                            <TextField
-                              id={id}
-                              disabled
-                              label={label}
-                              error={formErrors.get(id, '').length !== 0}
-                              helperText={formErrors.get(id, '')}
-                              value={formModel.get(id, '')}
-                              onChange={(e) =>
-                                updateFormElement(id, e.target.value)
-                              }
-                              {...textFieldProps}
-                            />
-                          </Grid>
-                        ))}
-
-                        <Grid item xs={12}>
-                          <Typography>
-                            Location: Select a coastal point on the map in the
-                            ocean or sea. Land or lakes are not allowed.
-                          </Typography>
-                        </Grid>
-                        {locationFormElements.map(({ id, label }) => (
-                          <Grid
-                            item
-                            // eslint-disable-next-line no-nested-ternary
-                            xs={
-                              // eslint-disable-next-line no-nested-ternary
-                              id === 'siteName' ? 8 : id === 'depth' ? 4 : 6
+                      {contactFormElements.map(({ id, label }) => (
+                        <Grid item xs={12} key={label}>
+                          <TextField
+                            id={id}
+                            disabled
+                            label={label}
+                            error={formErrors.get(id, '').length !== 0}
+                            helperText={formErrors.get(id, '')}
+                            value={formModel.get(id, '')}
+                            onChange={(e) =>
+                              updateFormElement(id, e.target.value)
                             }
-                            key={label}
-                          >
-                            <TextField
-                              id={id}
-                              label={label}
-                              error={formErrors.get(id, '').length !== 0}
-                              helperText={formErrors.get(id, '')}
-                              value={formModel.get(id, '')}
-                              onChange={(e) =>
-                                updateFormElement(id, e.target.value)
-                              }
-                              {...textFieldProps}
-                            />
-                          </Grid>
-                        ))}
-
-                        <Grid item xs={12}>
-                          <Tooltip
-                            disableHoverListener={Boolean(user)}
-                            title="Please Sign up before registering a new site"
-                          >
-                            <div>
-                              <Button
-                                disabled={!user || submitLoading}
-                                fullWidth
-                                variant="contained"
-                                color="primary"
-                                onClick={() => handleFormSubmission()}
-                              >
-                                {submitLoading ? 'Saving...' : 'Submit'}
-                              </Button>
-                            </div>
-                          </Tooltip>
+                            {...textFieldProps}
+                          />
                         </Grid>
-                      </>
+                      ))}
+
+                      <Grid item xs={12}>
+                        <Typography>
+                          Location: Select a coastal point on the map in the
+                          ocean or sea. Land or lakes are not allowed.
+                        </Typography>
+                      </Grid>
+                      {locationFormElements.map(({ id, label }) => (
+                        <Grid
+                          item
+                          xs={id === 'siteName' ? 8 : id === 'depth' ? 4 : 6}
+                          key={label}
+                        >
+                          <TextField
+                            id={id}
+                            label={label}
+                            error={formErrors.get(id, '').length !== 0}
+                            helperText={formErrors.get(id, '')}
+                            value={formModel.get(id, '')}
+                            onChange={(e) =>
+                              updateFormElement(id, e.target.value)
+                            }
+                            {...textFieldProps}
+                          />
+                        </Grid>
+                      ))}
+
+                      <Grid item xs={12}>
+                        <Tooltip
+                          disableHoverListener={Boolean(user)}
+                          title="Please Sign up before registering a new site"
+                        >
+                          <div>
+                            <Button
+                              disabled={!user || submitLoading}
+                              fullWidth
+                              variant="contained"
+                              color="primary"
+                              onClick={() => handleFormSubmission()}
+                            >
+                              {submitLoading ? 'Saving...' : 'Submit'}
+                            </Button>
+                          </div>
+                        </Tooltip>
+                      </Grid>
                     </Grid>
                   </Box>
                 </Paper>

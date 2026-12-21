@@ -65,7 +65,6 @@ export const mockGetSpotterData = () => {
 export const mockGetMMM = () => {
   jest
     .spyOn(temperatureUtils, 'getMMM')
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     .mockImplementationOnce((long: number, lat: number) =>
       Promise.resolve(undefined),
     );

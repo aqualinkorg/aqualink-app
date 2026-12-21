@@ -6,6 +6,7 @@ import { ReefCheckSurvey } from './reef-check-surveys.entity';
 
 @Injectable()
 export class ReefCheckSurveysService {
+  // biome-ignore lint/correctness/noUnusedPrivateClassMembers: pre-existing, kept when switching from ESLint
   private readonly logger = new Logger(ReefCheckSurveysService.name);
 
   constructor(

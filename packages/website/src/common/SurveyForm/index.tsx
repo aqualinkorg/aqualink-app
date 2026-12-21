@@ -1,7 +1,7 @@
-import React, { useState, ChangeEvent, useCallback } from 'react';
+import React, { useState, type ChangeEvent, useCallback } from 'react';
 import { useSelector } from 'react-redux';
 import {
-  Theme,
+  type Theme,
   Grid,
   Typography,
   MenuItem,
@@ -16,7 +16,7 @@ import { Link } from 'react-router-dom';
 import { useForm, Controller } from 'react-hook-form';
 
 import { diveLocationSelector } from 'store/Survey/surveySlice';
-import { SurveyData, SurveyState } from 'store/Survey/types';
+import type { SurveyData, SurveyState } from 'store/Survey/types';
 import { setTimeZone } from 'helpers/dates';
 import { DateTime } from 'luxon-extensions';
 import {

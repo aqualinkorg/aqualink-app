@@ -1,4 +1,3 @@
-/* eslint-disable fp/no-mutation */
 import React from 'react';
 import { Provider } from 'react-redux';
 import { render } from '@testing-library/react';
@@ -139,6 +138,7 @@ describe('Site Detail Page', () => {
     ).container;
   });
 
+  // biome-ignore lint/suspicious/noIdenticalTestTitle: pre-existing, kept when switching from ESLint
   it('should render with given state from Redux store', () => {
     expect(elementEmpty).toMatchSnapshot('snapshot-with-no-data');
   });

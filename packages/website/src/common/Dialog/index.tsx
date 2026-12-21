@@ -1,17 +1,17 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import {
-  Theme,
+  type Theme,
   Dialog as MuiDialog,
   DialogTitle,
   DialogActions,
   DialogContent,
   Typography,
-  ButtonProps,
+  type ButtonProps,
   Button,
   CircularProgress,
 } from '@mui/material';
-import { WithStyles } from '@mui/styles';
+import type { WithStyles } from '@mui/styles';
 import withStyles from '@mui/styles/withStyles';
 import createStyles from '@mui/styles/createStyles';
 import Alert from '@mui/material/Alert';
@@ -102,7 +102,6 @@ export interface Action {
   variant: ButtonProps['variant'];
   color: ButtonProps['color'];
   text: string;
-  // eslint-disable-next-line react/no-unused-prop-types
   link?: string;
   disabled?: boolean;
   loading?: boolean;

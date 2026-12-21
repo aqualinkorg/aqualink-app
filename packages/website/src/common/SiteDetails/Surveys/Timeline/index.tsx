@@ -2,18 +2,18 @@ import React from 'react';
 import { useSelector } from 'react-redux';
 import { Hidden } from '@mui/material';
 
-import { WithStyles } from '@mui/styles';
+import type { WithStyles } from '@mui/styles';
 import withStyles from '@mui/styles/withStyles';
 import createStyles from '@mui/styles/createStyles';
 
 import { surveyListSelector } from 'store/Survey/surveyListSlice';
-import { SurveyMedia } from 'store/Survey/types';
+import type { SurveyMedia } from 'store/Survey/types';
 import { filterSurveys } from 'helpers/surveys';
 import { sortByDate } from 'helpers/dates';
 import { reefCheckSurveyListSelector } from 'store/ReefCheckSurveys';
 import TimelineDesktop from './Desktop';
 import TimelineTablet from './Tablet';
-import { TimelineProps } from './types';
+import type { TimelineProps } from './types';
 
 function SurveyTimeline({
   loading = false,

@@ -3,11 +3,11 @@ import { MapContainer, TileLayer, Marker } from 'react-leaflet';
 import { useSelector } from 'react-redux';
 import { useAppDispatch } from 'store/hooks';
 import L from 'leaflet';
-import { WithStyles } from '@mui/styles';
+import type { WithStyles } from '@mui/styles';
 import withStyles from '@mui/styles/withStyles';
 import createStyles from '@mui/styles/createStyles';
 
-import { Site } from 'store/Sites/types';
+import type { Site } from 'store/Sites/types';
 
 import {
   setDiveLocation,

@@ -1,4 +1,3 @@
-/* eslint-disable no-console */
 /** Utility functions to access the Open-Meteo Marine API for wave data. */
 import { chunk, isNil } from 'lodash';
 import pLimit from 'p-limit';

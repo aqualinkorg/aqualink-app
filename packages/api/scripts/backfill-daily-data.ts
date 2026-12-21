@@ -40,7 +40,6 @@ async function run() {
   const { d: days, s: sites, m: missing } = argv as Args;
   const backlogArray = Array.from(Array(days).keys());
   const siteIds =
-    // eslint-disable-next-line fp/no-mutating-methods
     sites && sites.map((site) => parseInt(`${site}`, 10)).sort((a, b) => b - a);
   const today = DateTime.utc().endOf('day');
   const connection = await AqualinkDataSource.initialize();
@@ -48,7 +47,6 @@ async function run() {
   Logger.log(
     `Backfilling ${days} days for ${siteIds?.length ?? 'all'} sites...`,
   );
-  // eslint-disable-next-line fp/no-mutating-methods
   await Bluebird.mapSeries(backlogArray.reverse(), async (past) => {
     const date = today.set({ day: today.day - past - 1 }).toJSDate();
     try {

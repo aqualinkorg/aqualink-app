@@ -1,6 +1,6 @@
 import React from 'react';
 import { Box, CircularProgress, Grid, Typography } from '@mui/material';
-import { WithStyles } from '@mui/styles';
+import type { WithStyles } from '@mui/styles';
 import createStyles from '@mui/styles/createStyles';
 import withStyles from '@mui/styles/withStyles';
 import { useSelector } from 'react-redux';

@@ -3,7 +3,6 @@
  * p-limit creates a concurrency limiter function
  * This mock simply executes functions without concurrency limiting for tests
  */
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
 function pLimit(_concurrency) {
   return async (fn) => fn();
 }

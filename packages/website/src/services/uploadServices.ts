@@ -1,5 +1,5 @@
 import requests from 'helpers/requests';
-import { Sources } from 'store/Sites/types';
+import type { Sources } from 'store/Sites/types';
 
 export interface UploadTimeSeriesResult {
   file: string;
@@ -32,6 +32,7 @@ const uploadMultiSiteTimeSeriesData = (
   failOnWarning?: boolean,
 ) => {
   const data = new FormData();
+  // biome-ignore lint/suspicious/useIterableCallbackReturn: pre-existing, kept when switching from ESLint
   files.forEach((file) => data.append('files', file));
   data.append('sensor', source);
   if (failOnWarning !== undefined)

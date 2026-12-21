@@ -7,7 +7,7 @@ import {
   Grid,
   Box,
 } from '@mui/material';
-import { WithStyles } from '@mui/styles';
+import type { WithStyles } from '@mui/styles';
 import withStyles from '@mui/styles/withStyles';
 import createStyles from '@mui/styles/createStyles';
 import { useSelector } from 'react-redux';
@@ -16,9 +16,9 @@ import { Link } from 'react-router-dom';
 import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
 import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
 import RemoveIcon from '@mui/icons-material/Remove';
-import { User } from 'store/User/types';
+import type { User } from 'store/User/types';
 import { userInfoSelector } from 'store/User/userSlice';
-import { LatestDataASSofarValue } from 'store/Sites/types';
+import type { LatestDataASSofarValue } from 'store/Sites/types';
 import { findAdministeredSite } from 'helpers/findAdministeredSite';
 import { formatNumber } from 'helpers/numberUtils';
 import { toRelativeTime } from 'helpers/dates';
@@ -83,8 +83,8 @@ function Sensor({ depth, id, data, classes }: SensorProps) {
 
   const hasSpotter = Boolean(
     topTemperature?.value ||
-    bottomTemperature?.value ||
-    surfaceTemperature?.value,
+      bottomTemperature?.value ||
+      surfaceTemperature?.value,
   );
 
   const user = useSelector(userInfoSelector);

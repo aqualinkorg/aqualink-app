@@ -1,5 +1,5 @@
 import { setupCache } from 'axios-cache-interceptor';
-import axios, { AxiosRequestConfig, AxiosResponse } from 'axios';
+import axios, { type AxiosRequestConfig, type AxiosResponse } from 'axios';
 import { isUndefined, omitBy } from 'lodash';
 
 const instance = axios.create({
@@ -20,7 +20,6 @@ let cachedInstance: ReturnType<typeof setupCache> | undefined;
 
 const getCachedInstance = () => {
   if (!cachedInstance) {
-    // eslint-disable-next-line fp/no-mutation
     cachedInstance = setupCache(instance);
   }
   return cachedInstance;
@@ -28,7 +27,6 @@ const getCachedInstance = () => {
 
 const agent = (contentType?: string) => {
   const instanceToUse = getCachedInstance();
-  // eslint-disable-next-line fp/no-mutation
   instanceToUse.defaults.headers['Content-Type'] =
     contentType || 'application/json';
 

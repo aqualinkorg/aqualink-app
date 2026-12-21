@@ -6,6 +6,7 @@ import { UpdateSiteApplicationDto } from './dto/update-site-application.dto';
 
 @Injectable()
 export class SiteApplicationsService {
+  // biome-ignore lint/correctness/noUnusedPrivateClassMembers: pre-existing, kept when switching from ESLint
   private logger = new Logger(SiteApplicationsService.name);
   constructor(
     @InjectRepository(SiteApplication)

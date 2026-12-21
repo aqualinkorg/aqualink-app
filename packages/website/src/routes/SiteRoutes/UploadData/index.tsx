@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { Alert, Box, Container, Theme } from '@mui/material';
+import { Alert, Box, Container, type Theme } from '@mui/material';
 import makeStyles from '@mui/styles/makeStyles';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { DropzoneProps } from 'react-dropzone';
+import type { DropzoneProps } from 'react-dropzone';
 import { useSelector } from 'react-redux';
 import { useAppDispatch } from 'store/hooks';
-import { SiteUploadHistory, Sources } from 'store/Sites/types';
+import type { SiteUploadHistory, Sources } from 'store/Sites/types';
 import { userInfoSelector } from 'store/User/userSlice';
 import { setSelectedSite } from 'store/Sites/selectedSiteSlice';
 import {
@@ -75,6 +75,7 @@ function UploadData() {
     }
   };
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: pre-existing, kept when switching from ESLint
   useEffect(() => {
     if (uploadTarget && selectedPoint && selectedSensor)
       dispatch(
@@ -85,7 +86,6 @@ function UploadData() {
           useSiteTimezone,
         }),
       );
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dispatch, selectedPoint, selectedSensor, useSiteTimezone]);
 
   const onFileDelete = (name: string) => {
@@ -117,7 +117,6 @@ function UploadData() {
         // so that we fetch the updated data.
         dispatch(setSelectedSite());
         if (typeof site?.id === 'number') {
-          // eslint-disable-next-line fp/no-mutating-methods
           navigate(`/sites/${site.id}`);
         }
       }
@@ -147,6 +146,7 @@ function UploadData() {
   }, [site]);
 
   // on component did mount
+  // biome-ignore lint/correctness/useExhaustiveDependencies: pre-existing, kept when switching from ESLint
   useEffect(() => {
     if (uploadTarget?.siteId && uploadTarget.siteId !== Number(params.id)) {
       if (uploadLoading) {
@@ -161,11 +161,9 @@ function UploadData() {
     if (site?.id && uploadTarget?.siteId && uploadTarget.siteId === site.id) {
       setShouldShowPage(true);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [site?.id]);
 
   const onGoBackClick = () => {
-    // eslint-disable-next-line fp/no-mutating-methods
     navigate(`/sites/${site?.id}`);
   };
 

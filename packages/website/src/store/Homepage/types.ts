@@ -1,4 +1,4 @@
-import { Site, siteOptions } from '../Sites/types';
+import type { Site, siteOptions } from '../Sites/types';
 
 export interface MapboxGeolocationData {
   bbox: {
@@ -9,9 +9,7 @@ export interface MapboxGeolocationData {
 }
 
 export type MapLayerName =
-  | 'Heat Stress'
-  | 'Sea Surface Temperature'
-  | 'SST Anomaly';
+  'Heat Stress' | 'Sea Surface Temperature' | 'SST Anomaly';
 
 export type SiteOnMap = (Site & { displayLng?: number }) | null;
 

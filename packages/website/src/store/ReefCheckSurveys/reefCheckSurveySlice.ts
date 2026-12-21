@@ -2,7 +2,7 @@ import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { getAxiosErrorMessage } from 'helpers/errors';
 import { getReefCheckSurvey } from 'services/reefCheckService';
 import type { CreateAsyncThunkTypes, RootState } from 'store/configure';
-import { ReefCheckSurvey, ReefCheckSurveyState } from './types';
+import type { ReefCheckSurvey, ReefCheckSurveyState } from './types';
 
 interface GetReefCheckSurveyParams {
   surveyId: string;

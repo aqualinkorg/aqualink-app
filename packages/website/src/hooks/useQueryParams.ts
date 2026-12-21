@@ -1,6 +1,3 @@
-/* eslint-disable react-hooks/exhaustive-deps */
-/* eslint-disable fp/no-mutating-methods */
-/* eslint-disable fp/no-mutation */
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 
@@ -48,11 +45,13 @@ export const useQueryParam = (
     });
   };
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: pre-existing, kept when switching from ESLint
   useEffect(() => {
     queue.push({ key, value });
     processStack();
   }, [value]);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: pre-existing, kept when switching from ESLint
   useEffect(() => {
     processing = false;
     if (queue.length > 0) processStack();

@@ -1,7 +1,11 @@
-import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
+import {
+  createAsyncThunk,
+  createSlice,
+  type PayloadAction,
+} from '@reduxjs/toolkit';
 import { getAxiosErrorMessage } from 'helpers/errors';
 import collectionServices from 'services/collectionServices';
-import { CollectionState, CollectionRequestParams } from './types';
+import type { CollectionState, CollectionRequestParams } from './types';
 import type { CreateAsyncThunkTypes, RootState } from '../configure';
 import { constructCollection } from './utils';
 

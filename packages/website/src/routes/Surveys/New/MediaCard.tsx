@@ -1,6 +1,6 @@
-import React, { ChangeEvent, useCallback } from 'react';
+import React, { type ChangeEvent, useCallback } from 'react';
 import {
-  Theme,
+  type Theme,
   Grid,
   Paper,
   Typography,
@@ -10,12 +10,12 @@ import {
   TextField,
   Tooltip,
 } from '@mui/material';
-import { WithStyles } from '@mui/styles';
+import type { WithStyles } from '@mui/styles';
 import withStyles from '@mui/styles/withStyles';
 import createStyles from '@mui/styles/createStyles';
 import { DeleteOutlineOutlined } from '@mui/icons-material';
 import observationOptions from 'constants/uploadDropdowns';
-import { SurveyPoints } from 'store/Sites/types';
+import type { SurveyPoints } from 'store/Sites/types';
 import SurveyPointSelector from 'common/SurveyPointSelector';
 import { ReactComponent as StarIcon } from '../../../assets/starIcon.svg';
 

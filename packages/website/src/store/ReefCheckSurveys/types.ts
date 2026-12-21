@@ -1,4 +1,4 @@
-import { Site } from 'store/Sites/types';
+import type { Site } from 'store/Sites/types';
 
 export interface ReefCheckSite {
   id: string;

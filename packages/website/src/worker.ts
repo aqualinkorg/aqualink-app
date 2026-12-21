@@ -7,8 +7,8 @@
  */
 
 import { Hono } from 'hono';
-import { Site } from './store/Sites/types';
-import { SurveyListItem } from './store/Survey/types';
+import type { Site } from './store/Sites/types';
+import type { SurveyListItem } from './store/Survey/types';
 import { sortByDate } from './helpers/dates';
 import requests from './helpers/requests';
 import { getCollectionId } from './constants/collections';
@@ -133,9 +133,7 @@ app.get('*', async (c) => {
       let surveys: SurveyListItem[] = [];
 
       if (name) {
-        // eslint-disable-next-line fp/no-mutation
         title = metadata.sites.title.replace('{siteName}', name);
-        // eslint-disable-next-line fp/no-mutation
         description = metadata.sites.description.replace('{siteName}', name);
       }
 
@@ -145,7 +143,6 @@ app.get('*', async (c) => {
           url: `sites/${id}/surveys`,
           method: 'GET',
         });
-        // eslint-disable-next-line fp/no-mutation
         surveys = surveysResponse.data;
       } catch (surveyError) {
         console.error(`Error fetching surveys for site ${id}:`, surveyError);
@@ -157,7 +154,6 @@ app.get('*', async (c) => {
         const featuredSurvey = sortedSurveys.find(
           (survey) => survey.featuredSurveyMedia?.type === 'image',
         );
-        // eslint-disable-next-line fp/no-mutation
         featuredImageUrl =
           featuredSurvey?.featuredSurveyMedia?.thumbnailUrl ||
           featuredSurvey?.featuredSurveyMedia?.url;
@@ -190,23 +186,20 @@ ${imageMeta}
       // Handle special case for heat-stress
       const isHeatStress = id === 'heat-stress';
 
+      // biome-ignore lint/suspicious/noImplicitAnyLet: pre-existing, kept when switching from ESLint
       let collectionResponse;
       let collection: Collection;
       if (collectionId && !isHeatStress) {
-        // eslint-disable-next-line fp/no-mutation
         collectionResponse = await requests.send<Collection>({
           url: `collections/public/${collectionId}`,
           method: 'GET',
         });
-        // eslint-disable-next-line fp/no-mutation
         collection = collectionResponse.data;
       } else if (isHeatStress) {
-        // eslint-disable-next-line fp/no-mutation
         collectionResponse = await requests.send<Collection>({
           url: 'collections/heat-stress-tracker',
           method: 'GET',
         });
-        // eslint-disable-next-line fp/no-mutation
         collection = collectionResponse.data;
       } else {
         throw new Error(`Invalid collection identifier: ${id}`);
@@ -214,7 +207,6 @@ ${imageMeta}
 
       // Update title with collection name
       if (collection.name) {
-        // eslint-disable-next-line fp/no-mutation
         title = metadata.collections.title.replace(
           '{collectionName}',
           collection.name,
@@ -222,7 +214,6 @@ ${imageMeta}
 
         // Build description with site count and collection name
         const siteCount = collection.sites?.length || 0;
-        // eslint-disable-next-line fp/no-mutation
         description = metadata.collections.description
           .replace('{collectionName}', collection.name)
           .replace(

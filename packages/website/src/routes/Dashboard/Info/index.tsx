@@ -1,11 +1,11 @@
 import React from 'react';
-import { Box, Theme } from '@mui/material';
+import { Box, type Theme } from '@mui/material';
 
-import { WithStyles } from '@mui/styles';
+import type { WithStyles } from '@mui/styles';
 import withStyles from '@mui/styles/withStyles';
 import createStyles from '@mui/styles/createStyles';
 
-import { CollectionDetails } from 'store/Collection/types';
+import type { CollectionDetails } from 'store/Collection/types';
 import Header from './Header';
 import BarChart from './BarChart';
 

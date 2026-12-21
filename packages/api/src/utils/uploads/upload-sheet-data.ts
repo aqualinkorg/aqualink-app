@@ -1,10 +1,9 @@
-/* eslint-disable no-console */
-/* eslint-disable no-plusplus */
 import {
   chunk,
   first,
   get,
   groupBy,
+  // biome-ignore lint/suspicious/noShadowRestrictedNames: pre-existing, kept when switching from ESLint
   isNaN,
   maxBy,
   minBy,
@@ -262,11 +261,14 @@ const getTimeStamp = (
 const findTimeStampIndex = (
   headerToTokenMap: (Token | undefined)[],
 ): number | number[] => {
+  // biome-ignore lint/complexity/useIndexOf: pre-existing, kept when switching from ESLint
   const timestampIndex = headerToTokenMap.findIndex((x) => x === 'timestamp');
 
   if (timestampIndex !== -1) return timestampIndex;
 
+  // biome-ignore lint/complexity/useIndexOf: pre-existing, kept when switching from ESLint
   const timeIndex = headerToTokenMap.findIndex((x) => x === 'time');
+  // biome-ignore lint/complexity/useIndexOf: pre-existing, kept when switching from ESLint
   const dateIndex = headerToTokenMap.findIndex((x) => x === 'date');
 
   if (timeIndex === -1 || dateIndex === -1) {
@@ -352,12 +354,15 @@ const groupBySitePointDepth = ({
   depth?: number;
 }[] => {
   logger.log('Grouping data');
+  // biome-ignore lint/complexity/useIndexOf: pre-existing, kept when switching from ESLint
   const siteIdIndex = headerToTokenMap.findIndex(
     (x) => x === 'aqualink_site_id',
   );
+  // biome-ignore lint/complexity/useIndexOf: pre-existing, kept when switching from ESLint
   const surveyPointIdIndex = headerToTokenMap.findIndex(
     (x) => x === 'aqualink_survey_point_id',
   );
+  // biome-ignore lint/complexity/useIndexOf: pre-existing, kept when switching from ESLint
   const depthIndex = headerToTokenMap.findIndex((x) => x === 'depth');
 
   const groupedByMap = new Map<string, string[][]>();
@@ -370,7 +375,6 @@ const groupBySitePointDepth = ({
     const key = `${rowSiteId}_${rowSurveyPointId}_${rowDepth}`;
     const item = groupedByMap.get(key);
     if (item !== undefined) {
-      // eslint-disable-next-line fp/no-mutating-methods -- mutating for performance, instead of spreading
       item.push(val);
     } else {
       groupedByMap.set(key, [val]);
@@ -413,6 +417,7 @@ export const convertData = (
   );
   let resultsIndex = 0;
 
+  // biome-ignore lint/suspicious/noConsole: pre-existing, kept when switching from ESLint
   console.time(`Get data from sheet ${fileName}`);
 
   workSheetData.forEach((row) => {
@@ -436,7 +441,6 @@ export const convertData = (
     row.forEach((cell, i) => {
       const metric = metricHeadersMap[i];
       if (metric) {
-        // eslint-disable-next-line fp/no-mutation -- mutating for performance
         results[resultsIndex++] = {
           timestamp,
           value: parseFloat(cell),
@@ -446,8 +450,10 @@ export const convertData = (
       }
     });
   }, []);
+  // biome-ignore lint/suspicious/noConsole: pre-existing, kept when switching from ESLint
   console.timeEnd(`Get data from sheet ${fileName}`);
 
+  // biome-ignore lint/suspicious/noConsole: pre-existing, kept when switching from ESLint
   console.time(`Remove duplicates and empty values ${fileName}`);
   const data = uniqBy(
     results.filter((valueObject) => {
@@ -460,6 +466,7 @@ export const convertData = (
     }),
     ({ timestamp, metric, source }) => `${timestamp}, ${metric}, ${source.id}`,
   );
+  // biome-ignore lint/suspicious/noConsole: pre-existing, kept when switching from ESLint
   console.timeEnd(`Remove duplicates and empty values ${fileName}`);
 
   const turbidityReplicates = [
@@ -708,9 +715,7 @@ const uploadPerSiteAndPoint = async ({
   const pressuresBySource = groupBy(barometricPressures, 'source.site.id');
 
   const barometricDiffs = Object.entries(pressuresBySource).map(
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     ([key, pressures]) => {
-      // eslint-disable-next-line fp/no-mutating-methods
       const sortedPressures = pressures.sort((a, b) => {
         if (a.timestamp > b.timestamp) return 1;
         if (a.timestamp < b.timestamp) return -1;
@@ -744,6 +749,7 @@ const uploadPerSiteAndPoint = async ({
   const dataAsTimeSeries = [...dataAsTimeSeriesNoDiffs, ...filteredDiffs];
 
   // Data is too big to added with one bulk insert so we batch the upload.
+  // biome-ignore lint/suspicious/noConsole: pre-existing, kept when switching from ESLint
   console.time(
     `Loading into DB site: ${site.id}, surveyPoint: ${surveyPoint?.id}`,
   );
@@ -751,6 +757,7 @@ const uploadPerSiteAndPoint = async ({
     dataAsTimeSeries as QueryDeepPartialEntity<TimeSeries>[],
     repositories.timeSeriesRepository,
   );
+  // biome-ignore lint/suspicious/noConsole: pre-existing, kept when switching from ESLint
   console.timeEnd(
     `Loading into DB site: ${site.id}, surveyPoint: ${surveyPoint?.id}`,
   );
@@ -811,6 +818,7 @@ export const uploadTimeSeriesData = async ({
   mimetype,
   siteTimezone,
 }: UploadTimeSeriesDataProps) => {
+  // biome-ignore lint/suspicious/noConsole: pre-existing, kept when switching from ESLint
   console.time(`Upload data file ${fileName}`);
 
   if (!multiSiteUpload && !siteId) {
@@ -848,6 +856,7 @@ export const uploadTimeSeriesData = async ({
     // user should never be undefined here since this is a protected endpoint
     if (!user) throw new InternalServerErrorException();
 
+    // biome-ignore lint/complexity/useIndexOf: pre-existing, kept when switching from ESLint
     const siteIdIndex = headerToTokenMap.findIndex(
       (x) => x === 'aqualink_site_id',
     );
@@ -905,7 +914,7 @@ export const uploadTimeSeriesData = async ({
     ),
   );
 
-  const allDataCombined = converted.map((x) => x.data).flat();
+  const allDataCombined = converted.flatMap((x) => x.data);
 
   const minDate = get(
     minBy(allDataCombined, (item) =>
@@ -945,6 +954,7 @@ export const uploadTimeSeriesData = async ({
 
   refreshMaterializedView(repositories.dataUploadsRepository);
 
+  // biome-ignore lint/suspicious/noConsole: pre-existing, kept when switching from ESLint
   console.timeEnd(`Upload data file ${fileName}`);
   return ignoredHeaders;
 };

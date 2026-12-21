@@ -1,4 +1,3 @@
-/* eslint-disable fp/no-mutation */
 // We need to assign cloud env variable to node env variables
 import Axios from 'axios';
 import * as functions from 'firebase-functions/v1';
@@ -81,7 +80,6 @@ async function runWithDataSource(
   callback: (conn: DataSource) => void | Promise<void>,
 ) {
   const dbUrl = functions.config().database.url;
-  // eslint-disable-next-line no-undef
   const entities = dbEntities.map(extractEntityDefinition);
   const dataSource = new DataSource({
     ...dbConfig,

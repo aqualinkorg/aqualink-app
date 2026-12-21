@@ -7,18 +7,18 @@ import {
   useTheme,
   useMediaQuery,
   Tooltip,
-  Theme,
+  type Theme,
   Alert,
 } from '@mui/material';
-import { WithStyles } from '@mui/styles';
+import type { WithStyles } from '@mui/styles';
 import withStyles from '@mui/styles/withStyles';
 import createStyles from '@mui/styles/createStyles';
 import isEmpty from 'lodash/isEmpty';
-import { TimeSeriesSurveyPoint } from 'store/Sites/types';
+import type { TimeSeriesSurveyPoint } from 'store/Sites/types';
 import classnames from 'classnames';
 
 import { grey } from '@mui/material/colors';
-import { AvailableRange, RangeButton, RangeValue } from './types';
+import type { AvailableRange, RangeButton, RangeValue } from './types';
 import { availableRangeString } from './helpers';
 
 function Header({

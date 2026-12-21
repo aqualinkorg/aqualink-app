@@ -1,4 +1,4 @@
-import { TimeSeriesData } from 'store/Sites/types';
+import type { TimeSeriesData } from 'store/Sites/types';
 
 export const mockTimeSeries: TimeSeriesData = {
   ph: [

@@ -1,10 +1,10 @@
 import React, { useCallback, useState, useEffect } from 'react';
-import { Theme, Typography, TextField, Button } from '@mui/material';
-import { WithStyles } from '@mui/styles';
+import { type Theme, Typography, TextField, Button } from '@mui/material';
+import type { WithStyles } from '@mui/styles';
 import withStyles from '@mui/styles/withStyles';
 import createStyles from '@mui/styles/createStyles';
 import { useForm, Controller } from 'react-hook-form';
-import { SiteApplication, SiteApplyParams } from 'store/Sites/types';
+import type { SiteApplication, SiteApplyParams } from 'store/Sites/types';
 import { DateTime } from 'luxon-extensions';
 import { DatePicker, LocalizationProvider } from '@mui/x-date-pickers';
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';

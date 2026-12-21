@@ -79,7 +79,11 @@ export class User {
   imageUrl: string | null;
 
   @ApiPropertyOptional()
-  @ManyToMany(() => Site, (site) => site.admins, { cascade: true })
+  @ManyToMany(
+    () => Site,
+    (site) => site.admins,
+    { cascade: true },
+  )
   @JoinTable()
   administeredSites: Site[];
 

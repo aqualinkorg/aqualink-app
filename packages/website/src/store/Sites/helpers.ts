@@ -12,28 +12,28 @@ import { isBefore } from 'helpers/dates';
 import { longDHW } from 'helpers/siteUtils';
 import siteServices from 'services/siteServices';
 
-import { ArrayElement } from 'utils/types';
+import type { ArrayElement } from 'utils/types';
 import type { TableRow } from '../Homepage/types';
 import {
-  DailyData,
-  LatestDataASSofarValue,
-  Metrics,
-  MetricsKeys,
+  type DailyData,
+  type LatestDataASSofarValue,
+  type Metrics,
+  type MetricsKeys,
   metricsKeysList,
-  OceanSenseData,
-  OceanSenseDataResponse,
-  OceanSenseKeys,
+  type OceanSenseData,
+  type OceanSenseDataResponse,
+  type OceanSenseKeys,
   OceanSenseKeysList,
-  Site,
-  ValueWithTimestamp,
-  Sources,
-  TimeSeriesData,
-  TimeSeriesDataRange,
-  TimeSeriesDataRangeResponse,
-  TimeSeriesDataRequestParams,
-  TimeSeriesDataResponse,
-  TimeSeries,
-  SiteFilters,
+  type Site,
+  type ValueWithTimestamp,
+  type Sources,
+  type TimeSeriesData,
+  type TimeSeriesDataRange,
+  type TimeSeriesDataRangeResponse,
+  type TimeSeriesDataRequestParams,
+  type TimeSeriesDataResponse,
+  type TimeSeries,
+  type SiteFilters,
 } from './types';
 
 export function getSiteNameAndRegion(site: Site) {
@@ -385,7 +385,6 @@ export const parseLatestData = (
   });
 
   // sort data by timestamp ASCENDING but prioritize spotter data
-  // eslint-disable-next-line fp/no-mutating-methods
   const sorted = filtered.sort((x, y) => {
     if (x.source === 'spotter' && y.source !== 'spotter') return +1;
     if (y.source === 'spotter' && x.source !== 'spotter') return -1;

@@ -92,7 +92,7 @@ exports[`Popup > should render with given state from Redux store 1`] = `
         </div>
         <div
           class="MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-grid-xs-12 css-wcmnoq-MuiGrid-root"
-          style="margin: 1rem 0px 1rem 0px;"
+          style="margin: 1rem 0px;"
         >
           <div
             class="MuiGrid-root MuiGrid-item css-x7bhrq-MuiGrid-root"

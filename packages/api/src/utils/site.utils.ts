@@ -11,7 +11,7 @@ import {
 } from '@nestjs/common';
 import { ObjectLiteral, Repository } from 'typeorm';
 import { Dictionary, groupBy, keyBy, mapValues, merge, some } from 'lodash';
-import geoTz from 'geo-tz';
+import { find as geoTz } from 'geo-tz';
 import { ReefCheckSurvey } from '../reef-check-surveys/reef-check-surveys.entity';
 import { Region } from '../regions/regions.entity';
 import { ExclusionDates } from '../sites/exclusion-dates.entity';
@@ -306,14 +306,11 @@ export const getWaterQualityDataSubQuery = async (
       waterQualityDataSet.set(id, []);
       data.forEach((siteData) => {
         if (siteData.source === 'hui') {
-          // eslint-disable-next-line fp/no-mutating-methods
           waterQualityDataSet.get(id)!.push('hui');
         }
         if (sondeMetrics.includes(siteData.metric)) {
-          // eslint-disable-next-line fp/no-mutation
           sondeMetricsCount += 1;
           if (sondeMetricsCount >= 3) {
-            // eslint-disable-next-line fp/no-mutating-methods
             waterQualityDataSet.get(id)!.push('sonde');
           }
         }

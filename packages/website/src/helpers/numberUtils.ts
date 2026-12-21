@@ -1,3 +1,4 @@
+// biome-ignore lint/suspicious/noShadowRestrictedNames: pre-existing, kept when switching from ESLint
 import { isNumber, isNaN } from 'lodash';
 
 export function formatNumber(n?: number | null, decimal = 0) {

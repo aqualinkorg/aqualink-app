@@ -10,7 +10,7 @@ import type {
   HistoricalMonthlyMeanData,
   ValueWithTimestamp,
 } from 'store/Sites/types';
-import { SurveyListItem } from 'store/Survey/types';
+import type { SurveyListItem } from 'store/Survey/types';
 import { sortByDate } from 'helpers/dates';
 import { DateTime } from 'luxon-extensions';
 import type { Chart, ChartDataset } from 'chart.js';

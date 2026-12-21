@@ -1,12 +1,12 @@
 import { range as createRange, orderBy } from 'lodash';
 import { zonedTimeToUtc } from 'date-fns-tz';
-import {
+import type {
   HistoricalMonthlyMean,
   HistoricalMonthlyMeanData,
   Range,
   ValueWithTimestamp,
 } from 'store/Sites/types';
-import { SurveyListItem } from 'store/Survey/types';
+import type { SurveyListItem } from 'store/Survey/types';
 import { DateTime } from 'luxon-extensions';
 
 type DateString = string | null | undefined;
@@ -36,7 +36,7 @@ export const toRelativeTime = (timestamp: Date | string | number) => {
   const hour = 60 * minute;
   const day = 24 * hour;
 
-  const now = new Date().getTime();
+  const now = Date.now();
   const start = new Date(timestamp).getTime();
 
   const timePeriodInSeconds = Math.floor((now - start) / 1000);
@@ -73,7 +73,6 @@ export const findChartPeriod = (range: Range) => {
   switch (range) {
     case 'day':
       return 'hour';
-    case 'week':
     default:
       return 'day';
   }

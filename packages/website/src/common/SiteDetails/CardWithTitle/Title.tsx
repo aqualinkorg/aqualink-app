@@ -1,11 +1,11 @@
 import React from 'react';
-import { Box, Grid, Typography, Theme } from '@mui/material';
-import { WithStyles } from '@mui/styles';
+import { Box, Grid, Typography, type Theme } from '@mui/material';
+import type { WithStyles } from '@mui/styles';
 import withStyles from '@mui/styles/withStyles';
 import createStyles from '@mui/styles/createStyles';
 import classNames from 'classnames';
 
-import { Value } from './types';
+import type { Value } from './types';
 
 function Title({ classes, values }: TitleProps) {
   return (

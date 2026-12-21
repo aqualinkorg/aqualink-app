@@ -1,5 +1,5 @@
 import React from 'react';
-import { Theme, Card, CardContent, Typography, Grid } from '@mui/material';
+import { type Theme, Card, CardContent, Typography, Grid } from '@mui/material';
 import createStyles from '@mui/styles/createStyles';
 import makeStyles from '@mui/styles/makeStyles';
 import classNames from 'classnames';
@@ -82,11 +82,11 @@ function Waves({ data, hasSpotter }: WavesProps) {
   // evaluated independently.
   const hasSpotterWindWaveData = Boolean(
     hasSpotter &&
-    ((windSpeed?.timestamp &&
-      now - new Date(windSpeed.timestamp).getTime() < spotterValidityLimit) ||
-      (significantWaveHeight?.timestamp &&
-        now - new Date(significantWaveHeight.timestamp).getTime() <
-          spotterValidityLimit)),
+      ((windSpeed?.timestamp &&
+        now - new Date(windSpeed.timestamp).getTime() < spotterValidityLimit) ||
+        (significantWaveHeight?.timestamp &&
+          now - new Date(significantWaveHeight.timestamp).getTime() <
+            spotterValidityLimit)),
   );
 
   const windRelativeTime = hasSpotterWindWaveData

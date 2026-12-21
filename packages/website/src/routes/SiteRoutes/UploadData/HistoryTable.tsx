@@ -1,7 +1,7 @@
 import React from 'react';
 import {
   Button,
-  Theme,
+  type Theme,
   Typography,
   Table,
   TableBody,
@@ -9,13 +9,13 @@ import {
   TableContainer,
   TableHead,
   TableRow,
-  TypographyProps,
+  type TypographyProps,
 } from '@mui/material';
 import makeStyles from '@mui/styles/makeStyles';
 import { grey } from '@mui/material/colors';
 import { startCase } from 'lodash';
 import { Link } from 'react-router-dom';
-import { Site, SiteUploadHistory } from 'store/Sites/types';
+import type { Site, SiteUploadHistory } from 'store/Sites/types';
 import requests from 'helpers/requests';
 import { pluralize } from 'helpers/stringUtils';
 import DeleteButton from 'common/DeleteButton';

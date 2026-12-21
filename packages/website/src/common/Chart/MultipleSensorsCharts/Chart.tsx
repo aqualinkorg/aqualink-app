@@ -5,15 +5,15 @@ import {
   Grid,
   CircularProgress,
   useTheme,
-  Theme,
+  type Theme,
   Alert,
 } from '@mui/material';
-import { WithStyles } from '@mui/styles';
+import type { WithStyles } from '@mui/styles';
 import withStyles from '@mui/styles/withStyles';
 import createStyles from '@mui/styles/createStyles';
 import { useSelector } from 'react-redux';
 
-import { Site, Sources } from 'store/Sites/types';
+import type { Site, Sources } from 'store/Sites/types';
 import {
   siteTimeSeriesDataLoadingSelector,
   siteTimeSeriesDataRangeLoadingSelector,
@@ -25,7 +25,7 @@ import { filterSurveys } from 'helpers/surveys';
 import ChartWithTooltip from '../ChartWithTooltip';
 import DatePicker from '../../Datepicker';
 import { findChartPeriod, moreThanOneYear } from './helpers';
-import { Dataset } from '..';
+import type { Dataset } from '..';
 
 function Chart({
   datasets,

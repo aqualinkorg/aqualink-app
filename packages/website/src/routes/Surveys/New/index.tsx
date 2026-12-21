@@ -1,11 +1,12 @@
-import React, { useState, ReactNode, useEffect } from 'react';
-import { Grid, Typography, Container, Box, Theme } from '@mui/material';
-import { WithStyles } from '@mui/styles';
+import React, { useState, type ReactNode, useEffect } from 'react';
+import { Grid, Typography, Container, Box, type Theme } from '@mui/material';
+import type { WithStyles } from '@mui/styles';
 import withStyles from '@mui/styles/withStyles';
 import createStyles from '@mui/styles/createStyles';
 import SwipeableViews from 'react-swipeable-views';
 
 import type { Site } from 'store/Sites/types';
+// biome-ignore lint/suspicious/noShadowRestrictedNames: pre-existing, kept when switching from ESLint
 import Map from './Map';
 import Form from './Form';
 import UploadMedia from './UploadMedia';

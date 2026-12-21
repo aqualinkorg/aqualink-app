@@ -1,7 +1,7 @@
-import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
-import { HomePageState, SiteOnMap } from './types';
-import { siteOptions } from '../Sites/types';
+import type { HomePageState, SiteOnMap } from './types';
+import type { siteOptions } from '../Sites/types';
 import type { RootState } from '../configure';
 
 const homepageInitialState: HomePageState = {

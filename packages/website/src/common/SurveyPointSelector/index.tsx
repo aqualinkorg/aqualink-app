@@ -1,5 +1,5 @@
-import { Button, MenuItem, TextField, Theme } from '@mui/material';
-import { WithStyles } from '@mui/styles';
+import { Button, MenuItem, TextField, type Theme } from '@mui/material';
+import type { WithStyles } from '@mui/styles';
 import createStyles from '@mui/styles/createStyles';
 import withStyles from '@mui/styles/withStyles';
 import React from 'react';
@@ -7,7 +7,7 @@ import { useSelector } from 'react-redux';
 import AddIcon from '@mui/icons-material/Add';
 import classNames from 'classnames';
 import { siteDetailsSelector } from 'store/Sites/selectedSiteSlice';
-import { SurveyPoints } from 'store/Sites/types';
+import type { SurveyPoints } from 'store/Sites/types';
 import NewSurveyPointDialog from '../NewSurveyPointDialog';
 
 function SurveyPointSelector({

@@ -1,5 +1,4 @@
-/* eslint-disable react/prefer-stateless-function */
-import React, { Component, PropsWithChildren } from 'react';
+import React, { Component, type PropsWithChildren } from 'react';
 import ErrorPage from 'common/ErrorPage';
 
 interface ErrorBoundaryState {
@@ -7,9 +6,11 @@ interface ErrorBoundaryState {
 }
 
 class ErrorBoundary extends Component<
+  // biome-ignore lint/complexity/noBannedTypes: pre-existing, kept when switching from ESLint
   PropsWithChildren<{}>,
   ErrorBoundaryState
 > {
+  // biome-ignore lint/complexity/noBannedTypes: pre-existing, kept when switching from ESLint
   constructor(props: PropsWithChildren<{}>) {
     super(props);
     this.state = { hasError: false };

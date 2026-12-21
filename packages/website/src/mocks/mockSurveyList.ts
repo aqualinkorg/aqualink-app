@@ -1,4 +1,4 @@
-import { SurveyListItem } from 'store/Survey/types';
+import type { SurveyListItem } from 'store/Survey/types';
 
 export const mockSurveyList: SurveyListItem = {
   comments: 'No comments',

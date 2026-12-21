@@ -3,7 +3,7 @@ import { Grid, IconButton, Typography } from '@mui/material';
 import makeStyles from '@mui/styles/makeStyles';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import { Link } from 'react-router-dom';
-import { Site } from 'store/Sites/types';
+import type { Site } from 'store/Sites/types';
 
 const exampleFiles = ['hobo', 'sonde', 'metlog', 'hui'];
 

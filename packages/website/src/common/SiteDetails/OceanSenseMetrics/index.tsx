@@ -2,14 +2,14 @@ import React from 'react';
 import {
   Grid,
   Box,
-  Theme,
+  type Theme,
   Typography,
   Chip,
   useTheme,
   useMediaQuery,
   CircularProgress,
 } from '@mui/material';
-import { WithStyles } from '@mui/styles';
+import type { WithStyles } from '@mui/styles';
 import withStyles from '@mui/styles/withStyles';
 import createStyles from '@mui/styles/createStyles';
 import { grey } from '@mui/material/colors';
@@ -20,7 +20,7 @@ import {
   siteLatestOceanSenseDataLoadingSelector,
   siteLatestOceanSenseDataSelector,
 } from 'store/Sites/selectedSiteSlice';
-import { OceanSenseData, OceanSenseKeys } from 'store/Sites/types';
+import type { OceanSenseData, OceanSenseKeys } from 'store/Sites/types';
 import { formatNumber } from 'helpers/numberUtils';
 import { toRelativeTime } from 'helpers/dates';
 import UpdateInfo from '../../UpdateInfo';
@@ -179,7 +179,8 @@ const styles = (theme: Theme) =>
     },
   });
 
-interface OceanSenseMetricsIncomingProps {}
+// biome-ignore lint/complexity/noBannedTypes: pre-existing, kept when switching from ESLint
+type OceanSenseMetricsIncomingProps = {};
 
 type OceanSenseMetricsProps = OceanSenseMetricsIncomingProps &
   WithStyles<typeof styles>;

@@ -1,10 +1,9 @@
-/* eslint-disable import/no-extraneous-dependencies */
-import React, { PropsWithChildren } from 'react';
+import React, { type PropsWithChildren } from 'react';
 
-import { render, RenderOptions } from '@testing-library/react';
+import { render, type RenderOptions } from '@testing-library/react';
 import { Provider } from 'react-redux';
 import theme from 'layout/App/theme';
-import { Store } from 'redux';
+import type { Store } from 'redux';
 import { BrowserRouter } from 'react-router-dom';
 import { ThemeProvider } from '@mui/material/styles';
 

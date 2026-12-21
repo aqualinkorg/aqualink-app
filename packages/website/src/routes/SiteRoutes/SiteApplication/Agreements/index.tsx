@@ -5,10 +5,10 @@ import {
   FormGroup,
   FormControlLabel,
 } from '@mui/material';
-import { WithStyles } from '@mui/styles';
+import type { WithStyles } from '@mui/styles';
 import withStyles from '@mui/styles/withStyles';
 import createStyles from '@mui/styles/createStyles';
-import { AgreementsChecked } from '../types';
+import type { AgreementsChecked } from '../types';
 
 const agreements: { id: keyof AgreementsChecked; label: string }[] = [
   { id: 'shipping', label: 'Handle any shipping and permitting charges' },

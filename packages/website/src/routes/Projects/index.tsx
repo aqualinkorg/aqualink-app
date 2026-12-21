@@ -3,11 +3,11 @@ import {
   Box,
   CardMedia,
   Link as MuiLink,
-  Theme,
+  type Theme,
   Typography,
 } from '@mui/material';
 import { Link } from 'react-router-dom';
-import { WithStyles } from '@mui/styles';
+import type { WithStyles } from '@mui/styles';
 import withStyles from '@mui/styles/withStyles';
 import createStyles from '@mui/styles/createStyles';
 import classNames from 'classnames';

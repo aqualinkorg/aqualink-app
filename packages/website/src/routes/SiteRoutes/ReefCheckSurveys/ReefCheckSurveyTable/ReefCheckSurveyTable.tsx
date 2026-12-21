@@ -7,12 +7,12 @@ import {
   TableRow,
   TableCell,
   TableBody,
-  TableCellProps,
-  Theme,
+  type TableCellProps,
+  type Theme,
   Skeleton,
 } from '@mui/material';
 import withStyles from '@mui/styles/withStyles';
-import { createStyles, WithStyles } from '@mui/styles';
+import { createStyles, type WithStyles } from '@mui/styles';
 import { times } from 'lodash';
 import React from 'react';
 

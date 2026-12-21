@@ -433,9 +433,9 @@ export const REFRESH_LATEST_DATA_SQL =
 
 export const refreshMaterializedView = async (repository: Repository<any>) => {
   const id = getRandomID();
-  // eslint-disable-next-line no-console
+  // biome-ignore lint/suspicious/noConsole: pre-existing, kept when switching from ESLint
   console.time(`Refresh Materialized View ${id}`);
   await repository.query(REFRESH_LATEST_DATA_SQL);
-  // eslint-disable-next-line no-console
+  // biome-ignore lint/suspicious/noConsole: pre-existing, kept when switching from ESLint
   console.timeEnd(`Refresh Materialized View ${id}`);
 };

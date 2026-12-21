@@ -1,7 +1,13 @@
 import React from 'react';
-import { Box, Button, Link as MuiLink, Theme, Typography } from '@mui/material';
+import {
+  Box,
+  Button,
+  Link as MuiLink,
+  type Theme,
+  Typography,
+} from '@mui/material';
 import { Link } from 'react-router-dom';
-import { WithStyles } from '@mui/styles';
+import type { WithStyles } from '@mui/styles';
 import withStyles from '@mui/styles/withStyles';
 import createStyles from '@mui/styles/createStyles';
 import InfoNavBar from 'common/InfoNavBar';

@@ -68,6 +68,7 @@ export class SiteSurveyPointsService {
     updateSiteSurveyPointDto: UpdateSiteSurveyPointDto,
   ): Promise<SiteSurveyPoint> {
     const { latitude, longitude, siteId } = updateSiteSurveyPointDto;
+    // biome-ignore lint/complexity/noBannedTypes: pre-existing, kept when switching from ESLint
     const polygon: { polygon: GeoJSON } | {} =
       longitude !== undefined && latitude !== undefined
         ? {

@@ -3,13 +3,13 @@ import { Button } from '@mui/material';
 import { useSelector } from 'react-redux';
 import { siteTimeSeriesDataRangeSelector } from 'store/Sites/selectedSiteSlice';
 import { useSnackbar } from 'notistack';
-import { MetricsKeys } from 'store/Sites/types';
+import type { MetricsKeys } from 'store/Sites/types';
 import { downloadBlob } from 'utils/utils';
 import { constructTimeSeriesDataCsvRequestUrl } from 'helpers/siteUtils';
 import monitoringServices from 'services/monitoringServices';
 import { userInfoSelector } from 'store/User/userSlice';
 import { MonitoringMetric } from 'utils/types';
-import { CSVColumnData } from './types';
+import type { CSVColumnData } from './types';
 import DownloadCSVDialog from './DownloadCSVDialog';
 
 interface DownloadCSVButtonParams {

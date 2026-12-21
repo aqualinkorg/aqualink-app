@@ -1,6 +1,4 @@
-/* eslint-disable fp/no-mutating-methods */
-/* eslint-disable fp/no-mutation */
-import { createReadStream, existsSync } from 'fs';
+import { createReadStream, existsSync } from 'node:fs';
 import xlsx from 'node-xlsx';
 import { DataSource, DataSourceOptions } from 'typeorm';
 import { Logger } from '@nestjs/common';
@@ -262,6 +260,7 @@ async function uploadSites({ filePath, dryRun, all }: Args) {
     const existingSites = await reefCheckSiteRepository.find({
       select: ['id'],
     });
+    // biome-ignore lint/suspicious/useIterableCallbackReturn: pre-existing, kept when switching from ESLint
     existingSites.forEach((site) => existingSiteIds.add(site.id));
     logger.log(`Found ${existingSiteIds.size} existing ReefCheckSite IDs.`);
   }
@@ -395,6 +394,7 @@ async function uploadSurveys({ filePath, dryRun, all }: Args) {
     const existingSurveys = await reefCheckSurveyRepository.find({
       select: ['id'],
     });
+    // biome-ignore lint/suspicious/useIterableCallbackReturn: pre-existing, kept when switching from ESLint
     existingSurveys.forEach((survey) => existingSurveyIds.add(survey.id));
     logger.log(`Found ${existingSurveyIds.size} existing ReefCheckSurvey IDs.`);
   }

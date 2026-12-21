@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Theme } from '@mui/material';
-import { WithStyles } from '@mui/styles';
+import type { Theme } from '@mui/material';
+import type { WithStyles } from '@mui/styles';
 import createStyles from '@mui/styles/createStyles';
 import withStyles from '@mui/styles/withStyles';
 import LayersIcon from '@mui/icons-material/Layers';
@@ -56,6 +56,7 @@ function LayerSwitcher({
       >
         <LayersIcon color="primary" />
       </button>
+      {/** biome-ignore lint/a11y/useSemanticElements: pre-existing, kept when switching from ESLint */}
       <div
         className={classes.panel}
         style={{ display: open ? 'block' : 'none' }}

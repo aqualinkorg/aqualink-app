@@ -1,9 +1,9 @@
 import {
   createSlice,
   createAsyncThunk,
-  PayloadAction,
-  ActionReducerMapBuilder,
-  AsyncThunk,
+  type PayloadAction,
+  type ActionReducerMapBuilder,
+  type AsyncThunk,
 } from '@reduxjs/toolkit';
 
 import { isManager } from 'helpers/user';
@@ -21,7 +21,7 @@ import type {
 } from './types';
 import type { RootState, CreateAsyncThunkTypes } from '../configure';
 import { constructUserObject } from './helpers';
-import { UpdateSiteNameFromListArgs } from '../Sites/types';
+import type { UpdateSiteNameFromListArgs } from '../Sites/types';
 
 const userInitialState: UserState = {
   userInfo: null,
@@ -40,9 +40,9 @@ export const createUser = createAsyncThunk<
     { fullName, email, organization, password }: UserRegisterParams,
     { rejectWithValue },
   ) => {
+    // biome-ignore lint/suspicious/noImplicitAnyLet: pre-existing, kept when switching from ESLint
     let user;
     try {
-      // eslint-disable-next-line fp/no-mutation
       user = (await userServices.createUser(email, password))?.user;
       const token = await user?.getIdToken();
 

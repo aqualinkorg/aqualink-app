@@ -1,8 +1,8 @@
 import React from 'react';
 import { useSelector } from 'react-redux';
 import { reefCheckSurveySelector } from 'store/ReefCheckSurveys/reefCheckSurveySlice';
-import { ReefCheckOrganism } from 'store/ReefCheckSurveys/types';
-import { ColumnDef, ReefCheckSurveyTable } from './ReefCheckSurveyTable';
+import type { ReefCheckOrganism } from 'store/ReefCheckSurveys/types';
+import { type ColumnDef, ReefCheckSurveyTable } from './ReefCheckSurveyTable';
 import { segmentsTotalSortComparator } from './utils';
 
 type ReefCheckSurveyOrganismsTableProps = {
@@ -20,7 +20,6 @@ export function ReefCheckSurveyOrganismsTable({
 }: ReefCheckSurveyOrganismsTableProps) {
   const { survey, loading, error } = useSelector(reefCheckSurveySelector);
   const rows =
-    // eslint-disable-next-line fp/no-mutating-methods
     survey?.organisms.filter(filter).sort(segmentsTotalSortComparator) ?? [];
 
   if (error) {

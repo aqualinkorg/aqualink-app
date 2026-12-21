@@ -1,14 +1,14 @@
 import React from 'react';
 import classnames from 'classnames';
-import { Grid, GridProps, Theme } from '@mui/material';
+import { Grid, type GridProps, type Theme } from '@mui/material';
 
 import makeStyles from '@mui/styles/makeStyles';
 
-import { Site, Sources, TimeSeriesSurveyPoint } from 'store/Sites/types';
+import type { Site, Sources, TimeSeriesSurveyPoint } from 'store/Sites/types';
 import AnalysisCard from './AnalysisCard';
 import Chart from './Chart';
 import Header from './Header';
-import { AvailableRange, RangeValue } from './types';
+import type { AvailableRange, RangeValue } from './types';
 import type { Dataset } from '../index';
 
 const useStyles = makeStyles((theme: Theme) => ({

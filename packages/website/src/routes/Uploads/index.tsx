@@ -8,12 +8,12 @@ import {
   TextField,
   Typography,
 } from '@mui/material';
-import { Theme } from '@mui/material/styles';
+import type { Theme } from '@mui/material/styles';
 import makeStyles from '@mui/styles/makeStyles';
 import DropZone from 'common/FileUploads/Dropzone';
 import NavBar from 'common/NavBar';
 import React from 'react';
-import { DropzoneProps } from 'react-dropzone';
+import type { DropzoneProps } from 'react-dropzone';
 import { useSelector } from 'react-redux';
 import { useAppDispatch } from 'store/hooks';
 import { userInfoSelector } from 'store/User/userSlice';
@@ -26,10 +26,10 @@ import {
   uploadsResponseSelector,
 } from 'store/uploads/uploadsSlice';
 import StatusSnackbar from 'common/StatusSnackbar';
-import { UploadTimeSeriesResult } from 'services/uploadServices';
+import type { UploadTimeSeriesResult } from 'services/uploadServices';
 import UploadWarnings from 'common/FileUploads/UploadWarnings';
 import { useNavigate } from 'react-router-dom';
-import { Sources } from 'store/Sites/types';
+import type { Sources } from 'store/Sites/types';
 import SitesTable from './SitesTable';
 import { OptionsList, selectProps, SENSOR_TYPES } from './utils';
 
@@ -53,7 +53,6 @@ function Uploads() {
   const [uploadDetails, setUploadDetails] = React.useState<
     UploadTimeSeriesResult[]
   >([]);
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [selectedSource, setSelectedSource] =
     React.useState<Sources>('sheet_data');
   const [siteTimezone, setSiteTimezone] = React.useState(false);
@@ -86,7 +85,6 @@ function Uploads() {
   const onStatusSnackbarClose = () => setIsErrorSnackbarOpen(false);
 
   const handleRefreshOnSuccessUpload = () => {
-    // eslint-disable-next-line fp/no-mutating-methods
     navigate(`/map`);
   };
 

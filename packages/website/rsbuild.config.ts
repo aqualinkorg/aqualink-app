@@ -4,7 +4,6 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig, loadEnv } from '@rsbuild/core';
 import { pluginReact } from '@rsbuild/plugin-react';
 import { pluginSvgr } from '@rsbuild/plugin-svgr';
-import { pluginEslint } from "@rsbuild/plugin-eslint";
 
 const { publicVars, rawPublicVars } = loadEnv({ prefixes: ['REACT_APP_'] });
 const sitesApiBase = String(
@@ -23,7 +22,6 @@ export default defineConfig((env) => ({
   plugins: [
     pluginReact(),
     pluginSvgr({ mixedImport: true }),
-    pluginEslint({ enable: false }),
   ],
   html: {
     template: './public/index.html',

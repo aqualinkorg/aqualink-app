@@ -1,7 +1,14 @@
 import React from 'react';
-import { AppBar, Toolbar, Grid, Typography, Theme, Link } from '@mui/material';
+import {
+  AppBar,
+  Toolbar,
+  Grid,
+  Typography,
+  type Theme,
+  Link,
+} from '@mui/material';
 
-import { WithStyles } from '@mui/styles';
+import type { WithStyles } from '@mui/styles';
 import withStyles from '@mui/styles/withStyles';
 import createStyles from '@mui/styles/createStyles';
 

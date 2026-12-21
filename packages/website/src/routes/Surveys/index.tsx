@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { LinearProgress, Grid, Typography, Container } from '@mui/material';
-import { WithStyles } from '@mui/styles';
+import type { WithStyles } from '@mui/styles';
 import withStyles from '@mui/styles/withStyles';
 import createStyles from '@mui/styles/createStyles';
 import { useSelector } from 'react-redux';
@@ -45,26 +45,23 @@ function Surveys({ classes }: SurveysProps) {
   return (
     <>
       <NavBar searchLocation />
-      <>
-        {/* eslint-disable-next-line no-nested-ternary */}
-        {siteDetails && !error ? (
-          surveyId ? (
-            <SurveyViewPage site={siteDetails} surveyId={surveyId} />
-          ) : (
-            <NewSurvey site={siteDetails} />
-          )
+      {siteDetails && !error ? (
+        surveyId ? (
+          <SurveyViewPage site={siteDetails} surveyId={surveyId} />
         ) : (
-          <Container className={classes.noData}>
-            <Grid container direction="column" alignItems="center">
-              <Grid item>
-                <Typography gutterBottom color="primary" variant="h2">
-                  No Data Found
-                </Typography>
-              </Grid>
+          <NewSurvey site={siteDetails} />
+        )
+      ) : (
+        <Container className={classes.noData}>
+          <Grid container direction="column" alignItems="center">
+            <Grid item>
+              <Typography gutterBottom color="primary" variant="h2">
+                No Data Found
+              </Typography>
             </Grid>
-          </Container>
-        )}
-      </>
+          </Grid>
+        </Container>
+      )}
       <Footer />
     </>
   );
@@ -79,7 +76,8 @@ const styles = () =>
     },
   });
 
-interface SurveysIncomingProps {}
+// biome-ignore lint/complexity/noBannedTypes: pre-existing, kept when switching from ESLint
+type SurveysIncomingProps = {};
 
 type SurveysProps = SurveysIncomingProps & WithStyles<typeof styles>;
 

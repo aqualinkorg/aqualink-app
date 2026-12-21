@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { Tooltip, IconButton, useTheme, Theme } from '@mui/material';
-import { WithStyles } from '@mui/styles';
+import { Tooltip, IconButton, useTheme, type Theme } from '@mui/material';
+import type { WithStyles } from '@mui/styles';
 import createStyles from '@mui/styles/createStyles';
 import withStyles from '@mui/styles/withStyles';
 import { useSelector } from 'react-redux';

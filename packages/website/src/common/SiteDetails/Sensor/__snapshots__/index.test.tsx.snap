@@ -35,7 +35,7 @@ exports[`Sensor Card > should render with given state from Redux store 1`] = `
       classname="Sensor-content-10"
     >
       <div
-        style="display: grid; gap: 1rem; grid-template-areas: 'value0 image' 'spacer1 image' 'value1 image'; padding: 1rem;"
+        style="display: grid; gap: 1rem; grid-template-areas: "value0 image" "spacer1 image" "value1 image"; padding: 1rem;"
       >
         <div
           style="grid-area: value0;"

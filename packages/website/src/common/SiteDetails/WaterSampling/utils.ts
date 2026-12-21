@@ -1,6 +1,6 @@
 import { formatNumber } from 'helpers/numberUtils';
-import { Metrics, MetricsKeys, Sources } from 'store/Sites/types';
-import { GridProps } from '@mui/material';
+import type { Metrics, MetricsKeys, Sources } from 'store/Sites/types';
+import type { GridProps } from '@mui/material';
 import siteServices from 'services/siteServices';
 import { timeSeriesRequest } from 'store/Sites/helpers';
 import { getSondeConfig } from 'constants/chartConfigs/sondeConfig';
@@ -488,6 +488,7 @@ export async function getCardData(
 
         const minDate = inLastYear.reduce((min, curr) => {
           const currMin = curr.minDate || curr.dataUpload.minDate;
+          // biome-ignore lint/complexity/useMathMinMax: pre-existing, kept when switching from ESLint
           return currMin < min ? currMin : min;
         }, new Date().toISOString());
 
@@ -495,6 +496,7 @@ export async function getCardData(
           inLastYear.length > 0
             ? inLastYear.reduce((max, curr) => {
                 const currMax = curr.maxDate || curr.dataUpload.maxDate;
+                // biome-ignore lint/complexity/useMathMinMax: pre-existing, kept when switching from ESLint
                 return currMax > max ? currMax : max;
               }, new Date(0).toISOString())
             : new Date().toISOString();
@@ -533,6 +535,7 @@ export async function getCardData(
 
         const minDate = inLastYear.reduce((min, curr) => {
           const currMin = curr.minDate || curr.dataUpload.minDate;
+          // biome-ignore lint/complexity/useMathMinMax: pre-existing, kept when switching from ESLint
           return currMin < min ? currMin : min;
         }, new Date().toISOString());
 
@@ -540,6 +543,7 @@ export async function getCardData(
           inLastYear.length > 0
             ? inLastYear.reduce((max, curr) => {
                 const currMax = curr.maxDate || curr.dataUpload.maxDate;
+                // biome-ignore lint/complexity/useMathMinMax: pre-existing, kept when switching from ESLint
                 return currMax > max ? currMax : max;
               }, new Date(0).toISOString())
             : new Date().toISOString();
@@ -569,7 +573,6 @@ export async function getCardData(
         };
       }
       case 'sonde': {
-        // eslint-disable-next-line fp/no-mutating-methods
         uploads.sort((a, b) => {
           if (a.maxDate && b.maxDate) {
             const timeA = new Date(a.maxDate).getTime();

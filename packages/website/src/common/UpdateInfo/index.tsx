@@ -1,5 +1,5 @@
 import React from 'react';
-import { Theme, Grid, Box, Typography } from '@mui/material';
+import { type Theme, Grid, Box, Typography } from '@mui/material';
 import makeStyles from '@mui/styles/makeStyles';
 import { grey } from '@mui/material/colors';
 import UpdateIcon from '@mui/icons-material/Update';

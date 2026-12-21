@@ -2,10 +2,10 @@ import React, { useEffect, useState } from 'react';
 import {
   Grid,
   TextField,
-  Theme,
+  type Theme,
   MenuItem,
   Button,
-  ButtonProps,
+  type ButtonProps,
   FormControlLabel,
   Checkbox,
 } from '@mui/material';
@@ -14,7 +14,7 @@ import AddIcon from '@mui/icons-material/Add';
 import { Link } from 'react-router-dom';
 
 import { useSelector } from 'react-redux';
-import { Site, Sources } from 'store/Sites/types';
+import type { Site, Sources } from 'store/Sites/types';
 import { uploadsTargetSelector } from 'store/uploads/uploadsSlice';
 import NewSurveyPointDialog from 'common/NewSurveyPointDialog';
 import { OptionsList, selectProps, SENSOR_TYPES } from 'routes/Uploads/utils';
@@ -103,7 +103,6 @@ function Selectors({
       setSelectedPointIndex(undefined);
       setSelectedSensorIndex(undefined);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [uploadsTarget]);
 
   return (

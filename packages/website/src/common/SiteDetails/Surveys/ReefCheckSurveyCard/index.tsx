@@ -9,15 +9,18 @@ import {
   TableContainer,
   TableHead,
   TableRow,
-  Theme,
+  type Theme,
   Typography,
 } from '@mui/material';
-import { createStyles, WithStyles } from '@mui/styles';
+import { createStyles, type WithStyles } from '@mui/styles';
 import withStyles from '@mui/styles/withStyles';
 import { groupBy, times } from 'lodash';
 import { Link } from 'react-router-dom';
 import cls from 'classnames';
-import { reefCheckImpactRows, ReefCheckSurvey } from 'store/ReefCheckSurveys';
+import {
+  reefCheckImpactRows,
+  type ReefCheckSurvey,
+} from 'store/ReefCheckSurveys';
 import { formatReefCheckSurveyDate } from 'routes/SiteRoutes/ReefCheckSurveys/ReefCheckSurveySummary';
 import reefCheckLogo from '../../../../assets/img/reef-check-logo.png';
 
@@ -37,7 +40,6 @@ function ReefCheckSurveyCardComponent({
   classes,
 }: ReefCheckSurveyCardProps) {
   const stats = groupBy(
-    // eslint-disable-next-line fp/no-mutating-methods
     survey.organisms
       .map((organism) => ({
         ...organism,

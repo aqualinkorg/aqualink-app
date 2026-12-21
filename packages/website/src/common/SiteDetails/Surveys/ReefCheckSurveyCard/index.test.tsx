@@ -1,7 +1,7 @@
 import React from 'react';
 import { render } from '@testing-library/react';
 import { mockReefCheckSurvey } from 'mocks/mockReefCheckSurvey';
-import { ReefCheckSurvey } from 'store/ReefCheckSurveys';
+import type { ReefCheckSurvey } from 'store/ReefCheckSurveys';
 import { BrowserRouter } from 'react-router-dom';
 import { ThemeProvider } from '@mui/material';
 import theme from 'layout/App/theme';

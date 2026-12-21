@@ -1,7 +1,7 @@
 import React from 'react';
-import { Link, LinkProps } from 'react-router-dom';
-import { IconButton, Tooltip, TooltipProps } from '@mui/material';
-import { WithStyles } from '@mui/styles';
+import { Link, type LinkProps } from 'react-router-dom';
+import { IconButton, Tooltip, type TooltipProps } from '@mui/material';
+import type { WithStyles } from '@mui/styles';
 import withStyles from '@mui/styles/withStyles';
 import createStyles from '@mui/styles/createStyles';
 import { Launch } from '@mui/icons-material';

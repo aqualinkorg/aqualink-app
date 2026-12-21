@@ -4,7 +4,7 @@ import {
   DialogContent,
   DialogTitle,
   IconButton,
-  Theme,
+  type Theme,
   Typography,
   List,
   ListItem,
@@ -17,7 +17,7 @@ import CloseIcon from '@mui/icons-material/Close';
 import WarningIcon from '@mui/icons-material/Warning';
 import { yellow } from '@mui/material/colors';
 
-import { UploadTimeSeriesResult } from 'services/uploadServices';
+import type { UploadTimeSeriesResult } from 'services/uploadServices';
 
 const YELLOW = yellow[600];
 
@@ -55,8 +55,12 @@ function DetailsDialog({ open, details, onClose }: DetailsDialogProps) {
         <List>
           {details.map(({ file, ignoredHeaders }, index) =>
             ignoredHeaders?.length ? (
-              // eslint-disable-next-line react/no-array-index-key
-              <ListItem key={`${file}-${index}`}>
+              <ListItem
+                key={`${file}-${
+                  // biome-ignore lint/suspicious/noArrayIndexKey: pre-existing, kept when switching from ESLint
+                  index
+                }`}
+              >
                 <ListItemAvatar>
                   <Avatar className={classes.avatar}>
                     <WarningIcon />

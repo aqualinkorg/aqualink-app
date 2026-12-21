@@ -1,20 +1,19 @@
-/* eslint-disable no-nested-ternary */
 import React, { useCallback, useEffect, useState } from 'react';
 import {
-  Theme,
+  type Theme,
   Grid,
   Typography,
   Container,
   Button,
   CircularProgress,
 } from '@mui/material';
-import { WithStyles } from '@mui/styles';
+import type { WithStyles } from '@mui/styles';
 import withStyles from '@mui/styles/withStyles';
 import createStyles from '@mui/styles/createStyles';
 import { useSelector } from 'react-redux';
 import { useAppDispatch } from 'store/hooks';
 import { Link, useParams } from 'react-router-dom';
-import { AxiosError } from 'axios';
+import type { AxiosError } from 'axios';
 
 import { getSiteNameAndRegion } from 'store/Sites/helpers';
 import {
@@ -27,14 +26,14 @@ import {
   siteLoadingSelector,
   siteRequest,
 } from 'store/Sites/selectedSiteSlice';
-import { SiteApplication, SiteApplyParams } from 'store/Sites/types';
+import type { SiteApplication, SiteApplyParams } from 'store/Sites/types';
 import { isAdmin } from 'helpers/user';
 import SignInDialog from 'common/SignInDialog';
 import RegisterDialog from 'common/RegisterDialog';
 import NavBar from 'common/NavBar';
 import Footer from 'common/Footer';
 import siteServices from 'services/siteServices';
-import { AgreementsChecked } from './types';
+import type { AgreementsChecked } from './types';
 import Obligations from './Obligations';
 import Agreements from './Agreements';
 import Form from './Form';
@@ -127,7 +126,6 @@ function Apply({ classes }: ApplyProps) {
         setLoading(true);
         siteServices
           .applySite(siteId, siteApplication.appId, data, user.token)
-          // eslint-disable-next-line consistent-return
           .then(() => {
             if (!site?.name && user?.token) {
               return siteServices.updateSite(

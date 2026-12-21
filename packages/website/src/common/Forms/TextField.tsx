@@ -1,11 +1,11 @@
-import React, { ChangeEvent, FocusEvent } from 'react';
-import { TextField, BaseTextFieldProps } from '@mui/material';
+import React, { type ChangeEvent, type FocusEvent } from 'react';
+import { TextField, type BaseTextFieldProps } from '@mui/material';
 
-import { WithStyles } from '@mui/styles';
+import type { WithStyles } from '@mui/styles';
 import withStyles from '@mui/styles/withStyles';
 import createStyles from '@mui/styles/createStyles';
 
-import { FormField } from 'hooks/useFormField';
+import type { FormField } from 'hooks/useFormField';
 
 function CustomTextfield({
   formField,

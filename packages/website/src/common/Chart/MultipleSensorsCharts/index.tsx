@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import isISODate from 'validator/lib/isISO8601';
-import { Box, Container, Theme } from '@mui/material';
+import { Box, Container, type Theme } from '@mui/material';
 import makeStyles from '@mui/styles/makeStyles';
+// biome-ignore lint/suspicious/noShadowRestrictedNames: pre-existing, kept when switching from ESLint
 import { camelCase, isNaN, snakeCase, sortBy } from 'lodash';
 import { useSelector } from 'react-redux';
 import { useAppDispatch } from 'store/hooks';
@@ -25,7 +26,7 @@ import {
   siteTimeSeriesDataRequest,
   siteTimeSeriesDataSelector,
 } from 'store/Sites/selectedSiteSlice';
-import {
+import type {
   Metrics,
   MetricsKeys,
   Site,
@@ -35,7 +36,7 @@ import {
 import { useQueryParam } from 'hooks/useQueryParams';
 import { rangeOverlapWithRange, isBefore, setTimeZone } from 'helpers/dates';
 import { getSourceRanges } from 'helpers/siteUtils';
-import { BaseSourceConfig, MonitoringMetric } from 'utils/types';
+import { type BaseSourceConfig, MonitoringMetric } from 'utils/types';
 import {
   DEFAULT_METRICS,
   getPublicSpotterMetrics,
@@ -64,7 +65,7 @@ import {
   generateTempAnalysisDatasets,
   localizedEndOfDay,
 } from './helpers';
-import { RangeValue } from './types';
+import type { RangeValue } from './types';
 import DownloadCSVButton from './DownloadCSVButton';
 import {
   getHuiConfig,
@@ -761,6 +762,7 @@ function MultipleSensorsCharts({
     setEndDate(DateTime.fromISO(pickerLocalEndDate).endOf('day').toISOString());
   }, [pickerEndDate, pickerStartDate, site?.timezone]);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: pre-existing, kept when switching from ESLint
   useEffect(() => {
     if (pickerStartDate && pickerEndDate && range === 'custom') {
       const newStartParam = DateTime.fromJSDate(
@@ -772,7 +774,6 @@ function MultipleSensorsCharts({
       setStartParam(newStartParam);
       setEndParam(newEndParam);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pickerEndDate, pickerStartDate, range, setEndParam, setStartParam]);
 
   // Set picker error
@@ -876,6 +877,7 @@ function MultipleSensorsCharts({
     }
   };
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: pre-existing, kept when switching from ESLint
   React.useEffect(() => {
     if (
       initialPageLoad &&
@@ -889,7 +891,6 @@ function MultipleSensorsCharts({
       onRangeChange('one_year');
       setInitialPageLoad(false);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     availableSources,
     hasAdditionalSensorData,

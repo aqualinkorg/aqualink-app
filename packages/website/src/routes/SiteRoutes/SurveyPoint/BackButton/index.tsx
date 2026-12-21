@@ -1,6 +1,6 @@
 import React from 'react';
 import { Button, Box, Container, Grid, Typography } from '@mui/material';
-import { WithStyles } from '@mui/styles';
+import type { WithStyles } from '@mui/styles';
 import withStyles from '@mui/styles/withStyles';
 import createStyles from '@mui/styles/createStyles';
 import { ArrowBack } from '@mui/icons-material';

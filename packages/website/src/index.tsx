@@ -1,7 +1,7 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
-import { AxiosError } from 'axios';
-import { CacheAxiosResponse } from 'axios-cache-interceptor';
+import type { AxiosError } from 'axios';
+import type { CacheAxiosResponse } from 'axios-cache-interceptor';
 import './index.css';
 import 'leaflet/dist/leaflet.css';
 import './assets/css/bootstrap.css';
@@ -28,7 +28,7 @@ if (app) {
           const oldToken = store.getState().user.userInfo?.token;
           if (oldToken) {
             const decoded = decodeToken(oldToken) as { exp: number };
-            const now = new Date().getTime();
+            const now = Date.now();
             if (config && status === 401 && decoded.exp < now) {
               // 401 - Unauthorized eror was due to an expired token, renew it.
               const newToken = await user.getIdToken();

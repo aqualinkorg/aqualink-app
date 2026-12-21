@@ -1,4 +1,3 @@
-// eslint-disable-next-line import/no-extraneous-dependencies
 import yargs from 'yargs';
 import { Logger } from '@nestjs/common';
 import { DataSource, DataSourceOptions, Repository } from 'typeorm';
@@ -86,28 +85,21 @@ function createSourceAndInsertTimeSeries(
     let targetSiteSurveyPoint: SiteSurveyPoint | null;
 
     if (point.site !== undefined && point.site !== null) {
-      // eslint-disable-next-line fp/no-mutation
       targetSite = point.site;
-      // eslint-disable-next-line fp/no-mutation
       targetSiteSurveyPoint = null;
     } else if (
       point.siteSurveyPoint !== undefined &&
       point.siteSurveyPoint !== null
     ) {
-      // eslint-disable-next-line fp/no-mutation
       targetSite = point.siteSurveyPoint.site;
-      // eslint-disable-next-line fp/no-mutation
       targetSiteSurveyPoint = point.siteSurveyPoint;
     } else {
-      // eslint-disable-next-line fp/no-mutation
       targetSite = site;
-      // eslint-disable-next-line fp/no-mutation
       targetSiteSurveyPoint = await siteSurveyPointRepository.save({
         name: point.name,
         polygon: createPoint(point.coordinates[1], point.coordinates[0]),
         site,
       });
-      // eslint-disable-next-line fp/no-mutating-methods
       siteSurveyPointsCreated.push(targetSiteSurveyPoint);
     }
 
@@ -144,7 +136,6 @@ function findCenterOfPoints(pointsList: PointInfo[]) {
 
   const centerPoint = center(tPoints);
 
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { d: _d, point } = pointsList.reduce(
     (acc, curr) => {
       const dist = distance(centerPoint, [
@@ -188,6 +179,7 @@ async function run() {
     importedMetrics,
     headerToTokenMap,
   } = await getFilePathData(filePath);
+  // biome-ignore lint/complexity/useIndexOf: pre-existing, kept when switching from ESLint
   const siteNameIndex = headers.findIndex((x) => x === 'SiteName');
   const groupedBySite = groupBy(
     // Remove first row with the titles and filter out empty lines
@@ -302,9 +294,7 @@ async function run() {
           historicalMonthlyMeanRepository,
         );
     if (mainSite.site === undefined) {
-      // eslint-disable-next-line fp/no-mutating-methods
       sitesCreated.push(site);
-      // eslint-disable-next-line fp/no-mutation
       mainSite.site = site;
     }
     await Bluebird.Promise.all(

@@ -7,7 +7,7 @@ import {
   Typography,
   Button,
 } from '@mui/material';
-import { WithStyles, styled } from '@mui/styles';
+import { type WithStyles, styled } from '@mui/styles';
 import withStyles from '@mui/styles/withStyles';
 import createStyles from '@mui/styles/createStyles';
 import { Link } from 'react-router-dom';
@@ -15,11 +15,12 @@ import { isNumber } from 'lodash';
 
 import { formatNumber } from 'helpers/numberUtils';
 import { displayTimeInLocalTimezone } from 'helpers/dates';
-import { Sources } from 'store/Sites/types';
-import { Dataset } from '..';
+import type { Sources } from 'store/Sites/types';
+import type { Dataset } from '..';
 
 export const TOOLTIP_WIDTH = 220;
 
+// biome-ignore lint/complexity/noBannedTypes: pre-existing, kept when switching from ESLint
 const Circle = styled('div')<{}, { color: string; size?: number }>(
   ({ size = 10, color: backgroundColor }) => ({
     marginRight: 5,

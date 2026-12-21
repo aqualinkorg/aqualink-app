@@ -5,23 +5,23 @@ import {
   FormLabel,
   MenuItem,
   Select,
-  Theme,
+  type Theme,
   Typography,
 } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
-import { WithStyles } from '@mui/styles';
+import type { WithStyles } from '@mui/styles';
 import withStyles from '@mui/styles/withStyles';
 import createStyles from '@mui/styles/createStyles';
 import InfoNavBar from 'common/InfoNavBar';
 import infoPageStyles from 'common/styles/infoPageStyles';
 import { useAppDispatch } from 'store/hooks';
 import { clearSiteFilters, patchSiteFilters } from 'store/Sites/sitesListSlice';
-import { SiteOption } from 'store/Sites/types';
+import type { SiteOption } from 'store/Sites/types';
 import { GaAction, GaCategory, trackButtonClick } from 'utils/google-analytics';
 import { colors } from 'layout/App/theme';
 import { ReactComponent as ChevronIcon } from 'assets/img/landing-page/icon-chevron-down.svg';
 import heroImage from '../../../assets/img/landing-page/hero-clownfish.jpg';
-import { searchFields, SearchFieldName } from '../titles';
+import { searchFields, type SearchFieldName } from '../titles';
 
 function Hero({ classes }: HeroProps) {
   const [searchValues, setSearchValues] = useState<

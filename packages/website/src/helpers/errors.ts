@@ -1,5 +1,5 @@
-import { AxiosError } from 'axios';
-import { FirebaseError } from 'firebase/app';
+import type { AxiosError } from 'axios';
+import type { FirebaseError } from 'firebase/app';
 import { get } from 'lodash';
 
 export const getAxiosErrorMessage = (err: unknown) =>

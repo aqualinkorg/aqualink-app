@@ -1,6 +1,6 @@
 const glob = require('glob');
-const path = require('path');
-const fs = require('fs');
+const path = require('node:path');
+const fs = require('node:fs');
 
 /**
  * Looks for all *.entity.{js,ts} files and generates import statements for them. After all the import statements,

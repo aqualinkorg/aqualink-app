@@ -1,5 +1,5 @@
 import React, {
-  MutableRefObject,
+  type MutableRefObject,
   useCallback,
   useEffect,
   useRef,
@@ -9,16 +9,16 @@ import React, {
 import { useSelector } from 'react-redux';
 import { Line } from 'react-chartjs-2';
 import 'chart.js/auto';
-import { Tick } from 'chart.js';
+import type { Tick } from 'chart.js';
 import 'chartjs-adapter-date-fns';
 import { enUS } from 'date-fns/locale';
 import { mergeWith, isEqual } from 'lodash';
 import type { Metrics, ValueWithTimestamp, Sources } from 'store/Sites/types';
 import './plugins/backgroundPlugin';
 import './plugins/annotationPlugin';
-import { SurveyListItem } from 'store/Survey/types';
+import type { SurveyListItem } from 'store/Survey/types';
 import { surveyDetailsSelector } from 'store/Survey/surveySlice';
-import { Range } from 'store/Sites/types';
+import type { Range } from 'store/Sites/types';
 import { convertToLocalTime } from 'helpers/dates';
 import { filterDataToDateRange, useProcessedChartData } from './utils';
 
@@ -58,7 +58,6 @@ export interface Dataset {
 }
 
 export interface ChartProps {
-  // eslint-disable-next-line react/no-unused-prop-types
   siteId: number;
   datasets?: Dataset[];
   timeZone?: string | null;
@@ -70,7 +69,6 @@ export interface ChartProps {
   maxMonthlyMean: number | null;
   background?: boolean;
   showYearInTicks?: boolean;
-  // eslint-disable-next-line react/no-unused-prop-types
   fill?: boolean;
   hideYAxisUnits?: boolean;
 
@@ -135,7 +133,6 @@ function Chart({
   if (forwardRef) {
     // this might be doable with forwardRef or callbacks, but its a little hard since we need to
     // use it in two places
-    // eslint-disable-next-line no-param-reassign
     forwardRef.current = chartRef.current;
   }
 
@@ -143,7 +140,7 @@ function Chart({
 
   const [xPeriod, setXPeriod] = useState<'week' | 'month'>('week');
 
-  // eslint-disable-next-line
+  // biome-ignore lint/correctness/noUnusedVariables: pre-existing, kept when switching from ESLint
   const [hideLastTick, setHideLastTick] = useState<boolean>(false);
 
   const { processedDatasets, xAxisMax, xAxisMin, yAxisMax, yAxisMin } =
@@ -231,6 +228,7 @@ function Chart({
   };
 
   // Catch the "window done resizing" event as suggested by https://css-tricks.com/snippets/jquery/done-resizing-event/
+  // biome-ignore lint/correctness/useExhaustiveDependencies: pre-existing, kept when switching from ESLint
   const onResize = useCallback(() => {
     setTimeout(() => {
       // Resize has stopped so stop updating the chart
@@ -332,7 +330,6 @@ function Chart({
           max: adjustedYMax,
           afterFit: fixedYAxisWidth
             ? (scaleInstance: any) => {
-                // eslint-disable-next-line no-param-reassign, fp/no-mutation
                 scaleInstance.width = fixedYAxisWidth;
               }
             : undefined,

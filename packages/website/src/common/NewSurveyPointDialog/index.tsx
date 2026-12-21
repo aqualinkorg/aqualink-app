@@ -7,8 +7,8 @@ import {
   TextField,
   Typography,
   Button,
-  TextFieldProps,
-  Theme,
+  type TextFieldProps,
+  type Theme,
   IconButton,
 } from '@mui/material';
 import makeStyles from '@mui/styles/makeStyles';
@@ -20,7 +20,7 @@ import { useAppDispatch } from 'store/hooks';
 import { maxLengths } from 'constants/names';
 import { userInfoSelector } from 'store/User/userSlice';
 import { setSiteSurveyPoints } from 'store/Sites/selectedSiteSlice';
-import { SurveyPoints } from 'store/Sites/types';
+import type { SurveyPoints } from 'store/Sites/types';
 import { getAxiosErrorMessage } from 'helpers/errors';
 import siteServices from 'services/siteServices';
 import surveyServices from 'services/surveyServices';
