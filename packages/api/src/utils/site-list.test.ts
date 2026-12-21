@@ -61,6 +61,34 @@ describe('GET /api/sites list shape', () => {
     expect(sources.get(12)).toBeUndefined();
   });
 
+  it('counts any HUI or HWO data and labels each source by its own name', () => {
+    const wq = (siteId: number, source: SourceType, metrics: Metric[]) =>
+      metrics.map((metric) => ({ siteId, metric, value: 1, source }));
+    const threeMetrics = [Metric.PH, Metric.SALINITY, Metric.ODO_CONCENTRATION];
+    const sources = waterQualitySourcesFromRows([
+      // HWO metrics are mostly outside the 3-of-5 list.
+      ...wq(20, SourceType.HWO, [Metric.NITROGEN_TOTAL]),
+      // SeapHOx and sheet uploads qualify with 3 water-quality metrics.
+      ...wq(21, SourceType.SEAPHOX, threeMetrics),
+      ...wq(22, SourceType.SHEET_DATA, threeMetrics),
+      // Metrics are counted per source, not across sources.
+      ...wq(23, SourceType.SONDE, [Metric.PH, Metric.SALINITY]),
+      ...wq(23, SourceType.SPOTTER, [Metric.ODO_CONCENTRATION]),
+      // The same metric twice (two survey points) counts once.
+      ...wq(24, SourceType.SONDE, [Metric.PH, Metric.PH, Metric.SALINITY]),
+      // Several qualifying sources are all listed.
+      ...wq(25, SourceType.SONDE, threeMetrics),
+      ...wq(25, SourceType.HUI, [Metric.TURBIDITY]),
+    ]);
+
+    expect(sources.get(20)).toEqual(['hwo']);
+    expect(sources.get(21)).toEqual(['seaphox']);
+    expect(sources.get(22)).toEqual(['sheet_data']);
+    expect(sources.get(23)).toBeUndefined();
+    expect(sources.get(24)).toBeUndefined();
+    expect(sources.get(25)).toEqual(['hui', 'sonde']);
+  });
+
   it('keeps collection metrics the map reads', () => {
     const collection = collectionDataFromRows(rows);
 

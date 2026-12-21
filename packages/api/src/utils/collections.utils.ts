@@ -14,7 +14,7 @@ export type LatestListRow = {
   source: string;
 };
 
-const SONDE_WATER_QUALITY_METRICS = new Set<string>([
+const WATER_QUALITY_METRICS = new Set<string>([
   Metric.ODO_CONCENTRATION,
   Metric.CHOLOROPHYLL_CONCENTRATION,
   Metric.PH,
@@ -39,9 +39,21 @@ export const collectionDataFromRows = (
     .toJSON();
 
 /**
- * Same rule as the old second latest_data scan: any hui row, or at least
- * three sonde water-quality metric rows. Each source is listed once.
- * Callers that only check `.length` keep the same match.
+ * Sources that count as water quality data as soon as they have any row.
+ * Most of their metrics (enterococcus, nitrogen, phosphorus...) are not in
+ * WATER_QUALITY_METRICS.
+ */
+const ANY_DATA_WATER_QUALITY_SOURCES = new Set<string>([
+  SourceType.HUI,
+  SourceType.HWO,
+]);
+
+/**
+ * Water quality sources for each site, from the same latest_data rows as
+ * collectionData. A source qualifies if it is HUI or HWO with any data, or
+ * if it has at least three distinct metrics from WATER_QUALITY_METRICS
+ * (e.g. sonde, seaphox, sheet_data). Each qualifying source is listed once,
+ * under its own name.
  */
 export const waterQualitySourcesFromRows = (
   rows: LatestListRow[],
@@ -50,17 +62,23 @@ export const waterQualitySourcesFromRows = (
 
   return new Map(
     Object.entries(grouped).flatMap(([siteId, data]) => {
-      const sources = [
-        ...(data.some((row) => row.source === SourceType.HUI)
-          ? [SourceType.HUI]
-          : []),
-        ...(data.filter((row) => SONDE_WATER_QUALITY_METRICS.has(row.metric))
-          .length >= 3
-          ? [SourceType.SONDE]
-          : []),
-      ];
+      const sources = Object.entries(
+        _.groupBy(data, (row) => row.source),
+      ).flatMap(([source, sourceRows]) => {
+        if (ANY_DATA_WATER_QUALITY_SOURCES.has(source)) {
+          return [source];
+        }
+        const metrics = new Set(
+          sourceRows
+            .map((row) => row.metric)
+            .filter((metric) => WATER_QUALITY_METRICS.has(metric)),
+        );
+        return metrics.size >= 3 ? [source] : [];
+      });
 
-      return sources.length ? [[Number(siteId), sources] as const] : [];
+      return sources.length
+        ? [[Number(siteId), _.sortBy(sources)] as const]
+        : [];
     }),
   );
 };
