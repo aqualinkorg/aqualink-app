@@ -1,12 +1,12 @@
 import MonitoringTable, {
-  BodyCell,
-  HeadCell,
-  MonitoringTableProps,
+  type BodyCell,
+  type HeadCell,
+  type MonitoringTableProps,
 } from 'common/MonitoringTable';
 import { DateTime } from 'luxon';
 import React from 'react';
 import monitoringServices, {
-  GetSitesStatusResponse,
+  type GetSitesStatusResponse,
 } from 'services/monitoringServices';
 import MonitoringPageWrapper from '../MonitoringPageWrapper';
 

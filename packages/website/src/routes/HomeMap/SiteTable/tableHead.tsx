@@ -6,10 +6,10 @@ import {
   TableSortLabel,
   Typography,
 } from '@mui/material';
-import { WithStyles } from '@mui/styles';
+import type { WithStyles } from '@mui/styles';
 import createStyles from '@mui/styles/createStyles';
 import withStyles from '@mui/styles/withStyles';
-import { Order, OrderKeys } from './utils';
+import { type Order, OrderKeys } from './utils';
 
 function ColumnTitle({
   title,

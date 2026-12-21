@@ -1,11 +1,11 @@
-import React, { PropsWithChildren } from 'react';
-import { GridProps, Grid, Theme } from '@mui/material';
+import React, { type PropsWithChildren } from 'react';
+import { type GridProps, Grid, type Theme } from '@mui/material';
 import makeStyles from '@mui/styles/makeStyles';
 import createStyles from '@mui/styles/createStyles';
 import classNames from 'classnames';
 
 import Title from './Title';
-import { Value } from './types';
+import type { Value } from './types';
 import LoadingSkeleton from '../../LoadingSkeleton';
 
 const useStyles = makeStyles((theme: Theme) => {

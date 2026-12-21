@@ -1,7 +1,7 @@
 import React from 'react';
 import { Container } from '@mui/material';
 
-import { WithStyles } from '@mui/styles';
+import type { WithStyles } from '@mui/styles';
 import withStyles from '@mui/styles/withStyles';
 import createStyles from '@mui/styles/createStyles';
 

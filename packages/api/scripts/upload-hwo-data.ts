@@ -1,4 +1,3 @@
-// eslint-disable-next-line import/no-extraneous-dependencies
 import yargs from 'yargs';
 import { Logger } from '@nestjs/common';
 import { DataSource, DataSourceOptions } from 'typeorm';
@@ -76,6 +75,7 @@ async function run() {
       headerToTokenMap,
     } = await getFilePathData(filePath);
 
+    // biome-ignore lint/complexity/useIndexOf: pre-existing, kept when switching from ESLint
     const siteIdIndex = headerToTokenMap.findIndex(
       (x) => x === 'aqualink_site_id',
     );
@@ -199,6 +199,5 @@ async function run() {
 
 run().catch((error) => {
   console.error(error);
-  // eslint-disable-next-line fp/no-mutation
   process.exitCode = 1;
 });

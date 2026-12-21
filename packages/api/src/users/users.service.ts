@@ -24,6 +24,7 @@ export class UsersService {
     private siteApplicationRepository: Repository<SiteApplication>,
 
     @InjectRepository(Collection)
+    // biome-ignore lint/correctness/noUnusedPrivateClassMembers: pre-existing, kept when switching from ESLint
     private collectionRepository: Repository<Collection>,
   ) {}
 
@@ -59,9 +60,7 @@ export class UsersService {
         newUser.administeredSites.length &&
         priorAccount.adminLevel !== AdminLevel.SuperAdmin
       ) {
-        // eslint-disable-next-line fp/no-mutation
         priorAccount.adminLevel = AdminLevel.SiteManager;
-        // eslint-disable-next-line fp/no-mutation
         priorAccount.administeredSites = newUser.administeredSites;
       }
     }

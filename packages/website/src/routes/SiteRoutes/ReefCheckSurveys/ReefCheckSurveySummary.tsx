@@ -2,12 +2,12 @@ import {
   Box,
   Link,
   Paper,
-  Theme,
+  type Theme,
   Typography,
   Skeleton,
   Button,
 } from '@mui/material';
-import { createStyles, WithStyles } from '@mui/styles';
+import { createStyles, type WithStyles } from '@mui/styles';
 import { OpenInNew } from '@mui/icons-material';
 import withStyles from '@mui/styles/withStyles';
 

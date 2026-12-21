@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Grid, Theme, Box, useTheme, useMediaQuery } from '@mui/material';
+import { Grid, type Theme, Box, useTheme, useMediaQuery } from '@mui/material';
 import createStyles from '@mui/styles/createStyles';
 import makeStyles from '@mui/styles/makeStyles';
 import classNames from 'classnames';
@@ -17,7 +17,7 @@ import type {
   TimeSeriesDataRange,
   MetricsKeys,
 } from 'store/Sites/types';
-import { SurveyListItem, SurveyPoint } from 'store/Survey/types';
+import type { SurveyListItem, SurveyPoint } from 'store/Survey/types';
 import {
   forecastDataRequest,
   forecastDataSelector,
@@ -36,6 +36,7 @@ import { getMiddlePoint } from 'helpers/map';
 import { formatNumber } from 'helpers/numberUtils';
 import { displayTimeInLocalTimezone } from 'helpers/dates';
 import { DateTime, Interval } from 'luxon';
+// biome-ignore lint/suspicious/noShadowRestrictedNames: pre-existing, kept when switching from ESLint
 import Map from './Map';
 import SketchFab from './SketchFab';
 import FeaturedMedia from './FeaturedMedia';
@@ -46,7 +47,7 @@ import Waves from './Waves';
 import OceanSenseMetrics from './OceanSenseMetrics';
 import Surveys from './Surveys';
 import CardWithTitle from './CardWithTitle';
-import { Value } from './CardWithTitle/types';
+import type { Value } from './CardWithTitle/types';
 import CombinedCharts from '../Chart/CombinedCharts';
 import WaterSamplingCard from './WaterSampling';
 import SeapHOxCard from './SeapHOx';
@@ -88,7 +89,6 @@ function dateRangeWithinInterval(
   interval: Interval,
   dataRange: DataRange[],
 ): boolean {
-  // eslint-disable-next-line fp/no-mutation
   for (let index = 0; index < dataRange.length; index += 1) {
     if (interval.contains(DateTime.fromISO(dataRange[index].maxDate))) {
       return true;
@@ -105,7 +105,6 @@ function sourceWithinDataRangeInterval(
   if (!dataRanges) return false;
 
   const ranges = Object.entries(dataRanges);
-  // eslint-disable-next-line fp/no-mutation
   for (let index = 0; index < ranges.length; index += 1) {
     if (
       ranges[index][1].find(
@@ -232,14 +231,14 @@ function SiteDetails({
 
       const hasSpotterTemperature = Boolean(
         hasRecentSpotterTemperature ||
-        (parsedData.topTemperature &&
-          parsedData.topTemperature.timestamp &&
-          now - new Date(parsedData.topTemperature.timestamp).getTime() <
-            SPOTTER_READING_VALIDITY_MS) ||
-        (parsedData.surfaceTemperature &&
-          parsedData.surfaceTemperature.timestamp &&
-          now - new Date(parsedData.surfaceTemperature.timestamp).getTime() <
-            SPOTTER_READING_VALIDITY_MS),
+          (parsedData.topTemperature &&
+            parsedData.topTemperature.timestamp &&
+            now - new Date(parsedData.topTemperature.timestamp).getTime() <
+              SPOTTER_READING_VALIDITY_MS) ||
+          (parsedData.surfaceTemperature &&
+            parsedData.surfaceTemperature.timestamp &&
+            now - new Date(parsedData.surfaceTemperature.timestamp).getTime() <
+              SPOTTER_READING_VALIDITY_MS),
       );
 
       // Check for Spotter WIND/WAVE data (for Waves component LIVE indicator)
@@ -336,7 +335,7 @@ function SiteDetails({
           parsedData.dissolvedOxygen ||
           parsedData.pressure ||
           parsedData.conductivity) &&
-        (hasSeapHOxInLatestData || hasSeapHOxInRange),
+          (hasSeapHOxInLatestData || hasSeapHOxInRange),
       );
       setHasSeapHOxData(hasSeapHOx);
       setLatestDataAsSofarValues(parsedData);
@@ -349,6 +348,7 @@ function SiteDetails({
     site && latestDataAsSofarValues
       ? [
           // CARD 1: Satellite (always shown)
+          // biome-ignore lint/correctness/useJsxKeyInIterable: pre-existing, kept when switching from ESLint
           <Satellite
             data={latestDataAsSofarValues}
             maxMonthlyMean={site.maxMonthlyMean}
@@ -434,6 +434,7 @@ function SiteDetails({
           })(),
 
           // CARD 4: Waves (always shown)
+          // biome-ignore lint/correctness/useJsxKeyInIterable: pre-existing, kept when switching from ESLint
           <Waves
             data={latestDataAsSofarValues}
             hasSpotter={hasSpotterWindWaveData}

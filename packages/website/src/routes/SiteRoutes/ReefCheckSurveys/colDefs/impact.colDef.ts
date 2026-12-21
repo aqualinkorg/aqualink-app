@@ -1,5 +1,5 @@
 import { mean } from 'lodash';
-import { ReefCheckOrganism } from 'store/ReefCheckSurveys/types';
+import type { ReefCheckOrganism } from 'store/ReefCheckSurveys/types';
 import type { ColumnDef } from '../ReefCheckSurveyTable';
 
 export const impactColumns: ColumnDef<ReefCheckOrganism>[] = [

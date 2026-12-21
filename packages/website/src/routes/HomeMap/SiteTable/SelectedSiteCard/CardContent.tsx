@@ -1,6 +1,6 @@
 import React from 'react';
 import {
-  Theme,
+  type Theme,
   useTheme,
   useMediaQuery,
   Grid,
@@ -16,7 +16,7 @@ import { isNumber } from 'lodash';
 import { Link, useLocation } from 'react-router-dom';
 import classNames from 'classnames';
 
-import { Site } from 'store/Sites/types';
+import type { Site } from 'store/Sites/types';
 import { getSiteNameAndRegion } from 'store/Sites/helpers';
 import { formatNumber } from 'helpers/numberUtils';
 import Chart from 'common/Chart';

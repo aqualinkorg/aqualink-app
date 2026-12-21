@@ -3,7 +3,6 @@ import { resolve } from 'path';
 
 const envPath = process.env.DOTENV_CONFIG_PATH;
 if (!envPath) {
-  // eslint-disable-next-line no-console
   console.error(
     'DOTENV_CONFIG_PATH is required. Use one of:\n' +
       '  yarn config:cloud-functions:prod\n' +
@@ -15,20 +14,17 @@ if (!envPath) {
 
 const resolvedEnvPath = resolve(process.cwd(), envPath);
 if (!existsSync(resolvedEnvPath)) {
-  // eslint-disable-next-line no-console
   console.error(`Env file not found: ${resolvedEnvPath}`);
   process.exit(1);
 }
 
 try {
-  // eslint-disable-next-line import/no-extraneous-dependencies, global-require
   require('dotenv').config({ path: resolvedEnvPath, quiet: true });
 } catch {
   // Pass
 }
 
 // stderr so it is not captured by $(ts-node …) into firebase args
-// eslint-disable-next-line no-console
 console.error(`Loading Firebase functions config from ${resolvedEnvPath}`);
 
 export const functionsConfig = {
@@ -69,7 +65,6 @@ const missing = requiredKeys
   .map(([key]) => key);
 
 if (missing.length > 0) {
-  // eslint-disable-next-line no-console
   console.error(
     `Missing required env vars in ${resolvedEnvPath}: ${missing.join(', ')}`,
   );
@@ -77,7 +72,6 @@ if (missing.length > 0) {
 }
 
 const databaseHost = process.env.DATABASE_URL!.split('@')[1] ?? '(unknown)';
-// eslint-disable-next-line no-console
 console.error(`database.url host → ${databaseHost}`);
 
 const stringifiedConfigsBySection = Object.entries(functionsConfig)
@@ -91,10 +85,8 @@ const stringifiedConfigsBySection = Object.entries(functionsConfig)
   .join(' ');
 
 if (!stringifiedConfigsBySection) {
-  // eslint-disable-next-line no-console
   console.error('No config values to set.');
   process.exit(1);
 }
 
-// eslint-disable-next-line no-console
 console.log(stringifiedConfigsBySection);

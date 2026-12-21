@@ -1,4 +1,4 @@
-import { ReefCheckSurvey } from 'store/ReefCheckSurveys/types';
+import type { ReefCheckSurvey } from 'store/ReefCheckSurveys/types';
 
 export const mockReefCheckSurvey: ReefCheckSurvey = {
   id: '000887f9-b8c4-4c43-bc63-700c0e8b385b',

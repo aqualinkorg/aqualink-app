@@ -1,5 +1,4 @@
 import React, { useCallback, useEffect, useMemo } from 'react';
-/* eslint-disable import/no-unresolved -- package exports map; node resolver predates exports */
 import {
   Layer,
   Marker,
@@ -7,7 +6,6 @@ import {
   useMap,
   type MapLayerMouseEvent,
 } from 'react-map-gl/maplibre';
-/* eslint-enable import/no-unresolved */
 import { useSelector } from 'react-redux';
 import { useAppDispatch } from 'store/hooks';
 import { sitesToDisplayListSelector } from 'store/Sites/sitesListSlice';
@@ -73,7 +71,7 @@ function SensorMarker({
       <div
         style={{ width, height, cursor: 'pointer' }}
         // Sensor SVGs are generated in-app, same markup Leaflet used.
-        // eslint-disable-next-line react/no-danger
+        // biome-ignore lint/security/noDangerouslySetInnerHtml: pre-existing, kept when switching from ESLint
         dangerouslySetInnerHTML={{ __html: html }}
       />
     </Marker>
@@ -152,7 +150,6 @@ export function GlobeSiteMarkers() {
 
     const setSiteCircleCursor = (cursor: string) => {
       // MapLibre exposes the hover cursor only by writing the canvas style.
-      // eslint-disable-next-line fp/no-mutation
       map.getCanvas().style.cursor = cursor;
     };
 

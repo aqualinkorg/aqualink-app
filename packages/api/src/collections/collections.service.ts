@@ -24,6 +24,7 @@ import { Metric } from '../time-series/metrics.enum';
 
 @Injectable()
 export class CollectionsService {
+  // biome-ignore lint/correctness/noUnusedPrivateClassMembers: pre-existing, kept when switching from ESLint
   private logger: Logger = new Logger(CollectionsService.name);
 
   constructor(

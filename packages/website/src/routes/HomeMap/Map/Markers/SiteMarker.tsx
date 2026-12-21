@@ -2,7 +2,7 @@ import { CircleMarker, Marker, useMap } from 'react-leaflet';
 import { useSelector } from 'react-redux';
 import { useAppDispatch } from 'store/hooks';
 import React from 'react';
-import { Site } from 'store/Sites/types';
+import type { Site } from 'store/Sites/types';
 import {
   isSelectedOnMapSelector,
   setSearchResult,

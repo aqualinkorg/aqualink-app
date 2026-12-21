@@ -9,11 +9,11 @@ import {
   Box,
 } from '@mui/material';
 
-import { WithStyles } from '@mui/styles';
+import type { WithStyles } from '@mui/styles';
 import withStyles from '@mui/styles/withStyles';
 import createStyles from '@mui/styles/createStyles';
 
-import { LatestDataASSofarValue } from 'store/Sites/types';
+import type { LatestDataASSofarValue } from 'store/Sites/types';
 import { formatNumber } from 'helpers/numberUtils';
 import {
   dhwColorFinder,

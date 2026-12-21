@@ -8,20 +8,24 @@ import {
   Circle,
   useMapEvents,
 } from 'react-leaflet';
-import L, { LatLng, LatLngBounds, LayersControlEvent } from 'leaflet';
+import L, {
+  type LatLng,
+  type LatLngBounds,
+  type LayersControlEvent,
+} from 'leaflet';
 import {
   CircularProgress,
   IconButton,
   Snackbar,
   Hidden,
   Alert,
-  Theme,
+  type Theme,
 } from '@mui/material';
-import { WithStyles } from '@mui/styles';
+import type { WithStyles } from '@mui/styles';
 import createStyles from '@mui/styles/createStyles';
 import withStyles, {
-  CreateCSSProperties,
-  CSSProperties,
+  type CreateCSSProperties,
+  type CSSProperties,
 } from '@mui/styles/withStyles';
 import MyLocationIcon from '@mui/icons-material/MyLocation';
 import { sitesListLoadingSelector } from 'store/Sites/sitesListSlice';
@@ -29,8 +33,8 @@ import {
   searchResultSelector,
   siteOnMapSelector,
 } from 'store/Homepage/homepageSlice';
-import { CollectionDetails } from 'store/Collection/types';
-import { MapLayerName } from 'store/Homepage/types';
+import type { CollectionDetails } from 'store/Collection/types';
+import type { MapLayerName } from 'store/Homepage/types';
 import { mapConstants } from 'constants/maps';
 import { focusMapOnSite } from 'helpers/map';
 import FullscreenIcon from '@mui/icons-material/Fullscreen';
@@ -112,7 +116,6 @@ function HomepageMap({
       onMapLoad(ref.current);
     }
     // We only want this effect to run once when the ref is set, or when onMapLoad changes
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ref.current, onMapLoad]);
 
   const onLocationSearch = () => {
@@ -303,6 +306,7 @@ function HomepageMap({
   );
 }
 
+// biome-ignore lint/complexity/noBannedTypes: pre-existing, kept when switching from ESLint
 const mapButtonStyles: CSSProperties | CreateCSSProperties<{}> = {
   cursor: 'pointer',
   display: 'flex',

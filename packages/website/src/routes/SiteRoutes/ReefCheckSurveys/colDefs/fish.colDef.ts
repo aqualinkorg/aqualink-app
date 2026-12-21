@@ -1,4 +1,4 @@
-import { ReefCheckOrganism } from 'store/ReefCheckSurveys/types';
+import type { ReefCheckOrganism } from 'store/ReefCheckSurveys/types';
 import { mean } from 'lodash';
 import type { ColumnDef } from '../ReefCheckSurveyTable';
 

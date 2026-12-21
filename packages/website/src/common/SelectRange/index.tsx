@@ -5,14 +5,14 @@ import {
   Typography,
   Select,
   MenuItem,
-  SelectChangeEvent,
+  type SelectChangeEvent,
 } from '@mui/material';
 
-import { WithStyles } from '@mui/styles';
+import type { WithStyles } from '@mui/styles';
 import withStyles from '@mui/styles/withStyles';
 import createStyles from '@mui/styles/createStyles';
 
-import { Range } from 'store/Sites/types';
+import type { Range } from 'store/Sites/types';
 
 function SelectRange({
   open,

@@ -1,6 +1,6 @@
 import React from 'react';
 import {
-  Theme,
+  type Theme,
   Paper,
   Grid,
   CardMedia,
@@ -11,7 +11,7 @@ import makeStyles from '@mui/styles/makeStyles';
 import { Link } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { useAppDispatch } from 'store/hooks';
-import { SurveyListItem } from 'store/Survey/types';
+import type { SurveyListItem } from 'store/Survey/types';
 import { userInfoSelector } from 'store/User/userSlice';
 import { surveysRequest } from 'store/Survey/surveyListSlice';
 import { formatNumber } from 'helpers/numberUtils';

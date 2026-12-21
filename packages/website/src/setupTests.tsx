@@ -1,13 +1,11 @@
-// eslint-disable-next-line import/no-extraneous-dependencies
 import '@testing-library/jest-dom';
 import 'mutationobserver-shim';
-import { TextEncoder, TextDecoder } from 'util';
+import { TextEncoder, TextDecoder } from 'node:util';
 import { ReadableStream } from 'node:stream/web';
 import React from 'react';
 
 // Polyfill to address vi+jsdom issue: https://github.com/jsdom/jsdom/issues/2524
 // Define the globals that are missing
-// eslint-disable-next-line fp/no-mutating-methods
 Object.defineProperties(globalThis, {
   TextDecoder: { value: TextDecoder },
   TextEncoder: { value: TextEncoder },
@@ -72,18 +70,13 @@ vi.mock('axios-cache-interceptor', async () => {
  * `matchMedia` that evaluates queries against a 1024px viewport, which would
  * switch components to their desktop layout and change snapshots.
  */
-// eslint-disable-next-line fp/no-mutation
-global.matchMedia =
-  // eslint-disable-next-line func-names
-  function () {
-    return {
-      matches: false,
-      addListener() {},
-      addEventListener() {},
-      removeListener() {},
-      removeEventListener() {},
-    };
-  };
+global.matchMedia = () => ({
+  matches: false,
+  addListener() {},
+  addEventListener() {},
+  removeListener() {},
+  removeEventListener() {},
+});
 
 const svgs = [
   'watch',
@@ -101,7 +94,9 @@ const svgs = [
 ];
 svgs.forEach((svgName) => {
   vi.doMock(`assets/${svgName}.svg`, () => ({
+    // biome-ignore lint/correctness/noComponentHookFactories: pre-existing, kept when switching from ESLint
     ReactComponent: (props: React.SVGProps<SVGSVGElement>) => (
+      // biome-ignore lint/a11y/noSvgWithoutTitle: pre-existing, kept when switching from ESLint
       <svg {...props}>{`${svgName}.svg`}</svg>
     ),
     default: `${svgName}.svg`,
@@ -173,7 +168,6 @@ vi.doMock('@mui/material', async () => {
   const original = await vi.importActual('@mui/material');
   const mocked: Record<string, any> = {};
   muiComponents.forEach((componentName: string) => {
-    // eslint-disable-next-line fp/no-mutation
     mocked[componentName] = `mock-${componentName}`;
   });
   return {

@@ -40,16 +40,15 @@ export const useGATagManager = () => {
     );
   `;
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: pre-existing, kept when switching from ESLint
   React.useEffect(() => {
     const script = document.createElement('script');
-    // eslint-disable-next-line fp/no-mutation
     script.innerHTML = getScript();
     document.head.appendChild(script);
 
     return () => {
       document.head.removeChild(script);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [GA_TAG_MANAGER_ID]);
 };
 

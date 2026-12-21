@@ -1,7 +1,7 @@
 import { isManager } from 'helpers/user';
 import userServices from 'services/userServices';
-import { AdminLevel, User } from './types';
-import { CollectionSummary } from '../Collection/types';
+import type { AdminLevel, User } from './types';
+import type { CollectionSummary } from '../Collection/types';
 
 export const constructUserObject = async (
   user: User,

@@ -5,7 +5,7 @@ import { ReactComponent as CameraIcon } from 'assets/img/landing-page/icon-camer
 import { ReactComponent as ChartIcon } from 'assets/img/landing-page/icon-chart.svg';
 import { ReactComponent as BookIcon } from 'assets/img/landing-page/icon-book.svg';
 import { ReactComponent as LightbulbIcon } from 'assets/img/landing-page/icon-lightbulb.svg';
-import { CardIncomingProps } from './Card';
+import type { CardIncomingProps } from './Card';
 
 export type SearchFieldName = 'heatStress' | 'siteOptions';
 

@@ -1,10 +1,17 @@
 import React from 'react';
-import { Box, Grid, Paper, Theme, Typography, Skeleton } from '@mui/material';
+import {
+  Box,
+  Grid,
+  Paper,
+  type Theme,
+  Typography,
+  Skeleton,
+} from '@mui/material';
 import withStyles from '@mui/styles/withStyles';
-import { createStyles, WithStyles } from '@mui/styles';
+import { createStyles, type WithStyles } from '@mui/styles';
 import { useSelector } from 'react-redux';
 import { reefCheckSurveySelector } from 'store/ReefCheckSurveys/reefCheckSurveySlice';
-import { ReefCheckSurvey } from 'store/ReefCheckSurveys/types';
+import type { ReefCheckSurvey } from 'store/ReefCheckSurveys/types';
 import { formatReefCheckSurveyDate } from './ReefCheckSurveySummary';
 
 type SurveyField<T extends keyof ReefCheckSurvey> = {
@@ -57,7 +64,6 @@ const surveyFields = [
   { field: 'isSiteProtected', label: 'Is Site Protected?' },
   { field: 'isProtectionEnforced', label: 'Is Protection Enforced?' },
   { field: 'levelOfPoaching', label: 'Level of Poaching' },
-  // eslint-disable-next-line prettier/prettier
 ] satisfies Array<NonNullable<SurveyFields[keyof SurveyFields]>>;
 
 const formatFieldValue = (value: any, formatter?: (v: any) => string) => {

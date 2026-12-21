@@ -1,4 +1,4 @@
-import { BaseSourceConfig, createSubMetricsKeysArray } from 'utils/types';
+import { type BaseSourceConfig, createSubMetricsKeysArray } from 'utils/types';
 
 export const DEFAULT_METRICS = createSubMetricsKeysArray(
   'bottom_temperature',

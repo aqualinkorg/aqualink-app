@@ -95,7 +95,7 @@ async function augmentSites(connection: DataSource, siteIds?: number[]) {
   );
   console.log(
     `Augmented ${allSites.length} sites in ${
-      (new Date().valueOf() - start.valueOf()) / 1000
+      (Date.now() - start.valueOf()) / 1000
     } seconds`,
   );
 }

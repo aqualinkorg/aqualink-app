@@ -1,4 +1,4 @@
-import React, { ChangeEvent } from 'react';
+import React, { type ChangeEvent } from 'react';
 import {
   Grid,
   IconButton,
@@ -6,14 +6,14 @@ import {
   useTheme,
   useMediaQuery,
 } from '@mui/material';
-import { WithStyles } from '@mui/styles';
+import type { WithStyles } from '@mui/styles';
 import createStyles from '@mui/styles/createStyles';
 import withStyles from '@mui/styles/withStyles';
 import CheckIcon from '@mui/icons-material/Check';
 import ClearIcon from '@mui/icons-material/Clear';
 import { useAppDispatch } from 'store/hooks';
 
-import { User } from 'store/User/types';
+import type { User } from 'store/User/types';
 import { setName } from 'store/Collection/collectionSlice';
 import { useFormField } from 'hooks/useFormField';
 import TextField from 'common/Forms/TextField';

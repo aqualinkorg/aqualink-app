@@ -1,6 +1,6 @@
 import { sumBy } from 'lodash';
 
-import {
+import type {
   SurveyListState,
   Observations,
   SurveyListItem,

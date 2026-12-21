@@ -1,15 +1,15 @@
-import React, { useState, useEffect, ChangeEvent } from 'react';
+import React, { useState, useEffect, type ChangeEvent } from 'react';
 import {
   useTheme,
   useMediaQuery,
-  Theme,
+  type Theme,
   Grid,
   Typography,
   Select,
   FormControl,
   MenuItem,
   Box,
-  SelectChangeEvent,
+  type SelectChangeEvent,
 } from '@mui/material';
 import createStyles from '@mui/styles/createStyles';
 import makeStyles from '@mui/styles/makeStyles';
@@ -24,8 +24,8 @@ import {
   updateSurveyPointName,
 } from 'store/Survey/surveyListSlice';
 import { setSelectedPoi } from 'store/Survey/surveySlice';
-import { SurveyMedia } from 'store/Survey/types';
-import { Site } from 'store/Sites/types';
+import type { SurveyMedia } from 'store/Survey/types';
+import type { Site } from 'store/Sites/types';
 import { useBodyLength } from 'hooks/useBodyLength';
 import { isAdmin } from 'helpers/user';
 import { getAxiosErrorMessage } from 'helpers/errors';
@@ -33,7 +33,7 @@ import siteServices from 'services/siteServices';
 import surveyServices from 'services/surveyServices';
 import PointSelector from './PointSelector';
 import Timeline from './Timeline';
-import DeleteSurveyPointDialog, { Action } from '../../Dialog';
+import DeleteSurveyPointDialog, { type Action } from '../../Dialog';
 
 const useStyles = makeStyles((theme: Theme) =>
   createStyles({

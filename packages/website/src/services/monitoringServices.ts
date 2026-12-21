@@ -1,6 +1,6 @@
 import requests from 'helpers/requests';
-import { Status } from 'store/Sites/types';
-import { MonitoringMetric } from 'utils/types';
+import type { Status } from 'store/Sites/types';
+import type { MonitoringMetric } from 'utils/types';
 import { downloadBlob } from 'utils/utils';
 
 interface BasicProps {

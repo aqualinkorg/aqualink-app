@@ -9,7 +9,7 @@ import {
 import makeStyles from '@mui/styles/makeStyles';
 import React from 'react';
 import { colors } from 'layout/App/theme';
-import {
+import type {
   Metrics,
   Sources,
   SurveyPoints,

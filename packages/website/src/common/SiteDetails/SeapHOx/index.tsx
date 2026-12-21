@@ -7,10 +7,10 @@ import {
   Grid,
   Typography,
 } from '@mui/material';
-import { WithStyles } from '@mui/styles';
+import type { WithStyles } from '@mui/styles';
 import withStyles from '@mui/styles/withStyles';
 import createStyles from '@mui/styles/createStyles';
-import { LatestDataASSofarValue } from '../../../store/Sites/types';
+import type { LatestDataASSofarValue } from '../../../store/Sites/types';
 import { toRelativeTime } from '../../../helpers/dates';
 import UpdateInfo from '../../UpdateInfo';
 import { styles as incomingStyles } from '../styles';

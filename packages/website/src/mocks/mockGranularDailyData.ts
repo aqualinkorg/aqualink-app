@@ -1,4 +1,4 @@
-import { DailyData } from 'store/Sites/types';
+import type { DailyData } from 'store/Sites/types';
 
 export const mockGranularDailyData: DailyData[] = [
   {

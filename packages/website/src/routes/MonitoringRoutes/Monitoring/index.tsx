@@ -5,7 +5,7 @@ import React from 'react';
 import { useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
 import { compereAdminLevel } from 'store/User/helpers';
-import { AdminLevel } from 'store/User/types';
+import type { AdminLevel } from 'store/User/types';
 import { userInfoSelector } from 'store/User/userSlice';
 
 interface Tile {

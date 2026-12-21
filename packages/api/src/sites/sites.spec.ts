@@ -442,6 +442,7 @@ export const siteTests = () => {
       expect(rsp.status).toBe(404);
     });
 
+    // biome-ignore lint/suspicious/noIdenticalTestTitle: pre-existing, kept when switching from ESLint
     it('GET /:id/exclusion_dates retrieve exclusion dates from a non-existing site', async () => {
       mockExtractAndVerifyToken(adminFirebaseUserMock);
       const rsp = await request(app.getHttpServer()).get(

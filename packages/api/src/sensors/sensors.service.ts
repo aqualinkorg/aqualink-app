@@ -184,6 +184,7 @@ export class SensorsService {
   private async getClosestDailyData(
     diveDate: Date,
     siteId: number,
+    // biome-ignore lint/complexity/noBannedTypes: pre-existing, kept when switching from ESLint
   ): Promise<SensorDataDto | {}> {
     // We will use this many times in our query, so we declare it as constant
     const diff = `(daily_data.date::timestamp - '${diveDate.toISOString()}'::timestamp)`;

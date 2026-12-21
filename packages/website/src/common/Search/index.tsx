@@ -1,9 +1,13 @@
-/* eslint-disable fp/no-mutating-methods */
-import React, { useState, useEffect, ChangeEvent, KeyboardEvent } from 'react';
+import React, {
+  useState,
+  useEffect,
+  type ChangeEvent,
+  type KeyboardEvent,
+} from 'react';
 import { useSelector } from 'react-redux';
 import { useAppDispatch } from 'store/hooks';
 import { IconButton, TextField } from '@mui/material';
-import { WithStyles } from '@mui/styles';
+import type { WithStyles } from '@mui/styles';
 import withStyles from '@mui/styles/withStyles';
 import createStyles from '@mui/styles/createStyles';
 import SearchIcon from '@mui/icons-material/Search';
@@ -65,6 +69,7 @@ function Search({ geocodingEnabled = false, classes }: SearchProps) {
     }
   };
 
+  // biome-ignore lint/complexity/noBannedTypes: pre-existing, kept when switching from ESLint
   const onDropdownItemSelect = (event: ChangeEvent<{}>, value: Site | null) => {
     if (value && parseInt(id, 10) !== value.id) {
       setSearchedSite(null);

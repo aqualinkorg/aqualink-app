@@ -1,5 +1,5 @@
-import { Site, SiteResponse } from '../Sites/types';
-import { User } from '../User/types';
+import type { Site, SiteResponse } from '../Sites/types';
+import type { User } from '../User/types';
 
 export interface CollectionSummary {
   id: number;

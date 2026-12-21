@@ -67,11 +67,11 @@ function MonitoringPageWrapper<T, A>({
     });
   }, [enqueueSnackbar, getResult, user]);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: pre-existing, kept when switching from ESLint
   React.useEffect(() => {
     if (fetchOnPageLoad) {
       onGetMetrics();
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user]);
 
   React.useEffect(() => {

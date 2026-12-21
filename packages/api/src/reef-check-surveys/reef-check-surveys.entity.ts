@@ -25,7 +25,10 @@ export class ReefCheckSurvey {
   siteId: number;
 
   @ApiProperty()
-  @ManyToOne(() => Site, (site) => site.reefCheckSurveys)
+  @ManyToOne(
+    () => Site,
+    (site) => site.reefCheckSurveys,
+  )
   @JoinColumn({ name: 'site_id' })
   @Index()
   site: Site;
@@ -35,17 +38,26 @@ export class ReefCheckSurvey {
   reefCheckSiteId: string;
 
   @ApiProperty()
-  @ManyToOne(() => ReefCheckSite, (reefCheckSite) => reefCheckSite.surveys)
+  @ManyToOne(
+    () => ReefCheckSite,
+    (reefCheckSite) => reefCheckSite.surveys,
+  )
   @JoinColumn({ name: 'reef_check_site_id' })
   @Index()
   reefCheckSite: ReefCheckSite;
 
   @ApiProperty()
-  @OneToMany(() => ReefCheckOrganism, (organism) => organism.survey)
+  @OneToMany(
+    () => ReefCheckOrganism,
+    (organism) => organism.survey,
+  )
   organisms: ReefCheckOrganism[];
 
   @ApiProperty()
-  @OneToMany(() => ReefCheckSubstrate, (substrate) => substrate.survey)
+  @OneToMany(
+    () => ReefCheckSubstrate,
+    (substrate) => substrate.survey,
+  )
   substrates: ReefCheckSubstrate[];
 
   @ApiProperty()

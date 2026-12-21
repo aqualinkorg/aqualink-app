@@ -2,14 +2,14 @@ import React, { useRef, useEffect, useCallback, useState } from 'react';
 import { MapContainer, TileLayer, Polygon, Marker } from 'react-leaflet';
 import { useSelector } from 'react-redux';
 import { useAppDispatch } from 'store/hooks';
-import L, { LatLngTuple } from 'leaflet';
-import { WithStyles } from '@mui/styles';
+import L, { type LatLngTuple } from 'leaflet';
+import type { WithStyles } from '@mui/styles';
 import withStyles from '@mui/styles/withStyles';
 import createStyles from '@mui/styles/createStyles';
 import { some } from 'lodash';
 
 import { mapConstants } from 'constants/maps';
-import {
+import type {
   Site,
   Position,
   SpotterPosition,
@@ -110,6 +110,7 @@ function SiteMap({
     [surveyPoints],
   );
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: pre-existing, kept when switching from ESLint
   useEffect(() => {
     if (mapRef?.current && focusedPoint?.polygon?.type === 'Point') {
       const [lng, lat] = focusedPoint.polygon.coordinates;

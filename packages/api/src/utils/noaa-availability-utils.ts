@@ -1,12 +1,8 @@
-/* eslint-disable react/destructuring-assignment */
-/* eslint-disable fp/no-mutating-methods */
-/* eslint-disable no-plusplus */
-/* eslint-disable fp/no-mutation */
 import { Logger } from '@nestjs/common';
-import fs from 'fs';
+import fs from 'node:fs';
 import { Point } from 'geojson';
 import { Repository } from 'typeorm';
-import { join } from 'path';
+import { join } from 'node:path';
 import { Site } from '../sites/sites.entity';
 import { createPoint } from './coordinates';
 

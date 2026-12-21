@@ -7,10 +7,10 @@ import {
   ButtonGroup,
   Drawer,
   IconButton,
-  Theme,
+  type Theme,
   Typography,
 } from '@mui/material';
-import { WithStyles } from '@mui/styles';
+import type { WithStyles } from '@mui/styles';
 import createStyles from '@mui/styles/createStyles';
 import withStyles from '@mui/styles/withStyles';
 import { Clear, GitHub } from '@mui/icons-material';
@@ -123,7 +123,6 @@ function MenuDrawer({ classes, open, onClose }: MenuDrawerProps) {
       ))}
       <Box marginTop="auto" padding="1rem" paddingTop="0px">
         <Typography variant="subtitle1">
-          {/* eslint-disable-next-line react/no-unescaped-entities */}
           Aqualink is open-source (MIT)
           <br />
           Join us and contribute!

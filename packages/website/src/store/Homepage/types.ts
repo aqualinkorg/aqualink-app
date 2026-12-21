@@ -1,4 +1,4 @@
-import { Site, siteOptions } from '../Sites/types';
+import type { Site, siteOptions } from '../Sites/types';
 
 export interface MapboxGeolocationData {
   bbox: {

@@ -1,11 +1,11 @@
 import React from 'react';
 import { Box, Grid, Typography, Button } from '@mui/material';
-import { WithStyles } from '@mui/styles';
+import type { WithStyles } from '@mui/styles';
 import withStyles from '@mui/styles/withStyles';
 import createStyles from '@mui/styles/createStyles';
 import { useSelector } from 'react-redux';
 
-import { Site } from 'store/Sites/types';
+import type { Site } from 'store/Sites/types';
 import { surveyListSelector } from 'store/Survey/surveyListSlice';
 import { getSiteNameAndRegion } from 'store/Sites/helpers';
 import { siteTimeSeriesDataSelector } from 'store/Sites/selectedSiteSlice';

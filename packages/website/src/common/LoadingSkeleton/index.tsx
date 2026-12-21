@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useTheme, useMediaQuery, Skeleton } from '@mui/material';
 import makeStyles from '@mui/styles/makeStyles';
 import { alpha } from '@mui/material/styles';
-import { SkeletonProps } from '@mui/lab';
+import type { SkeletonProps } from '@mui/lab';
 import random from 'lodash/random';
 import times from 'lodash/times';
 import classNames from 'classnames';

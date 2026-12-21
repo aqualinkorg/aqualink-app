@@ -6,14 +6,14 @@ import {
   Grid,
   IconButton,
   Typography,
-  Theme,
+  type Theme,
   Tooltip,
   TextField,
   MenuItem,
   useMediaQuery,
   useTheme,
 } from '@mui/material';
-import { WithStyles } from '@mui/styles';
+import type { WithStyles } from '@mui/styles';
 import withStyles from '@mui/styles/withStyles';
 import createStyles from '@mui/styles/createStyles';
 import SaveIcon from '@mui/icons-material/Save';
@@ -23,7 +23,7 @@ import EditIcon from '@mui/icons-material/Edit';
 import CancelIcon from '@mui/icons-material/Cancel';
 import { useSelector } from 'react-redux';
 import observationOptions, { findOption } from 'constants/uploadDropdowns';
-import {
+import type {
   Observations,
   SurveyMedia,
   SurveyMediaUpdateRequestData,

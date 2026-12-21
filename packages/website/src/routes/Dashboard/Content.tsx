@@ -9,6 +9,7 @@ import {
 import FullScreenMessage from 'common/FullScreenMessage';
 import Banner from 'common/Banner';
 import Header from './Header';
+// biome-ignore lint/suspicious/noShadowRestrictedNames: pre-existing, kept when switching from ESLint
 import Map from './Map';
 import Info from './Info';
 import Table from './Table';

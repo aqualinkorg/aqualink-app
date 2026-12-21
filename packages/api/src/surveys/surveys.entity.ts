@@ -72,10 +72,16 @@ export class Survey {
   @UpdateDateColumn()
   updatedAt: Date;
 
-  @OneToOne(() => SurveyMedia, (surveyMedia) => surveyMedia.surveyId)
+  @OneToOne(
+    () => SurveyMedia,
+    (surveyMedia) => surveyMedia.surveyId,
+  )
   featuredSurveyMedia?: SurveyMedia;
 
-  @OneToMany(() => SurveyMedia, (surveyMedia) => surveyMedia.surveyId)
+  @OneToMany(
+    () => SurveyMedia,
+    (surveyMedia) => surveyMedia.surveyId,
+  )
   surveyMedia?: SurveyMedia[];
 
   latestDailyData?: DailyData;

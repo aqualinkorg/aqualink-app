@@ -1,10 +1,9 @@
-/* eslint-disable camelcase */
 import type {
   ReefCheckData,
   ReefCheckSite,
   ReefCheckSurvey,
 } from 'store/ReefCheckSurveys';
-import { User } from '../User/types';
+import type { User } from '../User/types';
 
 export type Position = [number, number];
 

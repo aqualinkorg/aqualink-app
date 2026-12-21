@@ -1,5 +1,5 @@
 import { times } from 'lodash';
-import { DailyData } from 'store/Sites/types';
+import type { DailyData } from 'store/Sites/types';
 
 const now = new Date();
 const minutesAgo = 5;

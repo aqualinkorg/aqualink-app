@@ -1,9 +1,8 @@
 import React from 'react';
-import { Theme } from '@mui/material';
-import { WithStyles } from '@mui/styles';
+import type { Theme } from '@mui/material';
+import type { WithStyles } from '@mui/styles';
 import createStyles from '@mui/styles/createStyles';
 import withStyles from '@mui/styles/withStyles';
-// eslint-disable-next-line import/no-unresolved
 import { Popup } from 'react-map-gl/maplibre';
 import type { Site } from 'store/Sites/types';
 import SitePopupCard, { sitePopupStyles } from './Popup/SitePopupCard';

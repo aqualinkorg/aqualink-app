@@ -1,5 +1,5 @@
-import { ReefCheckSurvey } from 'store/ReefCheckSurveys';
-import { SurveyListItem } from 'store/Survey/types';
+import type { ReefCheckSurvey } from 'store/ReefCheckSurveys';
+import type { SurveyListItem } from 'store/Survey/types';
 
 export interface TimelineProps {
   siteId?: number;

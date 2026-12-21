@@ -2,7 +2,7 @@ import React from 'react';
 import { render } from '@testing-library/react';
 
 import Tooltip from '.';
-import { Dataset } from '..';
+import type { Dataset } from '..';
 
 const mockDataset: Dataset = {
   label: 'MOCK DATASET',

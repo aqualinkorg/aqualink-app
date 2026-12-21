@@ -1,6 +1,6 @@
-import React, { ChangeEvent, useEffect, useState } from 'react';
+import React, { type ChangeEvent, useEffect, useState } from 'react';
 import {
-  Theme,
+  type Theme,
   Grid,
   Typography,
   MenuItem,
@@ -10,16 +10,16 @@ import {
   Tooltip,
   TextField,
   Hidden,
-  SelectChangeEvent,
+  type SelectChangeEvent,
 } from '@mui/material';
 import createStyles from '@mui/styles/createStyles';
 import makeStyles from '@mui/styles/makeStyles';
 import { Create, DeleteOutline } from '@mui/icons-material';
 import { Link } from 'react-router-dom';
 
-import { SurveyPoints } from 'store/Sites/types';
+import type { SurveyPoints } from 'store/Sites/types';
 import { maxLengths } from 'constants/names';
-import EditDialog, { Action } from '../../../Dialog';
+import EditDialog, { type Action } from '../../../Dialog';
 import CustomLink from '../../../Link';
 
 const useStyles = makeStyles((theme: Theme) =>

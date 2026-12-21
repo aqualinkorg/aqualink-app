@@ -1,4 +1,4 @@
-import { CollectionDetails, CollectionDetailsResponse } from './types';
+import type { CollectionDetails, CollectionDetailsResponse } from './types';
 
 export const constructCollection = (
   data: CollectionDetailsResponse,

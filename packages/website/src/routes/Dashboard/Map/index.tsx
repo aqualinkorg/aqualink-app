@@ -1,12 +1,13 @@
 import React from 'react';
-import { Box, Theme, useTheme, useMediaQuery } from '@mui/material';
-import { WithStyles } from '@mui/styles';
+import { Box, type Theme, useTheme, useMediaQuery } from '@mui/material';
+import type { WithStyles } from '@mui/styles';
 import withStyles from '@mui/styles/withStyles';
 import createStyles from '@mui/styles/createStyles';
 import { LatLng } from 'leaflet';
 
-import { CollectionDetails } from 'store/Collection/types';
+import type { CollectionDetails } from 'store/Collection/types';
 import { getCollectionCenterAndBounds } from 'helpers/map';
+// biome-ignore lint/suspicious/noShadowRestrictedNames: pre-existing, kept when switching from ESLint
 import Map from '../../HomeMap/Map/LeafletMap';
 
 function DashboardMap({ collection, classes }: DashboardMapProps) {

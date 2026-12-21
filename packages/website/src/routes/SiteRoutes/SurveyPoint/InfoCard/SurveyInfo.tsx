@@ -1,11 +1,11 @@
 import React from 'react';
-import { Grid, Typography, Theme } from '@mui/material';
+import { Grid, Typography, type Theme } from '@mui/material';
 
-import { WithStyles } from '@mui/styles';
+import type { WithStyles } from '@mui/styles';
 import withStyles from '@mui/styles/withStyles';
 import createStyles from '@mui/styles/createStyles';
 
-import { SurveyListItem } from 'store/Survey/types';
+import type { SurveyListItem } from 'store/Survey/types';
 import { findImagesAtSurveyPoint } from 'helpers/surveys';
 
 function SurveyInfo({ surveys, pointId, classes }: SurveyInfoProps) {

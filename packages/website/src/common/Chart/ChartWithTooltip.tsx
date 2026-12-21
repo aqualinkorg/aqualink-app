@@ -1,13 +1,13 @@
 import React, {
-  CSSProperties,
-  PropsWithChildren,
+  type CSSProperties,
+  type PropsWithChildren,
   useRef,
   useState,
 } from 'react';
 import type { Chart as ChartType, TooltipModel } from 'chart.js';
 import { head, isNumber, maxBy, minBy } from 'lodash';
-import Chart, { ChartProps } from '.';
-import Tooltip, { TooltipData, TOOLTIP_WIDTH } from './Tooltip';
+import Chart, { type ChartProps } from '.';
+import Tooltip, { type TooltipData, TOOLTIP_WIDTH } from './Tooltip';
 import {
   findSurveyFromDate,
   getDatasetsTimestamps,
@@ -49,6 +49,7 @@ function ChartWithTooltip({
     chart: ChartType;
     tooltip: TooltipModel<'line'>;
   }) => {
+    // biome-ignore lint/correctness/noUnsafeOptionalChaining: pre-existing, kept when switching from ESLint
     const date = (tooltip.dataPoints?.[0].raw as any).x;
     if (typeof date !== 'string') return;
 
@@ -127,6 +128,7 @@ function ChartWithTooltip({
   }
 
   return (
+    // biome-ignore lint/a11y/noStaticElementInteractions: pre-existing, kept when switching from ESLint
     <div className={className} style={style} onMouseLeave={hideTooltip}>
       {children}
       <Chart

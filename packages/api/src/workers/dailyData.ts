@@ -155,7 +155,6 @@ export async function getSitesIdsWithoutDataForDate(
   return (await query.getRawMany<{ id: number }>()).map((site) => site.id);
 }
 
-/* eslint-disable no-console */
 export async function getSitesDailyData(
   dataSource: DataSource,
   endOfDate: Date,
@@ -230,7 +229,7 @@ export async function getSitesDailyData(
   );
   Logger.log(
     `Updated ${allSites.length} sites in ${
-      (new Date().valueOf() - start.valueOf()) / 1000
+      (Date.now() - start.valueOf()) / 1000
     } seconds`,
   );
 }
@@ -239,9 +238,11 @@ export async function runDailyUpdate(dataSource: DataSource) {
   const today = DateTime.utc().endOf('day');
 
   const yesterday = today.set({ day: today.day - 1 });
+  // biome-ignore lint/suspicious/noConsole: pre-existing, kept when switching from ESLint
   console.log(`Daily Update for data ending on ${yesterday.day}`);
   try {
     await getSitesDailyData(dataSource, yesterday.toJSDate());
+    // biome-ignore lint/suspicious/noConsole: pre-existing, kept when switching from ESLint
     console.log('Completed daily update.');
   } catch (error) {
     console.error(error);

@@ -1,10 +1,6 @@
-/* eslint-disable no-plusplus */
-/* eslint-disable fp/no-mutation */
-/* eslint-disable import/no-extraneous-dependencies */
-/* eslint-disable global-require */
 import axios from 'axios';
 import { Logger } from '@nestjs/common';
-import fs from 'fs';
+import fs from 'node:fs';
 import yargs from 'yargs';
 import { In, IsNull } from 'typeorm';
 import { Site } from '../src/sites/sites.entity';
@@ -50,10 +46,8 @@ const { argv } = yargs
   .help();
 
 async function getAvailabilityMapFromNetCDF4() {
-  // eslint-disable-next-line global-require, import/no-extraneous-dependencies
   let netcdf4: any;
   try {
-    // eslint-disable-next-line global-require, fp/no-mutation, import/no-unresolved
     netcdf4 = require('netcdf4');
   } catch {
     Logger.error(

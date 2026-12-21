@@ -1,9 +1,9 @@
 import React from 'react';
 import classNames from 'classnames';
 import DefaultDropzone, {
-  DropzoneProps as DefaultDropzoneProps,
+  type DropzoneProps as DefaultDropzoneProps,
 } from 'react-dropzone';
-import { Theme, Grid, Typography, Button } from '@mui/material';
+import { type Theme, Grid, Typography, Button } from '@mui/material';
 import makeStyles from '@mui/styles/makeStyles';
 import { alpha } from '@mui/material/styles';
 import { grey } from '@mui/material/colors';

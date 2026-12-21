@@ -1,12 +1,16 @@
-import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
+import {
+  createAsyncThunk,
+  createSlice,
+  type PayloadAction,
+} from '@reduxjs/toolkit';
 import { uniqBy } from 'lodash';
 import { getAxiosErrorMessage } from 'helpers/errors';
 import uploadServices, {
-  UploadTimeSeriesResult,
+  type UploadTimeSeriesResult,
 } from 'services/uploadServices';
-import { Sources } from 'store/Sites/types';
+import type { Sources } from 'store/Sites/types';
 import type { CreateAsyncThunkTypes, RootState } from '../configure';
-import { UploadsSliceState } from './types';
+import type { UploadsSliceState } from './types';
 
 const uploadsSliceInitialState: UploadsSliceState = {
   files: [],
@@ -54,6 +58,7 @@ export const uploadFiles = createAsyncThunk<
         selectedSensor
       ) {
         const data = new FormData();
+        // biome-ignore lint/suspicious/useIterableCallbackReturn: pre-existing, kept when switching from ESLint
         state.uploads.files.forEach((file) => data.append('files', file));
         data.append('sensor', selectedSensor);
         const { data: uploadResponse } =

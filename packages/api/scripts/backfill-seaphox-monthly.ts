@@ -55,7 +55,6 @@ async function backfillSeapHOxMonthly(
 
   const startDate = new Date(startDateStr);
   const now = new Date();
-  // eslint-disable-next-line fp/no-mutation
   let currentMonth = new Date(startDate.getFullYear(), startDate.getMonth(), 1);
 
   while (currentMonth <= now) {
@@ -81,7 +80,6 @@ async function backfillSeapHOxMonthly(
     logger.log(`Fetching ${monthName}...`);
 
     try {
-      // eslint-disable-next-line no-await-in-loop
       const spotterData = await getSpotterData(
         site.sensorId,
         token,
@@ -109,7 +107,6 @@ async function backfillSeapHOxMonthly(
           ['intTemperature', Metric.INTERNAL_TEMPERATURE],
         ];
 
-        // eslint-disable-next-line no-restricted-syntax
         for (const [field, metric] of metrics) {
           const values: ValueWithTimestamp[] = seaphoxData
             .filter(
@@ -122,15 +119,12 @@ async function backfillSeapHOxMonthly(
 
           if (values.length > 0) {
             const chunkSize = 500;
-            // eslint-disable-next-line no-restricted-syntax, fp/no-mutation
             for (let start = 0; start < values.length; start += chunkSize) {
               const chunk = values.slice(start, start + chunkSize);
-              // eslint-disable-next-line fp/no-mutation
               const params: any[] = [];
               const valuesPlaceholders = chunk
                 .map((v, index) => {
                   const baseIndex = index * 4;
-                  // eslint-disable-next-line fp/no-mutating-methods
                   params.push(
                     metric,
                     v.value,
@@ -141,7 +135,6 @@ async function backfillSeapHOxMonthly(
                 })
                 .join(',');
 
-              // eslint-disable-next-line no-await-in-loop
               await dataSource.query(
                 `
                 INSERT INTO time_series (metric, value, timestamp, source_id)
@@ -157,13 +150,11 @@ async function backfillSeapHOxMonthly(
         logger.log(`✓ Saved ${monthName}`);
       }
 
-      // eslint-disable-next-line no-await-in-loop
       await sleep(5000);
     } catch (error: any) {
       logger.error(`✗ Error with ${monthName}: ${error.message}`);
     }
 
-    // eslint-disable-next-line fp/no-mutation
     currentMonth = new Date(
       currentMonth.getFullYear(),
       currentMonth.getMonth() + 1,
@@ -187,7 +178,6 @@ async function main() {
         'SEAPHOX_SITE_ID and SEAPHOX_START_DATE env vars. ' +
         'Example: yarn backfill:seaphox 1006 2025-08-21',
     );
-    // eslint-disable-next-line fp/no-mutation
     process.exitCode = 1;
     return;
   }
@@ -198,7 +188,6 @@ async function main() {
     console.error(
       `Invalid siteId "${siteIdArg}". siteId must be a positive integer.`,
     );
-    // eslint-disable-next-line fp/no-mutation
     process.exitCode = 1;
     return;
   }
@@ -207,7 +196,6 @@ async function main() {
     console.error(
       `Invalid startDate "${startDateArg}". Expected a valid date string, e.g. "2025-08-21".`,
     );
-    // eslint-disable-next-line fp/no-mutation
     process.exitCode = 1;
     return;
   }
@@ -230,6 +218,5 @@ async function main() {
 
 main().catch((error) => {
   console.error(error);
-  // eslint-disable-next-line fp/no-mutation
   process.exitCode = 1;
 });

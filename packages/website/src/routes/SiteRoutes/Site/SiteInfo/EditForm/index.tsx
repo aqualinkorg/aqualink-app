@@ -1,4 +1,4 @@
-import React, { ChangeEvent, FormEvent } from 'react';
+import React, { type ChangeEvent, type FormEvent } from 'react';
 import {
   Button,
   Grid,
@@ -6,7 +6,7 @@ import {
   Checkbox,
   FormControlLabel,
 } from '@mui/material';
-import { WithStyles } from '@mui/styles';
+import type { WithStyles } from '@mui/styles';
 import withStyles from '@mui/styles/withStyles';
 import createStyles from '@mui/styles/createStyles';
 import Alert from '@mui/material/Alert';
@@ -14,7 +14,7 @@ import { useSelector } from 'react-redux';
 import { useAppDispatch } from 'store/hooks';
 import { find } from 'lodash';
 
-import { Site, SiteUpdateParams, Status } from 'store/Sites/types';
+import type { Site, SiteUpdateParams, Status } from 'store/Sites/types';
 import { getSiteNameAndRegion } from 'store/Sites/helpers';
 import { siteDraftSelector, setSiteDraft } from 'store/Sites/selectedSiteSlice';
 import { useFormField } from 'hooks/useFormField';

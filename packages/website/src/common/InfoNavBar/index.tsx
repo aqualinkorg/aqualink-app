@@ -6,11 +6,11 @@ import {
   Link as MuiLink,
   Menu,
   MenuItem,
-  Theme,
+  type Theme,
   Tooltip,
 } from '@mui/material';
 import { Link } from 'react-router-dom';
-import { WithStyles } from '@mui/styles';
+import type { WithStyles } from '@mui/styles';
 import withStyles from '@mui/styles/withStyles';
 import createStyles from '@mui/styles/createStyles';
 import MenuIcon from '@mui/icons-material/Menu';

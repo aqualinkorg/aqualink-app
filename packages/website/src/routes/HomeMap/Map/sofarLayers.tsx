@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { LayersControl, TileLayer, WMSTileLayer } from 'react-leaflet';
-import { MapLayerName } from 'store/Homepage/types';
+import type { MapLayerName } from 'store/Homepage/types';
 import { fetchLatestOisstAnomalyWmsUrl } from './oisstAnomalyWms';
 
 type SofarLayerDefinition = {

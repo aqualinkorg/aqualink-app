@@ -1,11 +1,11 @@
 import React from 'react';
-import { Container, Box, Typography, Grid, Theme } from '@mui/material';
-import { WithStyles } from '@mui/styles';
+import { Container, Box, Typography, Grid, type Theme } from '@mui/material';
+import type { WithStyles } from '@mui/styles';
 import withStyles from '@mui/styles/withStyles';
 import createStyles from '@mui/styles/createStyles';
 import { useSelector } from 'react-redux';
 
-import { Site } from 'store/Sites/types';
+import type { Site } from 'store/Sites/types';
 import { userInfoSelector } from 'store/User/userSlice';
 import { isAdmin } from 'helpers/user';
 import TimeLine from 'common/SiteDetails/Surveys/Timeline';

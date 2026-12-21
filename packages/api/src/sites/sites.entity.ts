@@ -121,27 +121,46 @@ export class Site {
   @Index()
   region: Region | null;
 
-  @OneToOne(() => SketchFab, (sketchFab) => sketchFab.site)
+  @OneToOne(
+    () => SketchFab,
+    (sketchFab) => sketchFab.site,
+  )
   sketchFab?: SketchFab | null;
 
-  @ManyToMany(() => User, (user) => user.administeredSites, {
-    onDelete: 'CASCADE',
-  })
+  @ManyToMany(
+    () => User,
+    (user) => user.administeredSites,
+    {
+      onDelete: 'CASCADE',
+    },
+  )
   admins: User[];
 
   @ApiPropertyOptional({ type: () => [ReefCheckSite] })
-  @OneToMany(() => ReefCheckSite, (reefCheckSite) => reefCheckSite.site)
+  @OneToMany(
+    () => ReefCheckSite,
+    (reefCheckSite) => reefCheckSite.site,
+  )
   reefCheckSites: ReefCheckSite[];
 
   @ApiPropertyOptional()
-  @OneToMany(() => Survey, (survey) => survey.site)
+  @OneToMany(
+    () => Survey,
+    (survey) => survey.site,
+  )
   surveys: Survey[];
 
   @ApiPropertyOptional()
-  @OneToMany(() => ReefCheckSurvey, (reefCheckSurvey) => reefCheckSurvey.site)
+  @OneToMany(
+    () => ReefCheckSurvey,
+    (reefCheckSurvey) => reefCheckSurvey.site,
+  )
   reefCheckSurveys: ReefCheckSurvey[];
 
-  @OneToOne(() => SiteApplication, (siteApplication) => siteApplication.site)
+  @OneToOne(
+    () => SiteApplication,
+    (siteApplication) => siteApplication.site,
+  )
   siteApplication?: SiteApplication;
 
   @ApiPropertyOptional()

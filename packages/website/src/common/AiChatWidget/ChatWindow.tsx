@@ -4,7 +4,7 @@ import CloseIcon from '@mui/icons-material/Close';
 import SendIcon from '@mui/icons-material/Send';
 import DeleteIcon from '@mui/icons-material/Delete';
 import ReactMarkdown from 'react-markdown';
-import { WithStyles } from '@mui/styles';
+import type { WithStyles } from '@mui/styles';
 import withStyles from '@mui/styles/withStyles';
 import { useSelector } from 'react-redux';
 import { userInfoSelector } from '../../store/User/userSlice';
@@ -141,7 +141,6 @@ function ChatWindow({ classes, onClose, siteId }: ChatWindowProps) {
   }, [messages]);
 
   const handleClearHistory = async () => {
-    // eslint-disable-next-line no-alert
     const confirmClear = window.confirm('Clear chat history for this site?');
     if (confirmClear) {
       setIsLoadingGreeting(true);

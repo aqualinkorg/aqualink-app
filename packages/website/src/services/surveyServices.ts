@@ -7,7 +7,7 @@ import type {
   SurveyPointUpdateParams,
   SurveyMedia,
 } from 'store/Survey/types';
-import { SurveyPoints } from 'store/Sites/types';
+import type { SurveyPoints } from 'store/Sites/types';
 import requests from 'helpers/requests';
 
 const getSurvey = (siteId: string, surveyId: string) =>

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Fab, Tooltip } from '@mui/material';
-import { WithStyles } from '@mui/styles';
+import type { WithStyles } from '@mui/styles';
 import withStyles from '@mui/styles/withStyles';
 import aiChat from '../../assets/aiChat.png';
 import { styles } from './styles';

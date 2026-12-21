@@ -1,11 +1,11 @@
 import React from 'react';
 import monitoringServices from 'services/monitoringServices';
 import MonitoringTable, {
-  BodyCell,
-  HeadCell,
-  MonitoringTableProps,
+  type BodyCell,
+  type HeadCell,
+  type MonitoringTableProps,
 } from 'common/MonitoringTable';
-import { Status } from 'store/Sites/types';
+import type { Status } from 'store/Sites/types';
 import { TextField } from '@mui/material';
 import makeStyles from '@mui/styles/makeStyles';
 import StatusSelector from 'common/StatusSelector';

@@ -1,4 +1,4 @@
-import React, { ReactNode, useState } from 'react';
+import React, { type ReactNode, useState } from 'react';
 import { times } from 'lodash';
 import {
   Box,
@@ -6,13 +6,13 @@ import {
   Hidden,
   MenuItem,
   Select,
-  SelectProps,
+  type SelectProps,
   Table,
   TableContainer,
-  Theme,
+  type Theme,
   Typography,
 } from '@mui/material';
-import { WithStyles } from '@mui/styles';
+import type { WithStyles } from '@mui/styles';
 import createStyles from '@mui/styles/createStyles';
 import withStyles from '@mui/styles/withStyles';
 import { useSelector } from 'react-redux';
@@ -27,9 +27,9 @@ import { useWindowSize } from 'hooks/useWindowSize';
 import { sitesListLoadingSelector } from 'store/Sites/sitesListSlice';
 import SelectedSiteCard from './SelectedSiteCard';
 import SiteTableBody from './body';
-import { getOrderKeysFriendlyString, Order, OrderKeys } from './utils';
+import { getOrderKeysFriendlyString, type Order, OrderKeys } from './utils';
 import EnhancedTableHead from './tableHead';
-import { Collection } from '../../Dashboard/collection';
+import type { Collection } from '../../Dashboard/collection';
 import { SitesFilterModal } from './SitesFilterDropdown';
 
 const SMALL_HEIGHT = 720;
@@ -267,7 +267,8 @@ const styles = (theme: Theme) =>
   });
 
 interface SiteTableProps
-  extends SiteTableIncomingProps, WithStyles<typeof styles> {}
+  extends SiteTableIncomingProps,
+    WithStyles<typeof styles> {}
 
 interface SiteTableIncomingProps {
   // used on mobile to add descriptive elements if the drawer is closed.
