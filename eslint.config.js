@@ -3,7 +3,7 @@
 // eslint-config-airbnb has no flat config of its own, so the airbnb preset and
 // the rules below go through FlatCompat, which turns eslintrc-style config into
 // flat config. fixupConfigRules patches older plugins that still call context
-// methods ESLint 9 removed.
+// methods newer ESLint versions removed.
 const { FlatCompat } = require('@eslint/eslintrc');
 const { fixupConfigRules } = require('@eslint/compat');
 const js = require('@eslint/js');
@@ -24,7 +24,7 @@ module.exports = [
   },
   {
     files: ['**/*.{js,jsx,ts,tsx}'],
-    // ESLint 9 warns about unused eslint-disable comments by default, which
+    // ESLint 9+ warns about unused eslint-disable comments by default, which
     // fails `--max-warnings 0`. Keep ESLint 8's behaviour for now.
     linterOptions: { reportUnusedDisableDirectives: 'off' },
   },

@@ -120,7 +120,7 @@
     "@nestjs/cli": "^11.0.21",
     "@nestjs/schematics": "^11.1.0",
     "@nestjs/testing": "^11.1.19",
-    "eslint": "^9.39.5",
+    "eslint": "^10.17.0",
     "node-gyp": "^11.4.2",
     "@types/express": "^5.0.6",
     "@types/faker": "^4.1.12",
