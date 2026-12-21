@@ -9,7 +9,7 @@ import {
   useTheme,
   CircularProgress,
 } from '@mui/material';
-import { WithStyles } from '@mui/styles';
+import type { WithStyles } from '@mui/styles';
 import withStyles from '@mui/styles/withStyles';
 import createStyles from '@mui/styles/createStyles';
 import Alert from '@mui/material/Alert';
@@ -26,7 +26,7 @@ import {
   siteContactInfoLoadingSelector,
   siteContactInfoRequest,
 } from 'store/Sites/selectedSiteSlice';
-import { Site, SiteUpdateParams } from 'store/Sites/types';
+import type { Site, SiteUpdateParams } from 'store/Sites/types';
 import { getSiteNameAndRegion } from 'store/Sites/helpers';
 import {
   userInfoSelector,

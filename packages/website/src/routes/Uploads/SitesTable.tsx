@@ -5,14 +5,14 @@ import {
   TableContainer,
   TableHead,
   TableRow,
-  Theme,
+  type Theme,
   Typography,
 } from '@mui/material';
 import makeStyles from '@mui/styles/makeStyles';
 import React from 'react';
 import { useSelector } from 'react-redux';
 import { userInfoSelector } from 'store/User/userSlice';
-import { SurveyPoints } from 'store/Sites/types';
+import type { SurveyPoints } from 'store/Sites/types';
 import siteServices from 'services/siteServices';
 import { CollapsibleTableRow, TableCellWrap } from './utils';
 

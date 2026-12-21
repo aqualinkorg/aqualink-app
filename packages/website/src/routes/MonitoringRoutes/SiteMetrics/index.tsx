@@ -5,15 +5,15 @@ import { DatePicker, LocalizationProvider } from '@mui/x-date-pickers';
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
 import { DateTime } from 'luxon';
 import monitoringServices, {
-  GetMonitoringMetricsResponse,
-  MonitoringData,
+  type GetMonitoringMetricsResponse,
+  type MonitoringData,
 } from 'services/monitoringServices';
 import ChartWithTooltip, {
-  ChartWithTooltipProps,
+  type ChartWithTooltipProps,
 } from 'common/Chart/ChartWithTooltip';
-import { Dataset } from 'common/Chart';
-import { ArrayElement } from 'utils/types';
-import { ValueWithTimestamp } from 'store/Sites/types';
+import type { Dataset } from 'common/Chart';
+import type { ArrayElement } from 'utils/types';
+import type { ValueWithTimestamp } from 'store/Sites/types';
 import OneColorSwitch from 'common/OneColorSwitch';
 import MonitoringPageWrapper from '../MonitoringPageWrapper';
 
@@ -130,10 +130,12 @@ const useStyles = makeStyles(() => ({
 function getChartPeriod(siteInfo: ArrayElement<GetMonitoringMetricsResponse>) {
   const { data } = siteInfo;
   const maxDate = data.reduce(
+    // biome-ignore lint/complexity/useMathMinMax: pre-existing, kept when switching from ESLint
     (max, curr) => (max > curr.date ? max : curr.date),
     new Date(0).toISOString(),
   );
   const minDate = data.reduce(
+    // biome-ignore lint/complexity/useMathMinMax: pre-existing, kept when switching from ESLint
     (min, curr) => (min < curr.date ? min : curr.date),
     new Date().toISOString(),
   );

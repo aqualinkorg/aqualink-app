@@ -1,6 +1,6 @@
 import React from 'react';
-import { Theme, Grid } from '@mui/material';
-import { WithStyles } from '@mui/styles';
+import { type Theme, Grid } from '@mui/material';
+import type { WithStyles } from '@mui/styles';
 import withStyles from '@mui/styles/withStyles';
 import createStyles from '@mui/styles/createStyles';
 import { useSelector } from 'react-redux';
@@ -9,7 +9,7 @@ import Slider from 'react-slick';
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
 
-import { SurveyMediaUpdateRequestData } from 'store/Survey/types';
+import type { SurveyMediaUpdateRequestData } from 'store/Survey/types';
 import {
   selectedSurveyPointSelector,
   surveyMediaEditRequest,
@@ -18,10 +18,10 @@ import { userInfoSelector } from 'store/User/userSlice';
 import {
   getNumberOfImages,
   getNumberOfVideos,
-  getSurveyPointsByName,
+  type getSurveyPointsByName,
 } from 'helpers/surveyMedia';
 import { isAdmin } from 'helpers/user';
-import { ArrayElement } from 'utils/types';
+import type { ArrayElement } from 'utils/types';
 import SliderCard from './SliderCard';
 import MediaCount from './MediaCount';
 import MediaPointName from './MediaPointName';

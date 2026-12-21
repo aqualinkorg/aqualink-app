@@ -1,3 +1,4 @@
+// biome-ignore lint/suspicious/noShadowRestrictedNames: pre-existing, kept when switching from ESLint
 import { chunk, Dictionary, groupBy, isNaN, keyBy, minBy } from 'lodash';
 import { DataSource, ObjectLiteral, Repository } from 'typeorm';
 import {
@@ -5,8 +6,8 @@ import {
   InternalServerErrorException,
   Logger,
 } from '@nestjs/common';
-import fs from 'fs';
-import path from 'path';
+import fs from 'node:fs';
+import path from 'node:path';
 import { CastingContext, CastingFunction } from 'csv-parse';
 import { Point, GeoJSON } from 'geojson';
 import Bluebird from 'bluebird';
@@ -344,36 +345,30 @@ const createSurveyPoints = async (
 ) => {
   // Create site points of interest entities for each imported site
   // Final result needs to be flattened since the resulting array is grouped by site
-  const surveyPoints = siteEntities
-    .map((site) => {
-      const currentSiteId = dbIdToCSVId[site.id];
-      const siteFolder = FOLDER_PREFIX + currentSiteId;
-      return recordsGroupedBySite[currentSiteId]
-        .filter((record) => {
-          const colonyId = record.colony.toString().padStart(3, '0');
-          const colonyFolder = COLONY_FOLDER_PREFIX + colonyId;
-          const colonyFolderPath = path.join(
-            rootPath,
-            siteFolder,
-            colonyFolder,
-          );
+  const surveyPoints = siteEntities.flatMap((site) => {
+    const currentSiteId = dbIdToCSVId[site.id];
+    const siteFolder = FOLDER_PREFIX + currentSiteId;
+    return recordsGroupedBySite[currentSiteId]
+      .filter((record) => {
+        const colonyId = record.colony.toString().padStart(3, '0');
+        const colonyFolder = COLONY_FOLDER_PREFIX + colonyId;
+        const colonyFolderPath = path.join(rootPath, siteFolder, colonyFolder);
 
-          return fs.existsSync(colonyFolderPath);
-        })
-        .map((record) => {
-          const point: Point | undefined =
-            !isNaN(record.long) && !isNaN(record.lat)
-              ? createPoint(record.long, record.lat)
-              : undefined;
+        return fs.existsSync(colonyFolderPath);
+      })
+      .map((record) => {
+        const point: Point | undefined =
+          !isNaN(record.long) && !isNaN(record.lat)
+            ? createPoint(record.long, record.lat)
+            : undefined;
 
-          return {
-            name: COLONY_PREFIX + record.colony,
-            site,
-            polygon: point,
-          };
-        });
-    })
-    .flat();
+        return {
+          name: COLONY_PREFIX + record.colony,
+          site,
+          polygon: point,
+        };
+      });
+  });
 
   logger.log('Saving site points of interest');
   const poiEntities = await Promise.all(
@@ -539,35 +534,33 @@ const uploadSitePhotos = async (
   surveyMediaRepository: Repository<SurveyMedia>,
 ) => {
   // Find and images and extract their metadata
-  const imageData = poiEntities
-    .map((poi) => {
-      const colonyId = poi.name.split(' ')[1].padStart(3, '0');
-      const colonyFolder = COLONY_FOLDER_PREFIX + colonyId;
-      const siteFolder = FOLDER_PREFIX + dbIdToCSVId[poi.site.id];
-      const colonyFolderPath = path.join(rootPath, siteFolder, colonyFolder);
-      const contents = fs.readdirSync(colonyFolderPath);
-      const images = contents.filter((f) => {
-        const ext = path.extname(f).toLowerCase().replace('.', '');
-        return validFiles.has(ext);
-      });
+  const imageData = poiEntities.flatMap((poi) => {
+    const colonyId = poi.name.split(' ')[1].padStart(3, '0');
+    const colonyFolder = COLONY_FOLDER_PREFIX + colonyId;
+    const siteFolder = FOLDER_PREFIX + dbIdToCSVId[poi.site.id];
+    const colonyFolderPath = path.join(rootPath, siteFolder, colonyFolder);
+    const contents = fs.readdirSync(colonyFolderPath);
+    const images = contents.filter((f) => {
+      const ext = path.extname(f).toLowerCase().replace('.', '');
+      return validFiles.has(ext);
+    });
 
-      return images.map((image) => {
-        const data = ExifParserFactory.create(
-          fs.readFileSync(path.join(colonyFolderPath, image)),
-        ).parse();
-        const createdDate =
-          data.tags && data.tags.CreateDate
-            ? DateTime.fromSeconds(data.tags.CreateDate).toJSDate()
-            : DateTime.now().toJSDate();
-        return {
-          imagePath: path.join(colonyFolderPath, image),
-          site: poi.site,
-          poi,
-          createdDate,
-        };
-      });
-    })
-    .flat();
+    return images.map((image) => {
+      const data = ExifParserFactory.create(
+        fs.readFileSync(path.join(colonyFolderPath, image)),
+      ).parse();
+      const createdDate =
+        data.tags && data.tags.CreateDate
+          ? DateTime.fromSeconds(data.tags.CreateDate).toJSDate()
+          : DateTime.now().toJSDate();
+      return {
+        imagePath: path.join(colonyFolderPath, image),
+        site: poi.site,
+        poi,
+        createdDate,
+      };
+    });
+  });
 
   logger.log('Upload photos to google cloud');
   const imageLength = imageData.length;

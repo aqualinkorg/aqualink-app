@@ -72,23 +72,21 @@ const createTimeSeriesData = (
 ): DeepPartial<TimeSeries>[] => {
   const metrics = getMetrics(source.type);
 
-  return metrics
-    .map((metric) =>
-      times(10, (i) => {
-        const date = DateTime.now()
-          .minus({ days: i })
-          .set({ hour: random(23), minute: random(59) })
-          .toJSDate();
+  return metrics.flatMap((metric) =>
+    times(10, (i) => {
+      const date = DateTime.now()
+        .minus({ days: i })
+        .set({ hour: random(23), minute: random(59) })
+        .toJSDate();
 
-        return {
-          timestamp: date,
-          value: getFakerValue(metric),
-          metric,
-          source,
-        };
-      }),
-    )
-    .flat();
+      return {
+        timestamp: date,
+        value: getFakerValue(metric),
+        metric,
+        source,
+      };
+    }),
+  );
 };
 
 export const californiaTimeSeries = [

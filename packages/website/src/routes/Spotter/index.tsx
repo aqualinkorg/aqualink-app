@@ -230,7 +230,7 @@ function BuoyPage() {
     )
       .then((response) => response.json())
       .then((data) => {
-        const twoHoursAgo = new Date().getTime() - nHours * 60 * 60 * 1000; // Current time minus 2 hours in milliseconds
+        const twoHoursAgo = Date.now() - nHours * 60 * 60 * 1000; // Current time minus 2 hours in milliseconds
         const filteredWaveData = data.data.track?.filter((wave: WaveData) => {
           const waveTime = new Date(wave.timestamp).getTime();
           return waveTime >= twoHoursAgo;
@@ -242,11 +242,11 @@ function BuoyPage() {
       });
   };
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: pre-existing, kept when switching from ESLint
   useEffect(() => {
     if (initialSelectedBuoy) {
       handleBuoyClick(initialSelectedBuoy.id);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [buoyData]);
 
   return (

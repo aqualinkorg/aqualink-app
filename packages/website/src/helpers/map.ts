@@ -1,10 +1,13 @@
-/* eslint-disable fp/no-mutation */
 import { isEqual, mean, meanBy, minBy } from 'lodash';
-import L, { LatLng, LatLngBounds, Polygon as LeafletPolygon } from 'leaflet';
+import L, {
+  LatLng,
+  type LatLngBounds,
+  Polygon as LeafletPolygon,
+} from 'leaflet';
 import makeStyles from '@mui/styles/makeStyles';
 
 import type { Point, SurveyPoints, Polygon, Position } from 'store/Sites/types';
-import { CollectionDetails } from 'store/Collection/types';
+import type { CollectionDetails } from 'store/Collection/types';
 import { spotter } from '../assets/spotter';
 import { spotterSelected } from '../assets/spotterSelected';
 import { spotterAnimation } from '../assets/spotterAnimation';
@@ -92,6 +95,7 @@ export const radDistanceCalculator = (point1: Position, point2: Position) => {
     Math.sin(radLat1) * Math.sin(radlat2) +
     Math.cos(radLat1) * Math.cos(radlat2) * Math.cos(radtheta);
 
+  // biome-ignore lint/complexity/useMathMinMax: pre-existing, kept when switching from ESLint
   return Math.acos(dist > 1 ? 1 : dist);
 };
 

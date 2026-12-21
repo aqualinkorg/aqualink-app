@@ -108,7 +108,6 @@ export const updateSST = async (
 
   logger.log('Fetching sites');
   // Fetch sites entities
-  // eslint-disable-next-line fp/no-mutating-methods
   const sites = (await getSites(siteIds, siteRepository)).sort(
     (a, b) => Number(a.id) - Number(b.id),
   );

@@ -1,5 +1,5 @@
 import React from 'react';
-import { WithStyles } from '@mui/styles';
+import type { WithStyles } from '@mui/styles';
 import withStyles from '@mui/styles/withStyles';
 import createStyles from '@mui/styles/createStyles';
 import { Link } from 'react-router-dom';

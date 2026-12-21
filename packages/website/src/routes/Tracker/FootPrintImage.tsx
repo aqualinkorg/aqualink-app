@@ -1,5 +1,5 @@
 import React from 'react';
-import { Grid, Typography, Theme } from '@mui/material';
+import { Grid, Typography, type Theme } from '@mui/material';
 
 import createStyles from '@mui/styles/createStyles';
 import makeStyles from '@mui/styles/makeStyles';

@@ -4,7 +4,7 @@ import {
   createListenerMiddleware,
   createSelector,
   createSlice,
-  PayloadAction,
+  type PayloadAction,
 } from '@reduxjs/toolkit';
 import {
   filterOutFalsy,

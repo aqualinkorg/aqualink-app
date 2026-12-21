@@ -58,7 +58,7 @@ export class TestService {
       // Make sure database is up-to-date (run migrations first before cleaning)
       await connection.runMigrations({ transaction: 'each' });
     } catch (err) {
-      // eslint-disable-next-line no-console
+      // biome-ignore lint/suspicious/noConsole: pre-existing, kept when switching from ESLint
       console.log('Migrations failed to run');
       throw err;
     }
@@ -67,7 +67,7 @@ export class TestService {
       // Clean up database (after migrations have created the tables)
       await this.cleanAllEntities(connection);
     } catch (err) {
-      // eslint-disable-next-line no-console
+      // biome-ignore lint/suspicious/noConsole: pre-existing, kept when switching from ESLint
       console.log('Clean up failed');
       throw err;
     }
@@ -76,7 +76,7 @@ export class TestService {
       // Load mock entities
       await this.loadMocks(connection);
     } catch (err) {
-      // eslint-disable-next-line no-console
+      // biome-ignore lint/suspicious/noConsole: pre-existing, kept when switching from ESLint
       console.log('Mocks failed to load');
       throw err;
     }
@@ -113,7 +113,9 @@ export class TestService {
   }
 
   public static getInstance() {
+    // biome-ignore lint/complexity/noThisInStatic: pre-existing, kept when switching from ESLint
     this.instance = this.instance || new TestService();
+    // biome-ignore lint/complexity/noThisInStatic: pre-existing, kept when switching from ESLint
     return this.instance;
   }
 

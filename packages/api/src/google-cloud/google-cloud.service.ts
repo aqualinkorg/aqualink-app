@@ -6,7 +6,7 @@ import {
 import { InjectRepository } from '@nestjs/typeorm';
 import { Storage } from '@google-cloud/storage';
 import { Repository } from 'typeorm';
-import path from 'path';
+import path from 'node:path';
 import { getRandomName } from '../uploads/file.decorator';
 import { DataUploads } from '../data-uploads/data-uploads.entity';
 import {
@@ -186,6 +186,7 @@ export class GoogleCloudService {
     return [...mediaFiltered, ...dataUploadsFiltered];
   }
 
+  // biome-ignore lint/suspicious/noConfusingVoidType: pre-existing, kept when switching from ESLint
   public async deleteDanglingFiles(): Promise<void[]> {
     const danglingFiles = await this.findDanglingFiles();
 

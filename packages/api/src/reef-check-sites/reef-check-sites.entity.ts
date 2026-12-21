@@ -64,6 +64,9 @@ export class ReefCheckSite {
   distanceToNearestPopn: number;
 
   @ApiPropertyOptional()
-  @OneToMany(() => ReefCheckSurvey, (survey) => survey.site)
+  @OneToMany(
+    () => ReefCheckSurvey,
+    (survey) => survey.site,
+  )
   surveys: ReefCheckSurvey[];
 }

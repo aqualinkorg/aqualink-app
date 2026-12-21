@@ -1,5 +1,5 @@
 import React from 'react';
-import { Typography, Grid, Theme, Button } from '@mui/material';
+import { Typography, Grid, type Theme, Button } from '@mui/material';
 import makeStyles from '@mui/styles/makeStyles';
 import createStyles from '@mui/styles/createStyles';
 import { Link } from 'react-router-dom';

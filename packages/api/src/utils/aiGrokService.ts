@@ -7,9 +7,7 @@ const GROK_MODEL = 'grok-4.6';
 interface GrokMessage {
   role: 'system' | 'user' | 'assistant' | 'tool';
   content: string | null;
-  /* eslint-disable-next-line camelcase */
   tool_calls?: GrokToolCall[];
-  /* eslint-disable-next-line camelcase */
   tool_call_id?: string;
   name?: string;
 }
@@ -28,18 +26,13 @@ interface GrokResponse {
     message: {
       role: string;
       content: string | null;
-      /* eslint-disable-next-line camelcase */
       tool_calls?: GrokToolCall[];
     };
-    /* eslint-disable-next-line camelcase */
     finish_reason: string;
   }>;
   usage: {
-    /* eslint-disable-next-line camelcase */
     prompt_tokens: number;
-    /* eslint-disable-next-line camelcase */
     completion_tokens: number;
-    /* eslint-disable-next-line camelcase */
     total_tokens: number;
   };
 }

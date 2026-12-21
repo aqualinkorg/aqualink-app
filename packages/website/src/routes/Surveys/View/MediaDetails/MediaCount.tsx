@@ -1,6 +1,6 @@
 import React from 'react';
-import { Box, Typography, Theme } from '@mui/material';
-import { WithStyles } from '@mui/styles';
+import { Box, Typography, type Theme } from '@mui/material';
+import type { WithStyles } from '@mui/styles';
 import withStyles from '@mui/styles/withStyles';
 import createStyles from '@mui/styles/createStyles';
 import PermMediaIcon from '@mui/icons-material/PermMedia';

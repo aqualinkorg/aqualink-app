@@ -1,14 +1,14 @@
 import MonitoringTable, {
-  BodyCell,
-  HeadCell,
-  MonitoringTableProps,
+  type BodyCell,
+  type HeadCell,
+  type MonitoringTableProps,
 } from 'common/MonitoringTable';
 import { DateTime } from 'luxon';
 import React from 'react';
 import monitoringServices, {
-  GetSurveysReportResponse,
+  type GetSurveysReportResponse,
 } from 'services/monitoringServices';
-import { ArrayElement } from 'utils/types';
+import type { ArrayElement } from 'utils/types';
 import MonitoringPageWrapper from '../MonitoringPageWrapper';
 
 type TableData = ArrayElement<GetSurveysReportResponse>;

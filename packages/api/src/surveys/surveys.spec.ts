@@ -320,6 +320,7 @@ export const surveyTests = () => {
       overrideMediaId = rsp.body.id;
     });
 
+    // biome-ignore lint/suspicious/noIdenticalTestTitle: pre-existing, kept when switching from ESLint
     it('PUT /media/:id update a survey media without featured and hidden flags', async () => {
       mockExtractAndVerifyToken(siteManagerFirebaseUserMock);
       const rsp = await request(app.getHttpServer()).put(

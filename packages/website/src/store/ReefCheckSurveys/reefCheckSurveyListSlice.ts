@@ -1,9 +1,13 @@
 import { sortBy } from 'lodash';
-import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit';
+import {
+  createSlice,
+  createAsyncThunk,
+  type PayloadAction,
+} from '@reduxjs/toolkit';
 
 import { getAxiosErrorMessage } from 'helpers/errors';
 import { getReefCheckSurveys } from 'services/reefCheckService';
-import { ReefCheckSurveyListState } from './types';
+import type { ReefCheckSurveyListState } from './types';
 
 import type { RootState, CreateAsyncThunkTypes } from '../configure';
 

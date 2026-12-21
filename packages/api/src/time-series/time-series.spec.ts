@@ -1,11 +1,9 @@
-/* eslint-disable dot-notation */
 import request from 'supertest';
 import { INestApplication } from '@nestjs/common';
 import { max, min, union } from 'lodash';
-import { join } from 'path';
-import { readFileSync } from 'fs';
+import { join } from 'node:path';
+import { readFileSync } from 'node:fs';
 import { DataSource } from 'typeorm';
-// eslint-disable-next-line import/no-unresolved
 import { stringify } from 'csv-stringify/sync';
 import { DateTime } from '../luxon-extensions';
 import { TestService } from '../../test/test.service';
@@ -227,15 +225,21 @@ export const timeSeriesTests = () => {
       const editedData = csvDataMock.map((row, i) => {
         const result = row;
 
+        // biome-ignore lint/complexity/useLiteralKeys: pre-existing, kept when switching from ESLint
         if (i < firstSiteRows) result['aqualink_site_id'] = sites[0].id;
+        // biome-ignore lint/complexity/useLiteralKeys: pre-existing, kept when switching from ESLint
         else result['aqualink_site_id'] = sites[1].id;
 
         if (i < firstSiteRows)
+          // biome-ignore lint/complexity/useLiteralKeys: pre-existing, kept when switching from ESLint
           result['aqualink_survey_point_id'] = fistSitePointId;
+        // biome-ignore lint/complexity/useLiteralKeys: pre-existing, kept when switching from ESLint
         else result['aqualink_survey_point_id'] = '';
 
         if (i < firstSiteRows - 10)
+          // biome-ignore lint/complexity/useLiteralKeys: pre-existing, kept when switching from ESLint
           result['aqualink_sensor_type'] = SourceType.HUI;
+        // biome-ignore lint/complexity/useLiteralKeys: pre-existing, kept when switching from ESLint
         else result['aqualink_sensor_type'] = SourceType.SONDE;
 
         return result;
@@ -261,7 +265,9 @@ export const timeSeriesTests = () => {
         const result = row;
 
         // 2 is the invalid site ID here, since the user is admin only to sites 0 and 1
+        // biome-ignore lint/complexity/useLiteralKeys: pre-existing, kept when switching from ESLint
         if (i < firstSiteRows) result['aqualink_site_id'] = sites[0].id;
+        // biome-ignore lint/complexity/useLiteralKeys: pre-existing, kept when switching from ESLint
         else result['aqualink_site_id'] = sites[2].id;
 
         return result;
@@ -289,11 +295,15 @@ export const timeSeriesTests = () => {
       const editedData = csvDataMock.map((row, i) => {
         const result = row;
 
+        // biome-ignore lint/complexity/useLiteralKeys: pre-existing, kept when switching from ESLint
         if (i < firstSiteRows) result['aqualink_site_id'] = sites[0].id;
+        // biome-ignore lint/complexity/useLiteralKeys: pre-existing, kept when switching from ESLint
         else result['aqualink_site_id'] = sites[1].id;
 
         if (i < firstSiteRows)
+          // biome-ignore lint/complexity/useLiteralKeys: pre-existing, kept when switching from ESLint
           result['aqualink_survey_point_id'] = wrongPointId;
+        // biome-ignore lint/complexity/useLiteralKeys: pre-existing, kept when switching from ESLint
         else result['aqualink_survey_point_id'] = '';
 
         return result;

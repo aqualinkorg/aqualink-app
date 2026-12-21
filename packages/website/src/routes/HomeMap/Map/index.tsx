@@ -6,7 +6,7 @@ import React, {
   useState,
 } from 'react';
 import { useSelector } from 'react-redux';
-/* eslint-disable import/no-unresolved -- package exports map; node resolver predates exports */
+// biome-ignore lint/suspicious/noShadowRestrictedNames: pre-existing, kept when switching from ESLint
 import Map, {
   Layer,
   Marker,
@@ -15,7 +15,6 @@ import Map, {
   useMap,
   type MapRef,
 } from 'react-map-gl/maplibre';
-/* eslint-enable import/no-unresolved */
 import { setWorkerUrl, type Map as MaplibreMap } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import {
@@ -24,13 +23,13 @@ import {
   Snackbar,
   Hidden,
   Alert,
-  Theme,
+  type Theme,
 } from '@mui/material';
-import { WithStyles } from '@mui/styles';
+import type { WithStyles } from '@mui/styles';
 import createStyles from '@mui/styles/createStyles';
 import withStyles, {
-  CreateCSSProperties,
-  CSSProperties,
+  type CreateCSSProperties,
+  type CSSProperties,
 } from '@mui/styles/withStyles';
 import MyLocationIcon from '@mui/icons-material/MyLocation';
 import FullscreenIcon from '@mui/icons-material/Fullscreen';
@@ -73,6 +72,7 @@ setWorkerUrl('/maplibre-gl-worker.mjs');
 function MapHandleBinder({
   onReady,
 }: {
+  // biome-ignore lint/suspicious/noConfusingVoidType: pre-existing, kept when switching from ESLint
   onReady: (map: MaplibreMap) => void | (() => void);
 }) {
   const { current } = useMap();
@@ -202,6 +202,7 @@ function HomepageMap({
     handleRef.current?.focusOnSite(lat, finalLng);
   }, [siteOnMap, mapReady]);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: pre-existing, kept when switching from ESLint
   useEffect(() => {
     if (mapReady) {
       resizeMap();
@@ -374,6 +375,7 @@ function HomepageMap({
   );
 }
 
+// biome-ignore lint/complexity/noBannedTypes: pre-existing, kept when switching from ESLint
 const mapButtonStyles: CSSProperties | CreateCSSProperties<{}> = {
   cursor: 'pointer',
   display: 'flex',

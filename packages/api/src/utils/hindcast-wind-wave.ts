@@ -181,7 +181,7 @@ const upsertForecastMetrics = async (
   updatedAt: string,
 ) => {
   await Promise.all(
-    // eslint-disable-next-line array-callback-return, consistent-return
+    // biome-ignore lint/suspicious/useIterableCallbackReturn: pre-existing, kept when switching from ESLint
     metrics.map(({ metric, source, value }) => {
       if (!isNil(value?.value) && !Number.isNaN(value?.value)) {
         return repositories.hindcastRepository

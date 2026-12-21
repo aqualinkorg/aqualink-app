@@ -241,16 +241,14 @@ export class MonitoringService {
         endDate: endDateRows,
       });
 
-      return data
-        .map((x) =>
-          x.data.map((y) => ({
-            siteId: x.siteId,
-            siteName: x.siteName,
-            ...y,
-            date: y.date && DateTime.fromJSDate(y.date).toISO(),
-          })),
-        )
-        .flat();
+      return data.flatMap((x) =>
+        x.data.map((y) => ({
+          siteId: x.siteId,
+          siteName: x.siteName,
+          ...y,
+          date: y.date && DateTime.fromJSDate(y.date).toISO(),
+        })),
+      );
     };
 
     ReturnCSV({ startDate, endDate, res, filename, getRows });
@@ -293,17 +291,15 @@ export class MonitoringService {
         endDate: endDateRows,
       });
 
-      return data
-        .map((x) => {
-          if (x.data.length === 0)
-            return { siteId: x.siteId, siteName: x.siteName };
-          return x.data.map((y) => ({
-            siteId: x.siteId,
-            siteName: x.siteName,
-            ...y,
-          }));
-        })
-        .flat();
+      return data.flatMap((x) => {
+        if (x.data.length === 0)
+          return { siteId: x.siteId, siteName: x.siteName };
+        return x.data.map((y) => ({
+          siteId: x.siteId,
+          siteName: x.siteName,
+          ...y,
+        }));
+      });
     };
 
     ReturnCSV({

@@ -2,7 +2,7 @@ import React from 'react';
 import { render } from '@testing-library/react';
 import { ThemeProvider } from '@mui/material';
 import theme from 'layout/App/theme';
-import { ColumnDef, ReefCheckSurveyTable } from '.';
+import { type ColumnDef, ReefCheckSurveyTable } from '.';
 
 describe('ReefCheckSurveyTable', () => {
   type MockDataItem = {
@@ -24,7 +24,10 @@ describe('ReefCheckSurveyTable', () => {
   function renderReefCheckSurveyTable({
     loading,
     data = mockData,
-  }: { loading?: boolean; data?: MockDataItem[] } = {}) {
+  }: {
+    loading?: boolean;
+    data?: MockDataItem[];
+  } = {}) {
     return render(
       <ThemeProvider theme={theme}>
         <ReefCheckSurveyTable

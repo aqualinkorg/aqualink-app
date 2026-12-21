@@ -9,7 +9,7 @@ import {
   DAILY_DATA_FILL_COLOR_ABOVE_THRESHOLD,
   DAILY_DATA_FILL_COLOR_BELOW_THRESHOLD,
 } from 'constants/charts';
-import {
+import type {
   DailyData,
   DataRange,
   HistoricalMonthlyMean,
@@ -25,7 +25,7 @@ import {
 } from 'helpers/dates';
 import { DateTime } from 'luxon-extensions';
 import { randomColors } from 'layout/App/theme';
-import { CardColumn, OceanSenseDataset } from './types';
+import type { CardColumn, OceanSenseDataset } from './types';
 import type { Dataset } from '../index';
 import {
   convertDailyToSofar,
@@ -373,7 +373,6 @@ export const generateTempAnalysisDatasets = (
 };
 
 function getMedian(arr: number[]) {
-  // eslint-disable-next-line fp/no-mutating-methods
   arr.sort((a, b) => a - b);
   const middleIndex = Math.floor(arr.length / 2);
 

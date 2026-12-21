@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Box, Grid, Typography, Button, IconButton } from '@mui/material';
-import { WithStyles } from '@mui/styles';
+import type { WithStyles } from '@mui/styles';
 import withStyles from '@mui/styles/withStyles';
 import createStyles from '@mui/styles/createStyles';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
@@ -8,7 +8,7 @@ import EditIcon from '@mui/icons-material/Edit';
 import { Link } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 
-import { CollectionDetails } from 'store/Collection/types';
+import type { CollectionDetails } from 'store/Collection/types';
 import { userInfoSelector } from 'store/User/userSlice';
 import { isCollectionOwner } from 'helpers/user';
 import EditNameForm from './EditNameForm';

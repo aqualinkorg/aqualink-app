@@ -1,5 +1,5 @@
 import { InjectRepository } from '@nestjs/typeorm';
-import { createReadStream, unlinkSync } from 'fs';
+import { createReadStream, unlinkSync } from 'node:fs';
 import { Repository } from 'typeorm';
 import Bluebird from 'bluebird';
 import type { Response } from 'express';
@@ -10,7 +10,7 @@ import {
   Logger,
   NotFoundException,
 } from '@nestjs/common';
-import { join } from 'path';
+import { join } from 'node:path';
 import { Monitoring } from 'monitoring/monitoring.entity';
 import { MonitoringMetric } from 'monitoring/schemas/monitoring-metric.enum';
 import { ReturnCSV } from 'utils/csv-utils';
@@ -52,6 +52,7 @@ const DATE_FORMAT = 'yyyy_MM_dd';
 
 @Injectable()
 export class TimeSeriesService {
+  // biome-ignore lint/correctness/noUnusedPrivateClassMembers: pre-existing, kept when switching from ESLint
   private logger = new Logger(TimeSeriesService.name);
 
   constructor(
@@ -230,10 +231,8 @@ export class TimeSeriesService {
           const key = curr.timestamp.toISOString();
           const accValue = acc[key];
           if (typeof accValue === 'object') {
-            // eslint-disable-next-line fp/no-mutating-methods
             accValue.push(curr);
           } else {
-            // eslint-disable-next-line fp/no-mutation
             acc[key] = [curr];
           }
           return acc;
@@ -249,9 +248,7 @@ export class TimeSeriesService {
 
       return Object.entries(groupedByTimestamp).map(([timestamp, values]) =>
         values.reduce((acc, curr) => {
-          // eslint-disable-next-line fp/no-mutation
           acc[curr.key] = curr.value;
-          // eslint-disable-next-line fp/no-mutation
           acc.timestamp = timestamp;
           return acc;
         }, structuredClone(emptyRow)),

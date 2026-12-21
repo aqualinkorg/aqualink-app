@@ -85,7 +85,6 @@ describe('Delete Button confirmation dialog', () => {
     const onConfirm = vi.fn(
       () =>
         new Promise<void>((resolve) => {
-          // eslint-disable-next-line fp/no-mutation
           resolveConfirm = resolve;
         }),
     );

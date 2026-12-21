@@ -1,4 +1,3 @@
-/* eslint-disable no-console */
 /** Utility function to access the Sofar API and retrieve relevant data. */
 import { isNil } from 'lodash';
 import { DateTime } from '../luxon-extensions';
@@ -266,6 +265,7 @@ export async function getSpotterData(
   includeSmartMooringData?: boolean,
   foldBristlemouthTemperature?: boolean,
 ): Promise<SpotterData> {
+  // biome-ignore lint/suspicious/noConsole: pre-existing, kept when switching from ESLint
   console.time(`getSpotterData for sensor ${sensorId}`);
   const [start, end] =
     endDate && !startDate
@@ -424,6 +424,7 @@ export async function getSpotterData(
   ): ValueWithTimestamp[] =>
     smartMooringValuesByPrefix(smartMooringData, dataTypePrefix);
 
+  // biome-ignore lint/suspicious/noConsole: pre-existing, kept when switching from ESLint
   console.timeEnd(`getSpotterData for sensor ${sensorId}`);
 
   return {

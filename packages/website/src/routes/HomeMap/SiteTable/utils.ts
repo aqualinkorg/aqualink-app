@@ -16,7 +16,6 @@ export enum OrderKeys {
 }
 
 // This type isn't used anywhere, it just forces the above enum to only hold valid keys to TableRow.
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
 type __CheckOrderKeys = TableRow[OrderKeys];
 
 /**
@@ -53,6 +52,5 @@ export function getComparator(
 }
 
 export function stableSort<T>(array: T[], comparator: (a: T, b: T) => number) {
-  // eslint-disable-next-line fp/no-mutating-methods
   return [...array].sort(comparator);
 }

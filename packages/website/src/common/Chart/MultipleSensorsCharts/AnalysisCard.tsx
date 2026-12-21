@@ -3,12 +3,12 @@ import {
   Box,
   Card,
   Grid,
-  GridProps,
-  Theme,
+  type GridProps,
+  type Theme,
   Tooltip,
   Typography,
 } from '@mui/material';
-import { WithStyles } from '@mui/styles';
+import type { WithStyles } from '@mui/styles';
 import createStyles from '@mui/styles/createStyles';
 import withStyles from '@mui/styles/withStyles';
 import { useSelector } from 'react-redux';
@@ -22,15 +22,14 @@ import { formatNumber } from 'helpers/numberUtils';
 import { DateTime } from 'luxon-extensions';
 import {
   getHwoIconConfig,
-  HwoMetricsKeys,
+  type HwoMetricsKeys,
 } from 'common/SiteDetails/WaterSampling/utils';
 import { calculateCardMetrics } from './helpers';
-import { CardColumn } from './types';
+import type { CardColumn } from './types';
 import type { Dataset } from '..';
 
 const rows = ['MAX', 'MEAN', 'MIN'];
 
-/* eslint-disable react/prop-types */
 function AnalysisCard({
   classes,
   datasets,
@@ -354,7 +353,8 @@ const styles = (theme: Theme) =>
   });
 
 interface AnalysisCardProps
-  extends AnalysisCardIncomingProps, WithStyles<typeof styles> {}
+  extends AnalysisCardIncomingProps,
+    WithStyles<typeof styles> {}
 
 interface AnalysisCardIncomingProps {
   datasets: Dataset[];

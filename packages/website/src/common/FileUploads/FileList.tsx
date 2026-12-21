@@ -5,7 +5,7 @@ import {
   CircularProgress,
   Grid,
   IconButton,
-  Theme,
+  type Theme,
   Tooltip,
   Typography,
   Alert,

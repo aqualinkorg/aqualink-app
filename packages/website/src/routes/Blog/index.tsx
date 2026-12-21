@@ -1,6 +1,6 @@
 import React from 'react';
-import { Box, Link as MuiLink, Theme, Typography } from '@mui/material';
-import { WithStyles } from '@mui/styles';
+import { Box, Link as MuiLink, type Theme, Typography } from '@mui/material';
+import type { WithStyles } from '@mui/styles';
 import withStyles from '@mui/styles/withStyles';
 import createStyles from '@mui/styles/createStyles';
 import InfoNavBar from 'common/InfoNavBar';

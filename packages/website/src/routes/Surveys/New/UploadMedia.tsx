@@ -1,4 +1,4 @@
-import React, { useState, useCallback, ChangeEvent } from 'react';
+import React, { useState, useCallback, type ChangeEvent } from 'react';
 import {
   IconButton,
   Grid,
@@ -7,21 +7,21 @@ import {
   Collapse,
   LinearProgress,
   Tooltip,
-  Theme,
+  type Theme,
 } from '@mui/material';
-import { WithStyles } from '@mui/styles';
+import type { WithStyles } from '@mui/styles';
 import withStyles from '@mui/styles/withStyles';
 import createStyles from '@mui/styles/createStyles';
 import Alert from '@mui/material/Alert';
 import { ArrowBack, CloudUploadOutlined } from '@mui/icons-material';
 import CloseIcon from '@mui/icons-material/Close';
-import Dropzone, { FileRejection } from 'react-dropzone';
+import Dropzone, { type FileRejection } from 'react-dropzone';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { userInfoSelector } from 'store/User/userSlice';
 import { surveyDetailsSelector } from 'store/Survey/surveySlice';
-import { SurveyMediaData } from 'store/Survey/types';
-import { SurveyPoints } from 'store/Sites/types';
+import type { SurveyMediaData } from 'store/Survey/types';
+import type { SurveyPoints } from 'store/Sites/types';
 import surveyServices from 'services/surveyServices';
 import uploadServices from 'services/uploadServices';
 import MediaCard from './MediaCard';
@@ -51,7 +51,7 @@ function UploadMedia({
     (acceptedFiles: File[], fileRejections: FileRejection[]) => {
       // TODO - add explicit error warnings.
       fileRejections.forEach((rejection: FileRejection) => {
-        // eslint-disable-next-line no-console
+        // biome-ignore lint/suspicious/noConsole: pre-existing, kept when switching from ESLint
         console.log(rejection.errors, rejection.file);
       });
       setFiles([...files, ...acceptedFiles]);
@@ -138,7 +138,6 @@ function UploadMedia({
         setMetadata([]);
         setPreviews([]);
         setFeaturedFile(0);
-        // eslint-disable-next-line fp/no-mutating-methods
         navigate(`/sites/${siteId}/survey_details/${survey?.id}`);
       })
       .catch((err) => {

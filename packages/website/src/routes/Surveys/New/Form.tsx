@@ -3,7 +3,7 @@ import { Grid, Collapse, IconButton } from '@mui/material';
 import Alert from '@mui/material/Alert';
 import { useSelector } from 'react-redux';
 import { useAppDispatch } from 'store/hooks';
-import { SurveyData, SurveyState } from 'store/Survey/types';
+import type { SurveyData, SurveyState } from 'store/Survey/types';
 import {
   surveyErrorSelector,
   surveyAddRequest,

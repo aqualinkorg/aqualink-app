@@ -1,4 +1,8 @@
-import { configureStore, ThunkDispatch, UnknownAction } from '@reduxjs/toolkit';
+import {
+  configureStore,
+  type ThunkDispatch,
+  type UnknownAction,
+} from '@reduxjs/toolkit';
 
 import reducer from './reducer';
 import { appMiddlewares } from './middleware';

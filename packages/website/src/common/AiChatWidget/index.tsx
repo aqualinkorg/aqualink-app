@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { WithStyles } from '@mui/styles';
+import type { WithStyles } from '@mui/styles';
 import withStyles from '@mui/styles/withStyles';
 import ChatButton from './ChatButton';
 import ChatWindow from './ChatWindow';

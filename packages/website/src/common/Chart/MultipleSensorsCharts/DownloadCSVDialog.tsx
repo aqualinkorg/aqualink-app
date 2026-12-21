@@ -8,13 +8,13 @@ import DialogContentText from '@mui/material/DialogContentText';
 import DialogTitle from '@mui/material/DialogTitle';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import FormGroup from '@mui/material/FormGroup';
-import { Theme } from '@mui/material/styles';
+import type { Theme } from '@mui/material/styles';
 import makeStyles from '@mui/styles/makeStyles';
 import Tooltip from '@mui/material/Tooltip';
 import Typography from '@mui/material/Typography';
 import { DateTime } from 'luxon-extensions';
 import React from 'react';
-import { ValueWithTimestamp } from 'store/Sites/types';
+import type { ValueWithTimestamp } from 'store/Sites/types';
 
 export interface DownloadCSVDialogProps {
   open: boolean;

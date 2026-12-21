@@ -1,12 +1,13 @@
 import React from 'react';
-import { Grid, Theme } from '@mui/material';
+import { Grid, type Theme } from '@mui/material';
 
-import { WithStyles } from '@mui/styles';
+import type { WithStyles } from '@mui/styles';
 import withStyles from '@mui/styles/withStyles';
 import createStyles from '@mui/styles/createStyles';
 
-import { Site } from 'store/Sites/types';
-import { FormField } from 'hooks/useFormField';
+import type { Site } from 'store/Sites/types';
+import type { FormField } from 'hooks/useFormField';
+// biome-ignore lint/suspicious/noShadowRestrictedNames: pre-existing, kept when switching from ESLint
 import Map from 'common/SiteDetails/Map';
 
 function SurveyPointMap({

@@ -1,4 +1,4 @@
-import { ValueWithTimestamp, TimeSeries } from 'store/Sites/types';
+import type { ValueWithTimestamp, TimeSeries } from 'store/Sites/types';
 import { getSofarDataClosestToDate } from 'common/Chart/utils';
 
 const getSensorValue = (data?: ValueWithTimestamp[], date?: string | null) =>

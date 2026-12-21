@@ -1,4 +1,8 @@
-import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit';
+import {
+  createSlice,
+  createAsyncThunk,
+  type PayloadAction,
+} from '@reduxjs/toolkit';
 import { sortBy } from 'lodash';
 import { getAxiosErrorMessage } from 'helpers/errors';
 import siteServices from 'services/siteServices';
@@ -505,13 +509,10 @@ const selectedSiteSlice = createSlice({
             const oldValues = oldTimeSeries[key]?.filter(
               (x) => !newTypes?.includes(x.type),
             );
-            // eslint-disable-next-line fp/no-mutation
             merged[key] = [...(oldValues || []), ...(newTimeSeries[key] || [])];
           } else if (key in oldTimeSeries) {
-            // eslint-disable-next-line fp/no-mutation
             merged[key] = oldTimeSeries[key];
           } else {
-            // eslint-disable-next-line fp/no-mutation
             merged[key] = newTimeSeries[key];
           }
         });

@@ -10,7 +10,6 @@ async function run(siteId: number, days: number, dataSource: DataSource) {
   const backlogArray = Array.from(Array(days).keys());
   const today = DateTime.utc().endOf('day');
 
-  // eslint-disable-next-line fp/no-mutating-methods
   await Bluebird.mapSeries(backlogArray.reverse(), async (past) => {
     const date = today.set({ day: today.day - past - 1 });
     try {

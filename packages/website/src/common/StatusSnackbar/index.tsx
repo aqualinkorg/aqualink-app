@@ -2,10 +2,10 @@ import React from 'react';
 import {
   Button,
   Snackbar,
-  Theme,
+  type Theme,
   Alert,
-  SnackbarCloseReason,
-  AlertProps,
+  type SnackbarCloseReason,
+  type AlertProps,
 } from '@mui/material';
 import makeStyles from '@mui/styles/makeStyles';
 

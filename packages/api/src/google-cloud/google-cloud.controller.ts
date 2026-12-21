@@ -36,6 +36,7 @@ export class GoogleCloudController {
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Deletes all unused files stored' })
   @Delete('dangling')
+  // biome-ignore lint/suspicious/noConfusingVoidType: pre-existing, kept when switching from ESLint
   DeleteDanglingFiles(): Promise<void[]> {
     return this.googleCloudService.deleteDanglingFiles();
   }

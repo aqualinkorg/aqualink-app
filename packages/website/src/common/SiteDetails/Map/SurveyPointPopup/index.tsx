@@ -1,11 +1,11 @@
 import React from 'react';
 import { Card, Grid, Typography } from '@mui/material';
-import { WithStyles } from '@mui/styles';
+import type { WithStyles } from '@mui/styles';
 import withStyles from '@mui/styles/withStyles';
 import createStyles from '@mui/styles/createStyles';
 import { Popup } from 'react-leaflet';
 
-import { SurveyPoints } from 'store/Sites/types';
+import type { SurveyPoints } from 'store/Sites/types';
 import Link from '../../../Link';
 
 function SurveyPointPopup({ siteId, point, classes }: SurveyPointPopupProps) {

@@ -26,9 +26,9 @@ export const isHomepageMapHandle = (
 ): map is HomepageMapHandle =>
   Boolean(
     map &&
-    typeof map === 'object' &&
-    'kind' in map &&
-    map.kind === HOMEPAGE_MAP_KIND,
+      typeof map === 'object' &&
+      'kind' in map &&
+      map.kind === HOMEPAGE_MAP_KIND,
   );
 
 /** Globe has one Earth, so homepage selection keeps the site longitude. */

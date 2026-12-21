@@ -6,7 +6,7 @@ import {
   Container,
   Grid,
   Typography,
-  Theme,
+  type Theme,
 } from '@mui/material';
 import createStyles from '@mui/styles/createStyles';
 import makeStyles from '@mui/styles/makeStyles';
@@ -172,6 +172,7 @@ function Tracker({ shouldShowNav = true }: TrackerProps) {
               <br />
               <br />
               You can view an interactive collection of all the Brazilian sites{' '}
+              {/** biome-ignore lint/a11y/noAmbiguousAnchorText: pre-existing, kept when switching from ESLint */}
               <a
                 href="https://aqualink.org/collections/787"
                 rel="noopener noreferrer"

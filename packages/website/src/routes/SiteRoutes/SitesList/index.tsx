@@ -1,9 +1,9 @@
 import React, { useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import { useAppDispatch } from 'store/hooks';
-import { List, ListItemText, Theme } from '@mui/material';
+import { List, ListItemText, type Theme } from '@mui/material';
 import ListItemButton from '@mui/material/ListItemButton';
-import { WithStyles } from '@mui/styles';
+import type { WithStyles } from '@mui/styles';
 import createStyles from '@mui/styles/createStyles';
 import withStyles from '@mui/styles/withStyles';
 import { Link } from 'react-router-dom';

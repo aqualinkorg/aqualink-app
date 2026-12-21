@@ -2,7 +2,7 @@ import { CloseOutlined, ExpandMore, Tune } from '@mui/icons-material';
 import {
   Accordion,
   AccordionDetails,
-  AccordionProps,
+  type AccordionProps,
   AccordionSummary,
   Button,
   Checkbox,
@@ -15,11 +15,11 @@ import {
   IconButton,
   Typography,
 } from '@mui/material';
-import { createStyles, WithStyles, withStyles } from '@mui/styles';
+import { createStyles, type WithStyles, withStyles } from '@mui/styles';
 import { Box } from '@mui/system';
 import { sum } from 'lodash';
 import isEmpty from 'lodash/isEmpty';
-import React, { SyntheticEvent, useState } from 'react';
+import React, { type SyntheticEvent, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useAppDispatch } from 'store/hooks';
 import { siteFilterOptions } from 'store/Sites/constants';
@@ -29,7 +29,7 @@ import {
   sitesToDisplayListSelector,
   clearSiteFilters,
 } from 'store/Sites/sitesListSlice';
-import { PatchSiteFiltersPayload, SiteFilters } from 'store/Sites/types';
+import type { PatchSiteFiltersPayload, SiteFilters } from 'store/Sites/types';
 
 type SitesFilterModalComponentProps = WithStyles<typeof styles>;
 

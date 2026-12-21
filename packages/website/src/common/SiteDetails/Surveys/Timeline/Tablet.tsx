@@ -8,7 +8,7 @@ import { times } from 'lodash';
 import AddButton from '../AddButton';
 import SurveyCard from '../SurveyCard';
 import incomingStyles from '../styles';
-import { TimelineProps } from './types';
+import type { TimelineProps } from './types';
 import LoadingSkeleton from '../../../LoadingSkeleton';
 import { ReefCheckSurveyCard } from '../ReefCheckSurveyCard';
 

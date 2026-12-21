@@ -1,5 +1,5 @@
 import { mean } from 'lodash';
-import {
+import type {
   ReefCheckSubstrate,
   SubstrateCode,
 } from 'store/ReefCheckSurveys/types';

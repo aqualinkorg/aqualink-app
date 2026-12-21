@@ -7,19 +7,19 @@ import {
   TimelineOppositeContent,
   TimelineSeparator,
 } from '@mui/lab';
-import { Theme, Typography } from '@mui/material';
+import { type Theme, Typography } from '@mui/material';
 import makeStyles from '@mui/styles/makeStyles';
 import classNames from 'classnames';
 import { displayTimeInLocalTimezone } from 'helpers/dates';
 import { times } from 'lodash';
-import { SurveyListItem } from 'store/Survey/types';
+import type { SurveyListItem } from 'store/Survey/types';
 
 import { grey } from '@mui/material/colors';
 import AddButton from '../AddButton';
 import SurveyCard from '../SurveyCard';
 import LoadingSkeleton from '../../../LoadingSkeleton';
 import incomingStyles from '../styles';
-import { TimelineProps } from './types';
+import type { TimelineProps } from './types';
 import { ReefCheckSurveyCard } from '../ReefCheckSurveyCard';
 
 const CONNECTOR_COLOR = grey[500];

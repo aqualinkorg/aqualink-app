@@ -22,7 +22,6 @@ describe('SurveyForm', () => {
   store.dispatch = vi.fn();
 
   const mockFunction = vi.fn(
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     (diveDateTime, diveLocation, weatherConditions, comments) => {},
   );
 

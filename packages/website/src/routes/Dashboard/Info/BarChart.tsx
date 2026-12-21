@@ -1,11 +1,11 @@
 import React from 'react';
-import { Box, Grid, Typography, Theme, useTheme } from '@mui/material';
-import { WithStyles } from '@mui/styles';
+import { Box, Grid, Typography, type Theme, useTheme } from '@mui/material';
+import type { WithStyles } from '@mui/styles';
 import withStyles from '@mui/styles/withStyles';
 import createStyles from '@mui/styles/createStyles';
 import { groupBy, maxBy, times, reverse } from 'lodash';
 
-import { CollectionDetails } from 'store/Collection/types';
+import type { CollectionDetails } from 'store/Collection/types';
 import { findIntervalByLevel } from 'helpers/bleachingAlertIntervals';
 import { formatNumber } from 'helpers/numberUtils';
 

@@ -1,6 +1,5 @@
-/* eslint-disable no-plusplus, fp/no-mutation */
 import { Point } from 'geojson';
-import fs from 'fs';
+import fs from 'node:fs';
 import { Site } from '../src/sites/sites.entity';
 import { getSofarNearestAvailablePoint } from '../src/utils/sofar-availability';
 import { getForecastData } from '../src/utils/hindcast-wind-wave';
@@ -103,9 +102,13 @@ const main = async () => {
   const total = sites.length;
   let sofarCompleted = 0;
   let stormglassCompleted = 0;
+  // biome-ignore lint/suspicious/noImplicitAnyLet: pre-existing, kept when switching from ESLint
   let sofarStart;
+  // biome-ignore lint/suspicious/noImplicitAnyLet: pre-existing, kept when switching from ESLint
   let sofarEnd;
+  // biome-ignore lint/suspicious/noImplicitAnyLet: pre-existing, kept when switching from ESLint
   let stormglassStart;
+  // biome-ignore lint/suspicious/noImplicitAnyLet: pre-existing, kept when switching from ESLint
   let stormglassEnd;
 
   const loading = (() => {
@@ -117,11 +120,10 @@ const main = async () => {
           P[i++]
         } sofar requests: ${sofarCompleted}/${total}, stormglass requests: ${stormglassCompleted}/${total} `,
       );
-      // eslint-disable-next-line fp/no-mutation
       i %= P.length;
-      if (sofarCompleted > 0 && !sofarStart) sofarStart = new Date().getTime();
+      if (sofarCompleted > 0 && !sofarStart) sofarStart = Date.now();
       if (stormglassCompleted > 0 && !stormglassStart)
-        stormglassStart = new Date().getTime();
+        stormglassStart = Date.now();
     }, 250);
   })();
 
@@ -235,7 +237,7 @@ const main = async () => {
         ? originalCordsResponse
         : await getForecastData(sofarLatitude, sofarLongitude);
       sofarCompleted += 1;
-      if (sofarCompleted === total) sofarEnd = new Date().getTime();
+      if (sofarCompleted === total) sofarEnd = Date.now();
 
       const sofarTime = sofarData.significantWaveHeight?.timestamp as string;
 
@@ -251,7 +253,7 @@ const main = async () => {
         raw: true,
       })) as any;
       stormglassCompleted += 1;
-      if (stormglassCompleted === total) stormglassEnd = new Date().getTime();
+      if (stormglassCompleted === total) stormglassEnd = Date.now();
 
       const { time: stormglassTime, ...sgData } = sg.hours[0];
 

@@ -1,5 +1,5 @@
 import { pink } from '@mui/material/colors';
-import { createTheme, Theme } from '@mui/material/styles';
+import { createTheme, type Theme } from '@mui/material/styles';
 import type {} from '@mui/x-date-pickers/themeAugmentation';
 
 const skyBlue = '#009ee0';

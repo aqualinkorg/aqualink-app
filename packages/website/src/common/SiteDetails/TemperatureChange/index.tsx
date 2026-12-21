@@ -5,16 +5,16 @@ import {
   CardContent,
   CardHeader,
   Grid,
-  Theme,
+  type Theme,
   Typography,
 } from '@mui/material';
 import { red } from '@mui/material/colors';
-import { createStyles, WithStyles } from '@mui/styles';
+import { createStyles, type WithStyles } from '@mui/styles';
 import withStyles from '@mui/styles/withStyles';
 import cls from 'classnames';
 import UpdateInfo from 'common/UpdateInfo';
 import { colors } from 'layout/App/theme';
-import { DailyData } from 'store/Sites/types';
+import type { DailyData } from 'store/Sites/types';
 import { toRelativeTime } from 'helpers/dates';
 import { ReactComponent as Caret } from 'assets/caret.svg';
 import satellite from 'assets/satellite.svg';

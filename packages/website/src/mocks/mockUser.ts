@@ -1,4 +1,4 @@
-import { User } from 'store/User/types';
+import type { User } from 'store/User/types';
 
 export const mockUser: User = {
   id: 1,

@@ -4,7 +4,7 @@ import { useSelector } from 'react-redux';
 import { useAppDispatch } from 'store/hooks';
 import { useLocation } from 'react-router-dom';
 import { Grid, Hidden } from '@mui/material';
-import { WithStyles } from '@mui/styles';
+import type { WithStyles } from '@mui/styles';
 import createStyles from '@mui/styles/createStyles';
 import withStyles from '@mui/styles/withStyles';
 import SwipeableBottomSheet from 'react-swipeable-bottom-sheet';
@@ -104,12 +104,12 @@ function Homepage({ classes }: HomepageProps) {
       document.getElementsByClassName(`${className}--opened`)[0] ||
       document.getElementsByClassName(`${className}--closed`)[0];
     if (!drawer) return;
-    // eslint-disable-next-line fp/no-mutation
     drawer.scrollTop = 0;
   });
 
   return (
     <>
+      {/** biome-ignore lint/a11y/noStaticElementInteractions: pre-existing, kept when switching from ESLint */}
       <div role="presentation" onClick={isDrawerOpen ? toggleDrawer : () => {}}>
         <HomepageNavBar searchLocation geocodingEnabled />
       </div>
@@ -147,6 +147,7 @@ function Homepage({ classes }: HomepageProps) {
               onChange={setDrawerOpen}
               open={isDrawerOpen}
             >
+              {/** biome-ignore lint/a11y/noStaticElementInteractions: pre-existing, kept when switching from ESLint */}
               <div role="presentation" onClick={toggleDrawer}>
                 <SiteTable map={mapInstance} isDrawerOpen={isDrawerOpen} />
               </div>

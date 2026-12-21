@@ -5,7 +5,7 @@ import {
   CardContent,
   CardHeader,
   Grid,
-  Theme,
+  type Theme,
   Tooltip,
   Typography,
 } from '@mui/material';

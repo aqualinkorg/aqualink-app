@@ -37,8 +37,8 @@ import { useSelector } from 'react-redux';
 import { userInfoSelector } from 'store/User/userSlice';
 import { colors } from 'layout/App/theme';
 import promptServices, {
-  AIPrompt,
-  AIPromptHistory,
+  type AIPrompt,
+  type AIPromptHistory,
 } from 'services/promptServices';
 import { useNavigate } from 'react-router-dom';
 

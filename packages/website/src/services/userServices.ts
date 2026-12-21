@@ -1,4 +1,4 @@
-import { User } from 'store/User/types';
+import type { User } from 'store/User/types';
 import type { Site } from 'store/Sites/types';
 import requests from 'helpers/requests';
 import {

@@ -11,14 +11,14 @@ import {
   Link as MuiLink,
   Box,
   Hidden,
-  Theme,
+  type Theme,
   useTheme,
   useMediaQuery,
   Divider,
   LinearProgress,
   Tooltip,
 } from '@mui/material';
-import { WithStyles } from '@mui/styles';
+import type { WithStyles } from '@mui/styles';
 import withStyles from '@mui/styles/withStyles';
 import createStyles from '@mui/styles/createStyles';
 import { Link } from 'react-router-dom';
@@ -85,6 +85,7 @@ function NavBar({
     setAnchorEl(null);
   };
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: pre-existing, kept when switching from ESLint
   const onUserSignOut = React.useCallback(() => {
     // Clear collection if it belongs to the signed in user
     if (storedCollection?.id === user?.collection?.id) {
@@ -148,7 +149,6 @@ function NavBar({
               item
               xs={4}
               sm={2}
-              // eslint-disable-next-line no-nested-ternary
               md={routeButtons ? 2 : searchLocation ? 6 : 4}
             >
               <Box display="flex" flexWrap="nowrap" alignItems="center">

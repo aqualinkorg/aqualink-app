@@ -5,19 +5,19 @@ import {
   TableFooter,
   TablePagination,
   TableRow,
-  Theme,
+  type Theme,
   Typography,
   useMediaQuery,
   useTheme,
 } from '@mui/material';
-import { WithStyles } from '@mui/styles';
+import type { WithStyles } from '@mui/styles';
 import createStyles from '@mui/styles/createStyles';
 import withStyles from '@mui/styles/withStyles';
 import ErrorIcon from '@mui/icons-material/Error';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useAppDispatch } from 'store/hooks';
-import { TableRow as Row } from 'store/Homepage/types';
+import type { TableRow as Row } from 'store/Homepage/types';
 import { constructTableData } from 'store/Sites/helpers';
 import { sitesToDisplayListSelector } from 'store/Sites/sitesListSlice';
 import {
@@ -34,8 +34,8 @@ import {
   longitudeForSiteSelection,
   type HomepageMapHandle,
 } from 'helpers/homepageMapHandle';
-import { getComparator, Order, OrderKeys, stableSort } from './utils';
-import { Collection } from '../../Dashboard/collection';
+import { getComparator, type Order, OrderKeys, stableSort } from './utils';
+import type { Collection } from '../../Dashboard/collection';
 
 const SCROLLT_TIMEOUT = 500;
 const ROWS_PER_PAGE = 200;
@@ -163,7 +163,6 @@ function SiteTableBody({
       });
 
       if (!hasValue) {
-        // eslint-disable-next-line fp/no-mutating-methods
         emptyCols.push(column);
       }
       return emptyCols;
@@ -179,7 +178,6 @@ function SiteTableBody({
     () =>
       tableData.reduce(
         (acc, item, index) => {
-          // eslint-disable-next-line fp/no-mutation
           acc[item.tableData.id] = index;
           return acc;
         },

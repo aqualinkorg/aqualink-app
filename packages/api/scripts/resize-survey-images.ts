@@ -94,15 +94,12 @@ async function main() {
         );
         switch (result) {
           case 'success':
-            // eslint-disable-next-line fp/no-mutation
             successCounter += 1;
             break;
           case 'skipped':
-            // eslint-disable-next-line fp/no-mutation
             skippedCounter += 1;
             break;
           case 'error':
-            // eslint-disable-next-line fp/no-mutating-methods
             failImages.push(surveyMedia.url);
             break;
           default:

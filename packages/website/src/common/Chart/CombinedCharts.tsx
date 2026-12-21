@@ -4,8 +4,8 @@ import { Box, Typography } from '@mui/material';
 import createStyles from '@mui/styles/createStyles';
 import makeStyles from '@mui/styles/makeStyles';
 
-import { Site } from 'store/Sites/types';
-import { SurveyListItem } from 'store/Survey/types';
+import type { Site } from 'store/Sites/types';
+import type { SurveyListItem } from 'store/Survey/types';
 import { convertSurveyDataToLocalTime } from 'helpers/dates';
 import ChartWithTooltip from './ChartWithTooltip';
 import MultipleSensorsCharts from './MultipleSensorsCharts';

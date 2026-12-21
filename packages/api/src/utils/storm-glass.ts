@@ -44,6 +44,7 @@ export async function stormGlassGetWeather({
 
       const { time, ...other } = data;
       const entries = Object.entries(other).map((prop) => {
+        // biome-ignore lint/complexity/noBannedTypes: pre-existing, kept when switching from ESLint
         const arrValues: number[] = Object.values(prop[1] as {});
         const sum = arrValues.reduce((a, b) => a + b, 0);
         const avgValue = sum / arrValues.length;

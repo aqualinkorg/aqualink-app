@@ -1,4 +1,4 @@
-import React, { BaseSyntheticEvent, useState, useEffect } from 'react';
+import React, { type BaseSyntheticEvent, useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import isEmail from 'validator/lib/isEmail';
 import {
@@ -17,7 +17,7 @@ import {
   Box,
   Alert,
 } from '@mui/material';
-import { WithStyles } from '@mui/styles';
+import type { WithStyles } from '@mui/styles';
 import withStyles from '@mui/styles/withStyles';
 import createStyles from '@mui/styles/createStyles';
 import CloseIcon from '@mui/icons-material/Close';
@@ -32,9 +32,9 @@ import {
   userErrorSelector,
   clearError,
 } from 'store/User/userSlice';
-import { UserRegisterParams } from 'store/User/types';
+import type { UserRegisterParams } from 'store/User/types';
 import dialogStyles from '../styles/dialogStyles';
-import { RegisterFormFields } from '../types';
+import type { RegisterFormFields } from '../types';
 
 function RegisterDialog({
   open,

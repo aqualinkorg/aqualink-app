@@ -1,17 +1,10 @@
-/* eslint-disable import/no-extraneous-dependencies */
-/* eslint-disable import/no-unresolved */
-/* eslint-disable global-require */
 import { times } from 'lodash';
 import { DateTime } from 'luxon';
 
-// eslint-disable-next-line fp/no-mutation
 let netcdf4: any;
 try {
-  // eslint-disable-next-line @typescript-eslint/no-var-requires
-  // eslint-disable-next-line fp/no-mutation
   netcdf4 = require('netcdf4');
 } catch {
-  // eslint-disable-next-line fp/no-mutation
   netcdf4 = null;
 }
 
@@ -33,16 +26,12 @@ export function getNOAAData(long: number, lat: number, year: number = 2020) {
   let noaaData: any;
   let lastError: unknown;
 
-  // eslint-disable-next-line no-restricted-syntax
   for (const suffix of suffixes) {
     const fileName = `${basePath}${suffix}`;
     try {
-      // eslint-disable-next-line @typescript-eslint/no-var-requires
-      // eslint-disable-next-line fp/no-mutation
       noaaData = new netcdf4.File(fileName, 'r');
       break;
     } catch (err) {
-      // eslint-disable-next-line fp/no-mutation
       lastError = err;
     }
   }

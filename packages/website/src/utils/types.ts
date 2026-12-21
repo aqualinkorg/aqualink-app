@@ -1,4 +1,4 @@
-import { MetricsKeys } from 'store/Sites/types';
+import type { MetricsKeys } from 'store/Sites/types';
 
 export type ArrayElement<ArrayType extends readonly unknown[]> =
   ArrayType extends readonly (infer ElementType)[] ? ElementType : never;

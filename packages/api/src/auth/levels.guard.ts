@@ -24,6 +24,7 @@ export class LevelsGuard implements CanActivate {
     }
     const request = context.switchToHttp().getRequest<AuthRequest>();
     const { user } = request;
+    // biome-ignore lint/complexity/useIndexOf: pre-existing, kept when switching from ESLint
     const hasAccess = levels.findIndex((l) => l === user.adminLevel) !== -1;
     return hasAccess;
   }

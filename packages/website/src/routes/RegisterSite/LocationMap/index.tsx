@@ -1,9 +1,9 @@
 import React, { useCallback, useState } from 'react';
 import { MapContainer, TileLayer, Marker, useMapEvents } from 'react-leaflet';
-import L, { LeafletEvent } from 'leaflet';
-import { Theme } from '@mui/material';
+import L, { type LeafletEvent } from 'leaflet';
+import type { Theme } from '@mui/material';
 
-import { WithStyles } from '@mui/styles';
+import type { WithStyles } from '@mui/styles';
 import withStyles from '@mui/styles/withStyles';
 import createStyles from '@mui/styles/createStyles';
 
@@ -42,7 +42,6 @@ function LocationMap({
   const [zoom, setZoom] = useState<number>(INITIAL_ZOOM);
 
   const onZoomEnd = useCallback(
-    // eslint-disable-next-line no-underscore-dangle
     (event: LeafletEvent) => setZoom(event.target._zoom as number),
     [],
   );

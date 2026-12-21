@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Alert, Theme, Box, Typography, Grid } from '@mui/material';
-import { WithStyles } from '@mui/styles';
+import { Alert, type Theme, Box, Typography, Grid } from '@mui/material';
+import type { WithStyles } from '@mui/styles';
 import withStyles from '@mui/styles/withStyles';
 import createStyles from '@mui/styles/createStyles';
 import { useAppDispatch } from 'store/hooks';
@@ -12,7 +12,7 @@ import {
   siteRequest,
 } from 'store/Sites/selectedSiteSlice';
 import { setTimeZone } from 'helpers/dates';
-import Dialog, { Action } from 'common/Dialog';
+import Dialog, { type Action } from 'common/Dialog';
 import siteServices from 'services/siteServices';
 import {
   DatePicker,

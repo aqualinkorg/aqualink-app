@@ -4,8 +4,8 @@ export const mimetypes: Record<string, string[]> = {
 };
 
 export function validateMimetype(mimetype: string): string | undefined {
-  // eslint-disable-next-line no-restricted-syntax
   for (const [key, value] of Object.entries(mimetypes)) {
+    // biome-ignore lint/complexity/useIndexOf: pre-existing, kept when switching from ESLint
     const belongs = value.findIndex((m) => m === mimetype) !== -1;
     if (belongs) {
       return key;

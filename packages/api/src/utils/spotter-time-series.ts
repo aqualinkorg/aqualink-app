@@ -262,29 +262,25 @@ export const addSpotterData = async (
             ];
 
             // Save standard spotter data to time_series
-            const spotterPromises = spotterData
-              .map((dailySpotterData) =>
-                dataLabels.map(([spotterDataLabel, metric]) =>
-                  saveDataBatch(
-                    dailySpotterData[spotterDataLabel] as ValueWithTimestamp[],
-                    siteToSource[site.id],
-                    metric,
-                    repositories.timeSeriesRepository,
-                  ),
+            const spotterPromises = spotterData.flatMap((dailySpotterData) =>
+              dataLabels.map(([spotterDataLabel, metric]) =>
+                saveDataBatch(
+                  dailySpotterData[spotterDataLabel] as ValueWithTimestamp[],
+                  siteToSource[site.id],
+                  metric,
+                  repositories.timeSeriesRepository,
                 ),
-              )
-              .flat();
+              ),
+            );
 
             // Process SeapHOx data if site has it
             let seaphoxPromises: Promise<any>[] = [];
 
             if (site.hasSeaphox) {
               // Extract SeapHOx data from all daily spotter data
-              const allSeaphoxData = spotterData
-                .map((dailySpotterData) =>
-                  extractSeapHoxFromSofarData(dailySpotterData.raw || []),
-                )
-                .flat();
+              const allSeaphoxData = spotterData.flatMap((dailySpotterData) =>
+                extractSeapHoxFromSofarData(dailySpotterData.raw || []),
+              );
 
               if (allSeaphoxData.length > 0) {
                 logger.debug(
@@ -306,7 +302,6 @@ export const addSpotterData = async (
                   ['intTemperature', Metric.INTERNAL_TEMPERATURE],
                 ];
 
-                // eslint-disable-next-line fp/no-mutation
                 seaphoxPromises = seaphoxMetrics.map(([field, metric]) => {
                   // Filter out null values and ensure we have valid numbers
                   const values: ValueWithTimestamp[] = allSeaphoxData

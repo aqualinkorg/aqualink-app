@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { Alert, Container, Box } from '@mui/material';
-import { WithStyles } from '@mui/styles';
+import type { WithStyles } from '@mui/styles';
 import withStyles from '@mui/styles/withStyles';
 import createStyles from '@mui/styles/createStyles';
 import { useSelector } from 'react-redux';
@@ -24,9 +24,9 @@ import {
   surveyListSelector,
 } from 'store/Survey/surveyListSlice';
 import { userInfoSelector } from 'store/User/userSlice';
-import { User } from 'store/User/types';
+import type { User } from 'store/User/types';
 import { oceanSenseConfig } from 'constants/oceanSenseConfig';
-import { Site as SiteType } from 'store/Sites/types';
+import type { Site as SiteType } from 'store/Sites/types';
 import { useQueryParam } from 'hooks/useQueryParams';
 import { isAdmin } from 'helpers/user';
 import { findAdministeredSite } from 'helpers/findAdministeredSite';
@@ -154,6 +154,7 @@ function Site({ classes }: SiteProps) {
 
   const isLoading = !siteWithFeaturedImage;
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: pre-existing, kept when switching from ESLint
   useEffect(() => {
     if (refresh === 'true') {
       setRefresh(undefined);
@@ -166,7 +167,6 @@ function Site({ classes }: SiteProps) {
       dispatch(spotterPositionRequest(siteId));
       dispatch(surveysRequest(siteId));
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [refresh]);
 
   // Fetch site and surveys

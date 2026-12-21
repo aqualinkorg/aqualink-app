@@ -7,18 +7,18 @@ import {
   Table,
   TableBody,
   TableCell,
-  TableCellProps,
+  type TableCellProps,
   TableHead,
   TableRow,
-  TextFieldProps,
-  Theme,
+  type TextFieldProps,
+  type Theme,
   Typography,
 } from '@mui/material';
 import makeStyles from '@mui/styles/makeStyles';
 import React from 'react';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp';
-import { SurveyPoints } from 'store/Sites/types';
+import type { SurveyPoints } from 'store/Sites/types';
 
 interface TableCellWrapProps extends TableCellProps {
   bigText?: boolean;

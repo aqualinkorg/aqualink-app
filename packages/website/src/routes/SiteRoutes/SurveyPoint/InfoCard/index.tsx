@@ -1,4 +1,4 @@
-import React, { ChangeEvent, useState } from 'react';
+import React, { type ChangeEvent, useState } from 'react';
 import {
   Box,
   Container,
@@ -6,9 +6,9 @@ import {
   Card,
   IconButton,
   Grid,
-  Theme,
+  type Theme,
 } from '@mui/material';
-import { WithStyles } from '@mui/styles';
+import type { WithStyles } from '@mui/styles';
 import withStyles from '@mui/styles/withStyles';
 import createStyles from '@mui/styles/createStyles';
 import Alert from '@mui/material/Alert';
@@ -17,13 +17,14 @@ import { useSelector } from 'react-redux';
 import { useAppDispatch } from 'store/hooks';
 import { every } from 'lodash';
 
-import { Site } from 'store/Sites/types';
+import type { Site } from 'store/Sites/types';
 import { userInfoSelector } from 'store/User/userSlice';
 import { setSiteSurveyPoints } from 'store/Sites/selectedSiteSlice';
 import { useFormField } from 'hooks/useFormField';
 import surveyServices from 'services/surveyServices';
 import EditForm from './EditForm';
 import Info from './Info';
+// biome-ignore lint/suspicious/noShadowRestrictedNames: pre-existing, kept when switching from ESLint
 import Map from './Map';
 
 function InfoCard({ site, pointId, bgColor, classes }: InfoCardProps) {

@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 import { IconButton, Collapse, LinearProgress } from '@mui/material';
-import { WithStyles } from '@mui/styles';
+import type { WithStyles } from '@mui/styles';
 import withStyles from '@mui/styles/withStyles';
 import createStyles from '@mui/styles/createStyles';
 import Alert from '@mui/material/Alert';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
 import CloseIcon from '@mui/icons-material/Close';
-import DeleteDialog, { Action } from '../Dialog';
+import DeleteDialog, { type Action } from '../Dialog';
 
 function DeleteButton({
   header,

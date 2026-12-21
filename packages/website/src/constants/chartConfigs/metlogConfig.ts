@@ -1,5 +1,5 @@
-import { MetricsKeys } from 'store/Sites/types';
-import { BaseSourceConfig } from '../../utils/types';
+import type { MetricsKeys } from 'store/Sites/types';
+import type { BaseSourceConfig } from '../../utils/types';
 
 export type MetlogMetricsKeys = Extract<
   MetricsKeys,
