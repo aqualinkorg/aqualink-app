@@ -68,11 +68,12 @@ vi.mock('axios-cache-interceptor', async () => {
 });
 
 /**
- * fix: `matchMedia` not present, legacy browsers require a polyfill
+ * Stub `matchMedia` so every media query is false. jsdom >= 27 ships its own
+ * `matchMedia` that evaluates queries against a 1024px viewport, which would
+ * switch components to their desktop layout and change snapshots.
  */
 // eslint-disable-next-line fp/no-mutation
 global.matchMedia =
-  global.matchMedia ||
   // eslint-disable-next-line func-names
   function () {
     return {

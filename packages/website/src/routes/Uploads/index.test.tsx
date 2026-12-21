@@ -4,7 +4,12 @@ import { mockSite } from 'mocks/mockSite';
 import React from 'react';
 import { mockCollection } from 'mocks/mockCollection';
 import { renderWithProviders } from 'utils/test-utils';
+import siteServices from 'services/siteServices';
 import Uploads from '.';
+
+vi.spyOn(siteServices, 'getSiteSurveyPoints').mockResolvedValue({
+  data: [],
+} as any);
 
 const mockStore = configureStore([]);
 

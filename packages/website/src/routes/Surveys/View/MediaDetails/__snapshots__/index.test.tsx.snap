@@ -85,13 +85,13 @@ exports[`Terms page > should render with given state from Redux store 1`] = `
       >
         <div
           class="slick-track"
-          style="opacity: 1; -webkit-transform: translate3d(0px, 0px, 0px); transform: translate3d(0px, 0px, 0px);"
+          style="opacity: 1; transform: translate3d(0px, 0px, 0px);"
         >
           <div
             aria-hidden="false"
             class="slick-slide slick-active slick-current"
             data-index="0"
-            style="outline: none; width: 0px;"
+            style="outline: medium; width: 0px;"
             tabindex="-1"
           >
             <div>

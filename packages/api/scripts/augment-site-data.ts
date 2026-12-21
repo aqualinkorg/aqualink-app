@@ -3,7 +3,7 @@ import pLimit from 'p-limit';
 import { DataSource, In, Repository } from 'typeorm';
 import yargs from 'yargs/yargs';
 import { Point } from 'geojson';
-import geoTz from 'geo-tz';
+import { find as geoTz } from 'geo-tz';
 import { Site } from '../src/sites/sites.entity';
 import { HistoricalMonthlyMean } from '../src/sites/historical-monthly-mean.entity';
 import { Region } from '../src/regions/regions.entity';
