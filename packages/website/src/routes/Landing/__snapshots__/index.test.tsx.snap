@@ -7,7 +7,7 @@ exports[`Landing Page > should render with given state from Redux store 1`] = `
   >
     <mock-box
       classname="LandingPage-stickyNav-1"
-      style="visibility: hidden; -webkit-transform: translateY(-0px); transform: translateY(-0px);"
+      style="visibility: hidden; transform: translateY(0px);"
     >
       <mock-box
         classname="InfoNavBar-header-56 InfoNavBar-light-57"
