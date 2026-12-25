@@ -211,12 +211,13 @@ function HomepageMap({
 
   const ExpandIcon = showSiteTable ? FullscreenIcon : FullscreenExitIcon;
 
-  return loading ? (
-    <div className={classes.loading}>
-      <CircularProgress size="4rem" thickness={1} />
-    </div>
-  ) : (
+  return (
     <div className={classes.map}>
+      {loading && (
+        <div className={classes.loading}>
+          <CircularProgress size="4rem" thickness={1} />
+        </div>
+      )}
       <Map
         id="sites-map"
         ref={mapRef}
@@ -395,6 +396,7 @@ const mapButtonStyles: CSSProperties | CreateCSSProperties<{}> = {
 const styles = (theme: Theme) =>
   createStyles({
     map: {
+      position: 'relative',
       flex: 1,
       width: '100%',
       display: 'flex',
@@ -406,11 +408,13 @@ const styles = (theme: Theme) =>
       },
     },
     loading: {
-      height: '100%',
-      width: '100%',
+      position: 'absolute',
+      inset: 0,
       display: 'flex',
       justifyContent: 'center',
       alignItems: 'center',
+      pointerEvents: 'none',
+      zIndex: 2,
     },
     overlay: {
       position: 'absolute',

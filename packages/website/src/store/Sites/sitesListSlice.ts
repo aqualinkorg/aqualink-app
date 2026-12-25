@@ -16,7 +16,7 @@ import {
   setSiteNameFromList,
 } from 'helpers/siteUtils';
 import { getAxiosErrorMessage } from 'helpers/errors';
-import siteServices from 'services/siteServices';
+import { loadSitesList } from 'helpers/prefetchSites';
 import type {
   PatchSiteFiltersPayload,
   SiteFilters,
@@ -41,7 +41,7 @@ export const sitesRequest = createAsyncThunk<
   'sitesList/request',
   async (arg, { rejectWithValue }) => {
     try {
-      const { data } = await siteServices.getSites();
+      const data = await loadSitesList();
       const sortedData = sortBy(data, 'name');
       const transformedData = sortedData.map((item) => ({
         ...item,
@@ -57,9 +57,9 @@ export const sitesRequest = createAsyncThunk<
   {
     condition(arg: undefined, { getState }) {
       const {
-        sitesList: { list },
+        sitesList: { list, loading },
       } = getState();
-      return !list;
+      return !list && !loading;
     },
   },
 );

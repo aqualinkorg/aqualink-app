@@ -2,6 +2,19 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <script>
+      (function () {
+        var path = location.pathname.replace(/\/+$/, "") || "/";
+        if (path !== "/map") return;
+        var base = "<%= sitesApiBase %>";
+        window.AQUALINK_SITES = fetch(base + "/sites", {
+          headers: { Accept: "application/json, text/html" },
+        }).then(function (response) {
+          if (!response.ok) throw new Error(String(response.status));
+          return response.json();
+        });
+      })();
+    </script>
     <link rel="icon" href="<%= assetPrefix %>/favicon.ico" />
     <meta
       name="viewport"
