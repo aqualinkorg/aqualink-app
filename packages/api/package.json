@@ -139,7 +139,7 @@
     "@types/unist": "^3.0.3",
     "faker": "^4.1.0",
     "firebase-functions": "^6.2.0",
-    "glob": "^14.0.4",
+    "glob": "^15.0.0",
     "jest": "^29.7.0",
     "nodemon": "^3.1.14",
     "rimraf": "^3.0.2",
