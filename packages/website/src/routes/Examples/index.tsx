@@ -72,6 +72,7 @@ function Examples({ classes }: ExamplesProps) {
                 site,
                 location,
                 description,
+                descriptionLink,
                 linkLabel,
                 to,
                 href,
@@ -106,6 +107,18 @@ function Examples({ classes }: ExamplesProps) {
                     className={classes.descriptionCell}
                   >
                     {description}
+                    {descriptionLink && (
+                      <>
+                        {' '}
+                        <ExampleLink
+                          to={descriptionLink.to}
+                          className={classes.featureLink}
+                        >
+                          {descriptionLink.label}
+                        </ExampleLink>
+                        .
+                      </>
+                    )}
                   </Typography>
                   <Box role="cell" className={classes.linkCell}>
                     <ExampleLink to={to} href={href} className={classes.link}>

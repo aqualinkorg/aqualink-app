@@ -489,7 +489,7 @@ exports[`renders as expected 1`] = `
               <mock-link
                 classname="Examples-featureLink-12"
                 component="[object Object]"
-                to="/sites/2943/points/558"
+                to="/sites/9189"
                 underline="none"
               >
                 Surveys
@@ -500,12 +500,12 @@ exports[`renders as expected 1`] = `
               component="div"
               role="cell"
             >
-              Elbow Beach
+              Kahalu'u Bay
               <mock-typography
                 classname="Examples-location-14"
                 component="div"
               >
-                Bermuda
+                Kona, Hawai'i
               </mock-typography>
             </mock-typography>
             <mock-typography
@@ -513,7 +513,17 @@ exports[`renders as expected 1`] = `
               component="div"
               role="cell"
             >
-              Over 30 surveys from 2021 to 2024, many from the same anchor point, track the reef before, during and after the 2022 heatwave.
+              Over 80 surveys per site from 2020 to 2026, repeated at the same points on the reef. See all the sites in the bay in this
+               
+              <mock-link
+                classname="Examples-featureLink-12"
+                component="[object Object]"
+                to="/collections/947"
+                underline="none"
+              >
+                collection
+              </mock-link>
+              .
             </mock-typography>
             <mock-box
               classname="Examples-linkCell-16"
@@ -522,7 +532,7 @@ exports[`renders as expected 1`] = `
               <mock-link
                 classname="Examples-link-17"
                 component="[object Object]"
-                to="/sites/2943/points/558"
+                to="/sites/9189"
                 underline="none"
               >
                 View the site →
