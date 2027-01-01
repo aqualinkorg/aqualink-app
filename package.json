@@ -65,7 +65,7 @@
   "devDependencies": {
     "@babel/core": "^7.29.6",
     "@babel/plugin-syntax-flow": "^7.26.0",
-    "@babel/plugin-transform-react-jsx": "^7.25.9",
+    "@babel/plugin-transform-react-jsx": "^7.29.17",
     "@biomejs/biome": "2.6.11",
     "husky": "^9.1.7",
     "lint-staged": "^15.3.0",
