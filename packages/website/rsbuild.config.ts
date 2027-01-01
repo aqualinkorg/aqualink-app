@@ -6,6 +6,11 @@ import { pluginReact } from '@rsbuild/plugin-react';
 import { pluginSvgr } from '@rsbuild/plugin-svgr';
 
 const { publicVars, rawPublicVars } = loadEnv({ prefixes: ['REACT_APP_'] });
+const sitesApiBase = String(
+  process.env.REACT_APP_API_BASE_URL ||
+    rawPublicVars.REACT_APP_API_BASE_URL ||
+    'https://production-dot-ocean-systems.uc.r.appspot.com/api',
+).replace(/\/+$/, '');
 const websiteRoot = path.dirname(fileURLToPath(import.meta.url));
 const require = createRequire(import.meta.url);
 const maplibreDist = path.join(
@@ -20,6 +25,9 @@ export default defineConfig((env) => ({
   ],
   html: {
     template: './public/index.html',
+    templateParameters: {
+      sitesApiBase,
+    },
   },
   server: {
     publicDir: [
