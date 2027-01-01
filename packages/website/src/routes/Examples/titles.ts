@@ -3,6 +3,7 @@ interface ExampleSite {
   site: string;
   location: string;
   description: string;
+  descriptionLink?: { label: string; to: string };
   linkLabel: string;
   to?: string;
   href?: string;
@@ -56,12 +57,13 @@ export const exampleSites: ExampleSite[] = [
   },
   {
     feature: 'Surveys',
-    site: 'Elbow Beach',
-    location: 'Bermuda',
+    site: "Kahalu'u Bay",
+    location: "Kona, Hawai'i",
     description:
-      'Over 30 surveys from 2021 to 2024, many from the same anchor point, track the reef before, during and after the 2022 heatwave.',
+      'Over 80 surveys per site from 2020 to 2026, repeated at the same points on the reef. See all the sites in the bay in this',
+    descriptionLink: { label: 'collection', to: '/collections/947' },
     linkLabel: 'View the site →',
-    to: '/sites/2943/points/558',
+    to: '/sites/9189',
   },
   {
     feature: 'Coral restoration',
