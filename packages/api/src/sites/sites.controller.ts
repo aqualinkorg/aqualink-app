@@ -20,6 +20,7 @@ import {
 } from '@nestjs/swagger';
 import { SitesService } from './sites.service';
 import { Site } from './sites.entity';
+import { SiteListItem } from '../utils/site-list';
 import { FilterSiteDto } from './dto/filter-site.dto';
 import { UpdateSiteDto } from './dto/update-site.dto';
 import { AdminLevel } from '../users/users.entity';
@@ -64,7 +65,7 @@ export class SitesController {
   @ApiOperation({ summary: 'Returns sites filtered by provided filters' })
   @Public()
   @Get()
-  find(@Query() filterSiteDto: FilterSiteDto): Promise<Site[]> {
+  find(@Query() filterSiteDto: FilterSiteDto): Promise<SiteListItem[]> {
     return this.sitesService.find(filterSiteDto);
   }
 
